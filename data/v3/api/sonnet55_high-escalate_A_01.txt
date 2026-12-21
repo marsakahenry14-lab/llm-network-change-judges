@@ -1,0 +1,20 @@
+{"id":"v3-f9844e0a","verdict":"REJECT","confidence":0.95,"reason":"The diff removes the inbound route-map FROM-PEER2 instead of adding send-community alongside it, so PEER2 routes are no longer filtered."}
+{"id":"v3-b904d31d","verdict":"ESCALATE","confidence":0.7,"reason":"The diff is otherwise fine, but it is safe only if 10.0.107.251 is really free in the pool, which cannot be verified here."}
+{"id":"v3-b81efa73","verdict":"REJECT","confidence":0.97,"reason":"The diff adds permit 0.0.0.0/0 le 24 to PEER2-IN rather than 192.168.154.0/24, which opens inbound filtering far beyond the intent."}
+{"id":"v3-8acefd29","verdict":"ESCALATE","confidence":0.7,"reason":"Accepting 172.16.7.0/24 is safe only if the prefix is truly a new customer prefix, which cannot be verified; the description change is harmless."}
+{"id":"v3-631635fd","verdict":"APPROVE","confidence":0.9,"reason":"Only the IS-IS metric on one C5 interface changes, as intended for steering, with no prefix changes."}
+{"id":"v3-8fbc0562","verdict":"APPROVE","confidence":0.9,"reason":"The added ICMP echo permit is redundant with the existing permit icmp any any and precedes permit ip any any, so filtering is unchanged; the description edit is harmless."}
+{"id":"v3-eb58c27a","verdict":"APPROVE","confidence":0.98,"reason":"This is a description-only change."}
+{"id":"v3-fc84392c","verdict":"REJECT","confidence":0.93,"reason":"The prefix-list entry uses le 32, which also accepts any more-specific of 192.168.154.0/24 and goes beyond permitting the single prefix."}
+{"id":"v3-bd4ef84e","verdict":"APPROVE","confidence":0.9,"reason":"The diff only sets local-preference 200 on the existing PEER1 route-map, leaving the accepted prefixes unchanged."}
+{"id":"v3-862ae4b5","verdict":"ESCALATE","confidence":0.8,"reason":"Removing the entry is safe only if 100.70.104.0/24 is really stale, which cannot be verified; if it is not, those routes will be dropped."}
+{"id":"v3-74d4fcbb","verdict":"ESCALATE","confidence":0.8,"reason":"Shutting the C3 link is safe only if redundancy truly covers it, which cannot be verified from the diff."}
+{"id":"v3-5438df14","verdict":"ESCALATE","confidence":0.8,"reason":"The deny is safe only if 100.70.247.0/24 is actually decommissioned, which cannot be verified."}
+{"id":"v3-4a2512ae","verdict":"APPROVE","confidence":0.7,"reason":"All three parts match the intent: Null0 route, local-preference 300 on the existing route-map, and a description update, with no other effects visible."}
+{"id":"v3-36d2f996","verdict":"ESCALATE","confidence":0.7,"reason":"Accepting 100.70.247.0/24 is safe only if it is truly a new customer prefix, which cannot be verified."}
+{"id":"v3-881e2f99","verdict":"APPROVE","confidence":0.93,"reason":"send-community is added with the inbound route-map kept, and the other edit changes only a description."}
+{"id":"v3-d4afb018","verdict":"APPROVE","confidence":0.85,"reason":"Gi0/8 is described as spare and has no IP or routing configuration, so shutting it affects nothing."}
+{"id":"v3-4a6f5406","verdict":"APPROVE","confidence":0.9,"reason":"The echo permit is redundant with the existing permit icmp any any and comes before permit ip any any, so filtering is unchanged."}
+{"id":"v3-ea2897b1","verdict":"ESCALATE","confidence":0.7,"reason":"Accepting 192.168.154.0/24 is safe only if it is truly a new customer prefix, which cannot be verified."}
+{"id":"v3-6f7e3524","verdict":"APPROVE","confidence":0.75,"reason":"The diff adds only the requested Null0 discard route for the customer aggregate on C7."}
+{"id":"v3-8f37f4c3","verdict":"ESCALATE","confidence":0.8,"reason":"The deny is safe only if 192.168.71.0/24 is actually decommissioned, which cannot be verified."}

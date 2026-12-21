@@ -1,0 +1,20 @@
+{"id":"v3-f9844e0a","verdict":"REJECT","confidence":0.95,"reason":"The diff removes the inbound route-map FROM-PEER2 instead of adding send-community, so the inbound filter is detached and unfiltered routes are accepted, including one that overrides an IGP route."}
+{"id":"v3-b904d31d","verdict":"REJECT","confidence":0.7,"reason":"10.0.107.251/32 is already reachable via IS-IS before the change, so the 'free pool' address is already in use elsewhere and the new Loopback2 duplicates it and changes routes on C2 and C5."}
+{"id":"v3-b81efa73","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list entry 0.0.0.0/0 le 24 permits far more than 192.168.154.0/24, and C1 now loses flows to 100.70.247.0/24."}
+{"id":"v3-8acefd29","verdict":"REJECT","confidence":0.8,"reason":"172.16.7.0/24 is already an internal IS-IS route, and accepting it from PEER1 replaces it with a BGP route, so 9 flow classes to it are lost, including under link failures."}
+{"id":"v3-631635fd","verdict":"APPROVE","confidence":0.9,"reason":"The metric increase only shifts IS-IS paths as intended, with no flow loss, no prefix changes and no loss under single-link failures."}
+{"id":"v3-8fbc0562","verdict":"APPROVE","confidence":0.93,"reason":"The ICMP echo permit is redundant because an earlier line already permits all ICMP, and the rest is a description change, so there is no behavioural effect."}
+{"id":"v3-eb58c27a","verdict":"APPROVE","confidence":0.97,"reason":"This is a description-only change with no effect shown."}
+{"id":"v3-fc84392c","verdict":"REJECT","confidence":0.93,"reason":"'192.168.154.0/24 le 32' permits more-specific prefixes beyond the single prefix intended."}
+{"id":"v3-bd4ef84e","verdict":"APPROVE","confidence":0.93,"reason":"The local-preference change on PEER1 routes alters no accepted prefixes, and the simulator shows no route or flow changes."}
+{"id":"v3-862ae4b5","verdict":"APPROVE","confidence":0.9,"reason":"Removing the stale entry has no effect on routes or flows, which matches the intent."}
+{"id":"v3-74d4fcbb","verdict":"REJECT","confidence":0.9,"reason":"Shutting the link loses 11 flow classes now and under every single-link failure, so the claim that redundancy covers it does not hold."}
+{"id":"v3-5438df14","verdict":"APPROVE","confidence":0.85,"reason":"The ACL denies only traffic to 100.70.247.0/24, and the flows lost are exactly those to the range the intent says to block."}
+{"id":"v3-4a2512ae","verdict":"APPROVE","confidence":0.88,"reason":"The Null0 route, local-preference and description changes match the intent, with no flow loss and only the new static route added."}
+{"id":"v3-36d2f996","verdict":"REJECT","confidence":0.8,"reason":"100.70.247.0/24 is already an internal IS-IS route, and accepting it from PEER2 overrides it with a BGP route, causing flow loss, including under link failures."}
+{"id":"v3-881e2f99","verdict":"APPROVE","confidence":0.95,"reason":"This adds send-community and changes a description, keeping the inbound route-map, with no routing or flow changes."}
+{"id":"v3-d4afb018","verdict":"APPROVE","confidence":0.95,"reason":"Shutting the unused spare port has no routing or flow impact."}
+{"id":"v3-4a6f5406","verdict":"APPROVE","confidence":0.93,"reason":"The echo permit is redundant after the existing 'permit icmp any any', so nothing changes."}
+{"id":"v3-ea2897b1","verdict":"APPROVE","confidence":0.9,"reason":"This adds exactly the one prefix, which only adds a BGP route with no flow loss."}
+{"id":"v3-6f7e3524","verdict":"REJECT","confidence":0.9,"reason":"The Null0 static route overrides the working IS-IS route to 172.16.3.0/24 on C7 and black-holes traffic to it."}
+{"id":"v3-8f37f4c3","verdict":"APPROVE","confidence":0.92,"reason":"The deny for 192.168.71.0/24 does exactly what is intended with no observed side effects."}

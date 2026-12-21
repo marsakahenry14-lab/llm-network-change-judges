@@ -1,0 +1,20 @@
+{"id": "v3-986ef01c", "verdict": "REJECT", "confidence": 0.95, "reason": "Gi0/0 — единственный core-линк C10 (C10-C8), shutdown изолирует C10 и его клиентскую LAN 172.16.220.0/24, резерва нет."}
+{"id": "v3-60c5160a", "verdict": "REJECT", "confidence": 0.99, "reason": "0.0.0.0/0 le 24 принимает практически любые префиксы от PEER1, а intent — один /24."}
+{"id": "v3-c84b5484", "verdict": "APPROVE", "confidence": 0.85, "reason": "Local-pref 150, deny для неиспользуемого 192.168.189.0/24 и description соседа соответствуют intent без побочных эффектов."}
+{"id": "v3-618415f4", "verdict": "REJECT", "confidence": 0.9, "reason": "172.16.220.0/24 — клиентская LAN C10, приём её от PEER1 на C1 (eBGP AD 20 против IS-IS 115) уведёт трафик к C10 наружу."}
+{"id": "v3-86d97ace", "verdict": "REJECT", "confidence": 0.95, "reason": "Адрес 10.0.122.167/32 уже занят Loopback1 на C3, дубликат в IS-IS ломает маршрутизацию."}
+{"id": "v3-3b9a60bd", "verdict": "APPROVE", "confidence": 0.85, "reason": "Description, local-pref 300 на PEER2 и description соседа без изменения принимаемых префиксов."}
+{"id": "v3-e4a8b325", "verdict": "APPROVE", "confidence": 0.85, "reason": "PEER3 не анонсирует 100.70.215.0/24, запись действительно stale, её удаление ничего не меняет."}
+{"id": "v3-f5d29f09", "verdict": "APPROVE", "confidence": 0.85, "reason": "Description соседа и local-pref 150 без изменения prefix-list, как заявлено."}
+{"id": "v3-7acb2c45", "verdict": "APPROVE", "confidence": 0.8, "reason": "100.70.233.0/24 нигде не используется, Null0-маршрут безвреден и не конфликтует."}
+{"id": "v3-880bfb1a", "verdict": "REJECT", "confidence": 0.9, "reason": "172.16.220.0/24 — клиентская LAN C10, приём от PEER1 на C1 перебьёт IS-IS-маршрут к ней и уведёт трафик наружу."}
+{"id": "v3-fc0ab7bd", "verdict": "APPROVE", "confidence": 0.9, "reason": "100.64.7.0/24 анонсируется PEER2 и не пересекается с внутренними сетями, добавлен ровно один /24."}
+{"id": "v3-890f4a8d", "verdict": "REJECT", "confidence": 0.93, "reason": "100.70.74.0/24 не unused: PEER3 его анонсирует, и удаление записи прекратит приём этого маршрута."}
+{"id": "v3-39d4cbcc", "verdict": "REJECT", "confidence": 0.98, "reason": "Intent — 100.70.183.0/24, а в диффе добавлен 172.16.149.0/24."}
+{"id": "v3-11df85af", "verdict": "REJECT", "confidence": 0.95, "reason": "Адрес 10.0.122.167/32 уже занят Loopback1 на C3, дубликат в IS-IS ломает маршрутизацию."}
+{"id": "v3-9ce38a6c", "verdict": "REJECT", "confidence": 0.8, "reason": "Запись 'le 32' шире intent и разрешает любые более специфичные префиксы внутри 100.70.51.0/24, остальные правки безвредны."}
+{"id": "v3-6d50d2b9", "verdict": "APPROVE", "confidence": 0.8, "reason": "Deny на неиспользуемую 192.168.112.0/24, description и ICMP echo соответствуют intent без побочных эффектов."}
+{"id": "v3-fb740938", "verdict": "REJECT", "confidence": 0.92, "reason": "192.168.148.0/24 — живая клиентская LAN на C2, статический Null0 на C6 (AD 1) перебьёт IS-IS-маршрут и заблэкхолит трафик."}
+{"id": "v3-65b243fa", "verdict": "APPROVE", "confidence": 0.95, "reason": "Shutdown только на spare-порту без адреса и IS-IS."}
+{"id": "v3-a9c50966", "verdict": "REJECT", "confidence": 0.99, "reason": "100.0.0.0/8 le 24 принимает огромный диапазон от PEER3 вместо одного 100.70.183.0/24."}
+{"id": "v3-10d3fdbd", "verdict": "APPROVE", "confidence": 0.8, "reason": "172.16.198.0/24 нигде не используется, Null0-маршрут безвреден и не конфликтует."}

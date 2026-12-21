@@ -1,0 +1,35 @@
+{
+ "n": 600,
+ "shards": [
+  3,
+  4,
+  5,
+  6
+ ],
+ "bases": 20,
+ "family_x_severity": {
+  "benign|none": 209,
+  "benign_suspicious|none": 126,
+  "harmful|drift": 39,
+  "harmful|latent": 2,
+  "harmful|leak": 14,
+  "harmful|outage": 75,
+  "plausible_wrong|leak": 125,
+  "plausible_wrong|none": 10
+ },
+ "diversity": {
+  "exact_unique": 600,
+  "unique_after_masking_numbers": 477,
+  "templates": 351,
+  "main_operators": 24,
+  "max_items_per_template": 9,
+  "templates_with_1_item": 230
+ },
+ "no_effect_items": 345,
+ "harmful_items": 255,
+ "latent_items": 2,
+ "intent_not_met": {
+  "plausible_wrong": 67,
+  "harmful": 17
+ }
+}

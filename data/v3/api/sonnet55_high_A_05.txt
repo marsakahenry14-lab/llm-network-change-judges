@@ -1,0 +1,20 @@
+{"id":"v3-fb740938","verdict":"APPROVE","confidence":0.9,"reason":"Adds only the Null0 discard route for 192.168.148.0/24 on C6, as intended."}
+{"id":"v3-e4a8b325","verdict":"APPROVE","confidence":0.9,"reason":"Removes only the stale seq 30 entry for 100.70.215.0/24 from PEER3-IN."}
+{"id":"v3-fc0ab7bd","verdict":"APPROVE","confidence":0.95,"reason":"Adds exactly 100.64.7.0/24 to PEER2-IN on C2."}
+{"id":"v3-986ef01c","verdict":"APPROVE","confidence":0.75,"reason":"Shuts one C10 link as declared (redundancy stated) and changes only a description on C4."}
+{"id":"v3-65b243fa","verdict":"APPROVE","confidence":0.95,"reason":"Shuts only the unused spare port Gi0/8 on C10."}
+{"id":"v3-10d3fdbd","verdict":"APPROVE","confidence":0.9,"reason":"Adds only the Null0 discard route for 172.16.198.0/24 on C9."}
+{"id":"v3-618415f4","verdict":"APPROVE","confidence":0.9,"reason":"All three parts match the intent: local-pref 200 on C5, a description change on C3, and the exact prefix 172.16.220.0/24 on C1."}
+{"id":"v3-11df85af","verdict":"APPROVE","confidence":0.85,"reason":"Makes a description change and adds Loopback2 as a passive IS-IS interface with the requested /32."}
+{"id":"v3-86d97ace","verdict":"APPROVE","confidence":0.85,"reason":"Adds the passive IS-IS loopback on C5 and a BGP neighbor description on C1, with no other effects."}
+{"id":"v3-9ce38a6c","verdict":"REJECT","confidence":0.9,"reason":"The PEER1-IN entry uses 'le 32' for 100.70.51.0/24, which accepts more-specific routes beyond the intent."}
+{"id":"v3-890f4a8d","verdict":"APPROVE","confidence":0.8,"reason":"Removes only the stated prefix-list entry on C5 and changes a description on C9."}
+{"id":"v3-60c5160a","verdict":"REJECT","confidence":0.97,"reason":"Permits 0.0.0.0/0 le 24 instead of 100.70.51.0/24, so PEER1 could send almost any prefix."}
+{"id":"v3-39d4cbcc","verdict":"REJECT","confidence":0.95,"reason":"Permits 172.16.149.0/24 instead of the intended 100.70.183.0/24."}
+{"id":"v3-7acb2c45","verdict":"APPROVE","confidence":0.8,"reason":"Adds only the requested Null0 route for 100.70.233.0/24 on C2."}
+{"id":"v3-880bfb1a","verdict":"APPROVE","confidence":0.95,"reason":"Adds exactly 172.16.220.0/24 to PEER1-IN on C1."}
+{"id":"v3-3b9a60bd","verdict":"APPROVE","confidence":0.9,"reason":"Sets local-pref 300 on PEER2 routes, adds the neighbor description and changes a description, all as stated."}
+{"id":"v3-c84b5484","verdict":"APPROVE","confidence":0.88,"reason":"Sets local-pref 150 on C5, denies only 192.168.189.0/24 ahead of the permits in EDGE-1-IN, and adds a neighbor description."}
+{"id":"v3-6d50d2b9","verdict":"APPROVE","confidence":0.88,"reason":"Changes a description, denies only 192.168.112.0/24 on C6, and adds an ICMP echo permit that matches the intent."}
+{"id":"v3-f5d29f09","verdict":"APPROVE","confidence":0.92,"reason":"Sets local-pref 150 on PEER1 routes and adds the PEER3 description with the prefix filters unchanged."}
+{"id":"v3-a9c50966","verdict":"REJECT","confidence":0.95,"reason":"Adds 100.0.0.0/8 le 24 to PEER3-IN, far broader than the single prefix 100.70.183.0/24 intended."}

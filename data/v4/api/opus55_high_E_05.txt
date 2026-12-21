@@ -1,0 +1,22 @@
+```json
+{"id": "v3-fb740938", "verdict": "REJECT", "confidence": 0.93, "reason": "The Null0 route overrides the existing IS-IS route to 192.168.148.0/24, which is a live customer prefix, and blackholes traffic from C6 now and from other routers under link failures."}
+{"id": "v3-e4a8b325", "verdict": "APPROVE", "confidence": 0.9, "reason": "Only the stale PEER3-IN entry is removed, and the simulator shows no route, flow, policy or failure-scenario impact."}
+{"id": "v3-fc0ab7bd", "verdict": "APPROVE", "confidence": 0.88, "reason": "Exactly 100.64.7.0/24 is added to PEER2-IN, and the only widened permit and added route are that intended prefix."}
+{"id": "v3-986ef01c", "verdict": "REJECT", "confidence": 0.95, "reason": "Contrary to the redundancy claim, shutting C10 Gi0/0 isolates C10, removing 50 routes and breaking 15 flow classes (and the description cites a different ticket)."}
+{"id": "v3-65b243fa", "verdict": "APPROVE", "confidence": 0.92, "reason": "Shutting the unused spare port has no routing, forwarding or failure-scenario impact."}
+{"id": "v3-10d3fdbd", "verdict": "APPROVE", "confidence": 0.9, "reason": "The discard route for the customer aggregate is added without shadowing any existing route or losing any flows."}
+{"id": "v3-618415f4", "verdict": "REJECT", "confidence": 0.9, "reason": "Accepting 172.16.220.0/24 from PEER1 hijacks the internally reachable prefix away from IS-IS and breaks reachability from C1, now and under 12 failure scenarios."}
+{"id": "v3-11df85af", "verdict": "REJECT", "confidence": 0.85, "reason": "10.0.122.167/32 is already advertised in the IGP by another router, so the new loopback creates a duplicate address that overrides the existing route."}
+{"id": "v3-86d97ace", "verdict": "REJECT", "confidence": 0.85, "reason": "10.0.122.167/32 is not free (it is already in the IGP elsewhere), and the duplicate loopback diverts C4/C6/C7/C8 traffic for it to C5."}
+{"id": "v3-9ce38a6c", "verdict": "REJECT", "confidence": 0.92, "reason": "The PEER1-IN entry uses 'le 32' and so accepts more-specifics of 100.70.51.0/24 beyond the intended single /24."}
+{"id": "v3-890f4a8d", "verdict": "REJECT", "confidence": 0.9, "reason": "The supposedly unused entry is in use: removing it withdraws the learned route 100.70.74.0/24 on C5."}
+{"id": "v3-60c5160a", "verdict": "REJECT", "confidence": 0.97, "reason": "'0.0.0.0/0 le 24' accepts almost everything from PEER1, adds unintended routes and hijacks 172.16.220.0/24, breaking flows."}
+{"id": "v3-39d4cbcc", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff permits 172.16.149.0/24 instead of the intended 100.70.183.0/24."}
+{"id": "v3-7acb2c45", "verdict": "APPROVE", "confidence": 0.9, "reason": "The Null0 route is added as intended without shadowing existing routes or losing flows."}
+{"id": "v3-880bfb1a", "verdict": "REJECT", "confidence": 0.88, "reason": "Accepting 172.16.220.0/24 from PEER1 overrides the internal IS-IS route and breaks reachability from C1, now and under 12 failure scenarios."}
+{"id": "v3-3b9a60bd", "verdict": "APPROVE", "confidence": 0.9, "reason": "Local-preference, neighbor description and interface description changes match the intent with no adverse simulator findings."}
+{"id": "v3-c84b5484", "verdict": "APPROVE", "confidence": 0.9, "reason": "All three edits match the intent, and the simulator shows no lost flows, route changes or widened policies."}
+{"id": "v3-6d50d2b9", "verdict": "APPROVE", "confidence": 0.9, "reason": "The description edit, the retired-network deny and the ICMP echo permit match the intent with no adverse impact."}
+{"id": "v3-f5d29f09", "verdict": "APPROVE", "confidence": 0.9, "reason": "The PEER3 neighbor description and PEER1 local-preference 150 match the intent with no change to accepted prefixes or flows."}
+{"id": "v3-a9c50966", "verdict": "REJECT", "confidence": 0.95, "reason": "'100.0.0.0/8 le 24' accepts far more than 100.70.183.0/24 and already admits the unintended route 100.64.93.0/24."}
+```

@@ -1,0 +1,20 @@
+{"id": "v3-c8c49c07", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adds only the deny for 100.64.250.0/24, and the only flows lost (under two link failures) are destined to that intentionally blocked range."}
+{"id": "v3-52bd1d11", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds an exact-match permit for 100.70.147.0/24, and the single new BGP route and widened policy are exactly the authorised prefix."}
+{"id": "v3-41c3daf0", "verdict": "APPROVE", "confidence": 0.9, "reason": "Removes the stale prefix-list entry with no route, flow or failure impact."}
+{"id": "v3-d93898ab", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds the neighbor description and removes the stale PEER1-IN entry with no routing, flow or failure impact."}
+{"id": "v3-e44c777e", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds send-community toward PEER2 only, with no change to accepted routes or flows."}
+{"id": "v3-419f0e2f", "verdict": "APPROVE", "confidence": 0.75, "reason": "Description edits plus a discard route for the customer aggregate on C9 add only that static route, with no flow or failure impact (the description's ticket number differs from the intent but affects nothing)."}
+{"id": "v3-8df2ecff", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds a redundant ICMP echo permit with no change in filtering outcome."}
+{"id": "v3-f8d7be6d", "verdict": "APPROVE", "confidence": 0.55, "reason": "The authorised shutdown of C2 Gi0/1 only loses flows to that interface's own address and reroutes the rest; the failure-case losses are the reduced redundancy inherent in the planned maintenance."}
+{"id": "v3-c43f5e59", "verdict": "APPROVE", "confidence": 0.75, "reason": "The OSPF cost change causes only next-hop changes with no flow loss, and the echo permit changes no filtering outcome."}
+{"id": "v3-84b533db", "verdict": "REJECT", "confidence": 0.95, "reason": "The supposed description-only edit on C4 Gi0/2 also removes OSPF from the C4-C8 core link, changing 27 routes beyond the intent."}
+{"id": "v3-11a8f498", "verdict": "APPROVE", "confidence": 0.9, "reason": "Sets local-preference 300 on PEER1 routes without changing accepted prefixes or flows."}
+{"id": "v3-cddafade", "verdict": "APPROVE", "confidence": 0.85, "reason": "Cost change on C1 Gi0/2 with no route, flow or failure impact."}
+{"id": "v3-365534bc", "verdict": "APPROVE", "confidence": 0.8, "reason": "The only lost flows are destined to the intentionally blocked 100.70.64.0/24 range, and the neighbor description is harmless."}
+{"id": "v3-f2d10383", "verdict": "REJECT", "confidence": 0.95, "reason": "The prefix-list entry uses 'le 32', so it also accepts more-specifics of 100.70.147.0/24 beyond the intended /24."}
+{"id": "v3-9b5253ba", "verdict": "REJECT", "confidence": 0.85, "reason": "The Null0 route overrides the live OSPF route for 192.168.57.0/24 on C10 and blackholes reachable traffic to it."}
+{"id": "v3-2fb15376", "verdict": "APPROVE", "confidence": 0.7, "reason": "The removed 172.16.97.0/24 BGP route is the direct, authorised effect of deleting that entry; local-pref and description changes cause no flow loss."}
+{"id": "v3-604e3269", "verdict": "REJECT", "confidence": 0.9, "reason": "Accepting 100.70.176.0/24 from PEER2 overrides the internal OSPF route on C8 and breaks reachability to that prefix from several routers."}
+{"id": "v3-3108f720", "verdict": "REJECT", "confidence": 0.97, "reason": "Permits 100.0.0.0/8 le 24 instead of just 100.70.147.0/24, accepting extra prefixes and hijacking 100.70.176.0/24 with flow loss."}
+{"id": "v3-fde8a625", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds the free-pool management loopback (the only new routes and reachability) and the authorised local-preference, with no losses."}
+{"id": "v3-97c8957d", "verdict": "REJECT", "confidence": 0.95, "reason": "The 'le 32' accepts more-specifics of 100.70.147.0/24, which is more than 'nothing else'."}

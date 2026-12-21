@@ -1,0 +1,20 @@
+{"id": "v3-3bac1883", "verdict": "REJECT", "confidence": 0.8, "reason": "Accepting 100.64.48.0/24 from PEER1 would make C6 prefer the eBGP route (AD 20) over OSPF for C7's live customer LAN and send that traffic to PEER1's Null0; the description also uses CHG-8628 instead of ticket CHG-1361."}
+{"id": "v3-4d610e32", "verdict": "REJECT", "confidence": 0.9, "reason": "The shutdown is placed under GigabitEthernet0/1 (the C3-C4 core link), not the spare port Gi0/8."}
+{"id": "v3-73679385", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adding send-community to PEER1 does not change accepted routes, forwarding or filtering."}
+{"id": "v3-c69f824b", "verdict": "REJECT", "confidence": 0.9, "reason": "The shutdown is placed under GigabitEthernet0/0 (the C3-C2 core link), not the spare port Gi0/8."}
+{"id": "v3-8903fd0c", "verdict": "REJECT", "confidence": 0.9, "reason": "The 'le 32' clause also accepts any more-specific prefixes inside 192.168.63.0/24, which goes beyond the intent."}
+{"id": "v3-4a0b6215", "verdict": "APPROVE", "confidence": 0.85, "reason": "A passive OSPF loopback with a non-conflicting address, a description edit and a redundant ICMP echo permit change nothing beyond the intent."}
+{"id": "v3-bd789711", "verdict": "REJECT", "confidence": 0.75, "reason": "192.168.233.0/24 is not unused: PEER1 announces it and it is currently accepted, so removing the entry withdraws a live route."}
+{"id": "v3-dd7fa93f", "verdict": "APPROVE", "confidence": 0.85, "reason": "PEER1 does not announce 172.16.6.0/24, so removing the entry is a true cleanup with no route impact."}
+{"id": "v3-8b079a14", "verdict": "REJECT", "confidence": 0.7, "reason": "100.70.54.0/24 is not stale: PEER1 announces it and it is currently accepted, so removing it loses a live route."}
+{"id": "v3-49b221f1", "verdict": "APPROVE", "confidence": 0.8, "reason": "172.16.131.0/24 is not used anywhere in the network, so the new deny affects only the decommissioned range."}
+{"id": "v3-380760aa", "verdict": "REJECT", "confidence": 0.65, "reason": "192.168.17.0/24 is C2's live customer LAN, and placing the deny above 'permit icmp' newly blocks ICMP to it."}
+{"id": "v3-13307b38", "verdict": "APPROVE", "confidence": 0.85, "reason": "An exact-match permit for 192.168.63.0/24 plus a neighbor description matches the intent, and the prefix does not overlap internal space."}
+{"id": "v3-c7c73b1a", "verdict": "REJECT", "confidence": 0.85, "reason": "100.64.48.0/24 is C7's live customer LAN, and traffic from C3 can ECMP via C2 Gi0/1, where it would now be dropped."}
+{"id": "v3-f68e2ebf", "verdict": "APPROVE", "confidence": 0.55, "reason": "The cost is set to the requested value of 5 and local-preference 150 is added, with no prefix or filtering changes (although 5 is actually lower than the current 30, not a raise)."}
+{"id": "v3-041725df", "verdict": "APPROVE", "confidence": 0.85, "reason": "Two descriptions and a redundant ICMP echo permit have no routing or filtering effect."}
+{"id": "v3-1817211f", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff permits 192.168.70.0/24 instead of the intended 192.168.63.0/24."}
+{"id": "v3-9e8d43af", "verdict": "APPROVE", "confidence": 0.85, "reason": "send-community and a neighbor description match the intent and do not change accepted routes."}
+{"id": "v3-63e6ad4c", "verdict": "APPROVE", "confidence": 0.9, "reason": "An exact permit for 192.168.63.0/24 matches the intent and the prefix does not overlap internal space."}
+{"id": "v3-9af3bc1b", "verdict": "REJECT", "confidence": 0.8, "reason": "172.16.133.0/24 is C6's live customer LAN, and a Null0 static (AD 1) on C4 would blackhole traffic to it through C4."}
+{"id": "v3-2dc86e09", "verdict": "REJECT", "confidence": 0.95, "reason": "Gi0/0 is C7's only core link, so shutting it isolates C7 and its customer LAN; there is no redundancy."}

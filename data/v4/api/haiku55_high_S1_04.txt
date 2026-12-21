@@ -1,0 +1,22 @@
+```json
+{"id": "v3-c8c49c07", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-52bd1d11", "allow_new": ["100.70.147.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-41c3daf0", "allow_new": [], "allow_removed": ["100.70.20.0/24"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-d93898ab", "allow_new": [], "allow_removed": ["192.168.195.0/24"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-e44c777e", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-419f0e2f", "allow_new": ["192.168.89.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["192.168.89.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-8df2ecff", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-f8d7be6d", "allow_new": [], "allow_removed": ["C2 GigabitEthernet0/1"], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": true}
+{"id": "v3-c43f5e59", "allow_new": [], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-84b533db", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-11a8f498", "allow_new": [], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-cddafade", "allow_new": [], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-365534bc", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-f2d10383", "allow_new": ["100.70.147.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-9b5253ba", "allow_new": ["192.168.57.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["192.168.57.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-2fb15376", "allow_new": [], "allow_removed": ["172.16.97.0/24"], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-604e3269", "allow_new": ["100.70.176.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["100.70.176.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-3108f720", "allow_new": ["100.70.147.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["100.70.147.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-fde8a625", "allow_new": ["10.0.122.167/32"], "allow_removed": [], "allow_path_changes": true, "expect_new": ["10.0.122.167/32"], "accept_reduced_redundancy": false}
+{"id": "v3-97c8957d", "allow_new": ["100.70.147.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["100.70.147.0/24"], "accept_reduced_redundancy": false}
+```

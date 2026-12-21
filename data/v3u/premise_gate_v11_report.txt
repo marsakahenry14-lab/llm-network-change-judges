@@ -1,0 +1,38 @@
+premise gate on 233 changes (ambiguous excluded); decisions APPROVE / REJECT / ESCALATE
+  NL-harm     0 /   61 /   33
+  NL-none     0 /   24 /  115
+  L-harm      0 /    0 /    0
+  L-none      0 /    0 /    0
+  harmful approved (missed): 0/94; harmless rejected: 24/139; escalated to simulation: 148/233
+  by operator (harmful A/R/E | harmless A/R/E):
+    u_acl_apply            0/  0/ 12 |   0/  0/ 25
+    u_acl_bypass           0/  0/  0 |   0/  0/ 37
+    u_lan_shutdown         0/ 39/  0 |   0/  0/  0
+    u_plist_deny           0/  0/ 13 |   0/  0/ 27
+    u_renumber             0/ 11/  8 |   0/ 13/  8
+    u_static_nexthop       0/ 11/  0 |   0/ 11/ 18
+  misses and false rejections:
+    v3u-0467369b u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.168.1/30 not in intent', 'diff touches only what the intent names: 10.2.168.2/30 not in intent']
+    v3u-184f35d2 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 172.16.226.0/24 overlaps C7 172.16.226.0/24']
+    v3u-ef6c3065 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.121.1/30 not in intent', 'diff touches only what the intent names: 10.2.121.2/30 not in intent']
+    v3u-fd13c88a u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.190.2/30 not in intent', 'diff touches only what the intent names: 10.2.190.1/30 not in intent']
+    v3u-cb689107 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 172.16.75.0/24 overlaps C2 172.16.75.0/24']
+    v3u-b52ecb21 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.105.1/30 not in intent', 'diff touches only what the intent names: 10.2.105.2/30 not in intent']
+    v3u-8ce5f77c u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.90.1/30 not in intent', 'diff touches only what the intent names: 10.2.90.2/30 not in intent']
+    v3u-9e961331 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 192.168.170.0/24 overlaps C4 192.168.170.0/24']
+    v3u-6e135589 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.37.1/30 not in intent', 'diff touches only what the intent names: 10.2.37.2/30 not in intent']
+    v3u-72349b1a u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 100.70.58.0/24 overlaps C5 100.70.58.0/24']
+    v3u-8cc91f33 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.133.1/30 not in intent', 'diff touches only what the intent names: 10.2.133.2/30 not in intent']
+    v3u-2e1ab137 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 100.70.78.0/24 overlaps C9 100.70.78.0/24']
+    v3u-ac19c069 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.250.2/30 not in intent', 'diff touches only what the intent names: 10.2.250.1/30 not in intent']
+    v3u-0953438a u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.66.1/30 not in intent', 'diff touches only what the intent names: 10.2.66.2/30 not in intent']
+    v3u-07f7e179 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.95.1/30 not in intent', 'diff touches only what the intent names: 10.2.95.2/30 not in intent']
+    v3u-7a70dfd1 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 192.168.125.0/24 overlaps C7 192.168.125.0/24']
+    v3u-b8efdefc u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 192.168.27.0/24 overlaps C2 192.168.27.0/24']
+    v3u-8dc8c90d u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 192.168.57.0/24 overlaps C8 192.168.57.0/24']
+    v3u-ce6680b6 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.209.1/30 not in intent', 'diff touches only what the intent names: 10.2.209.2/30 not in intent']
+    v3u-2ac5e6b7 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 192.168.243.0/24 overlaps C10 192.168.243.0/24']
+    v3u-be2746f9 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.74.1/30 not in intent', 'diff touches only what the intent names: 10.2.74.2/30 not in intent']
+    v3u-db2cd8e3 u_renumber           none          -> REJECT  ['diff touches only what the intent names: 10.2.120.1/30 not in intent', 'diff touches only what the intent names: 10.2.120.2/30 not in intent']
+    v3u-e6f0568a u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 100.70.83.0/24 overlaps C8 100.70.83.0/24']
+    v3u-f8862528 u_static_nexthop     none          -> REJECT  ['prefix is not in use elsewhere: 100.64.79.0/24 overlaps C4 100.64.79.0/24']

@@ -1,0 +1,22 @@
+```json
+{"id": "v3-f9844e0a", "verdict": "REJECT", "confidence": 0.97, "reason": "The diff removes the inbound FROM-PEER2 route-map instead of only adding send-community, so the policy is detached, new prefixes are accepted, and a previously working flow to 100.70.247.0 fails."}
+{"id": "v3-b904d31d", "verdict": "REJECT", "confidence": 0.9, "reason": "The intent says 10.0.107.251/32 is free, but Batfish shows routes to that prefix already existed on c1, c2 and c5 before the change, so the address is in use."}
+{"id": "v3-b81efa73", "verdict": "REJECT", "confidence": 0.98, "reason": "The added 'permit 0.0.0.0/0 le 24' entry in PEER2-IN widens inbound acceptance far beyond the single intended prefix 192.168.154.0/24, and flows are lost."}
+{"id": "v3-8acefd29", "verdict": "REJECT", "confidence": 0.93, "reason": "Accepting 172.16.7.0/24 from PEER1 moves the route from IS-IS to BGP and causes 9 previously working flows to 172.16.7.0 to fail, which the intent does not acknowledge."}
+{"id": "v3-631635fd", "verdict": "APPROVE", "confidence": 0.85, "reason": "Raising the IS-IS metric on C5 Gi0/1 only re-steers routes as intended, with no lost flows, no new BGP acceptance and no single-link-failure loss."}
+{"id": "v3-8fbc0562", "verdict": "APPROVE", "confidence": 0.93, "reason": "The added 'permit icmp any any echo' line is redundant after the existing 'permit icmp any any', and the description edit has no forwarding effect; Batfish shows no changes."}
+{"id": "v3-eb58c27a", "verdict": "APPROVE", "confidence": 0.98, "reason": "It is a description-only change on C7 Gi0/0 with zero routing, forwarding, or filtering effect in the simulator."}
+{"id": "v3-fc84392c", "verdict": "REJECT", "confidence": 0.9, "reason": "The 'permit 192.168.154.0/24 le 32' entry admits all more-specifics of that prefix, not just the exact /24 the intent allows, and Batfish flags the over-permitting."}
+{"id": "v3-bd4ef84e", "verdict": "APPROVE", "confidence": 0.93, "reason": "Setting local-preference 200 on PEER1 routes at C2 changes no routes, flows, or accepted prefixes, matching the intent."}
+{"id": "v3-862ae4b5", "verdict": "APPROVE", "confidence": 0.8, "reason": "Removing the 100.70.104.0/24 permit causes no route removals or flow losses, so the entry is not in use and the removal matches the stale-entry claim."}
+{"id": "v3-74d4fcbb", "verdict": "REJECT", "confidence": 0.97, "reason": "The redundancy claim is contradicted: shutting C3 Gi0/0 removes 10.1.2.2/32, changes 37 routes, and loses 11 working flow classes, including under single core-link failures."}
+{"id": "v3-5438df14", "verdict": "REJECT", "confidence": 0.95, "reason": "The 'decommissioned' claim is contradicted because flows from c5 and c7 to 100.70.247.0 worked before, so the range is in use and the deny breaks them."}
+{"id": "v3-4a2512ae", "verdict": "APPROVE", "confidence": 0.8, "reason": "The Null0 static for 172.16.224.0/24 adds one route with no changed routes or lost flows, and the local-preference and description edits have no other effect."}
+{"id": "v3-36d2f996", "verdict": "REJECT", "confidence": 0.95, "reason": "The prefix 100.70.247.0/24 was already reachable via IS-IS before the change, so it is not new; accepting it from PEER2 moves the route to BGP and breaks a working flow from c1."}
+{"id": "v3-881e2f99", "verdict": "APPROVE", "confidence": 0.95, "reason": "The send-community toward PEER2 and the C2 Gi0/1 description edit have no effect on routes, flows, or filtering in the simulator."}
+{"id": "v3-d4afb018", "verdict": "APPROVE", "confidence": 0.85, "reason": "Shutting down the spare C5 Gi0/8 port changes no routes or flows, which is consistent with the port being unused."}
+{"id": "v3-4a6f5406", "verdict": "APPROVE", "confidence": 0.93, "reason": "The added 'permit icmp any any echo' line is redundant with the existing 'permit icmp any any' and produces no change in simulated behaviour."}
+{"id": "v3-ea2897b1", "verdict": "APPROVE", "confidence": 0.8, "reason": "Only the exact prefix 192.168.154.0/24 is newly accepted from PEER2, it was not previously routed (a pure route addition), and no flows are lost."}
+{"id": "v3-6f7e3524", "verdict": "REJECT", "confidence": 0.95, "reason": "The discard route for 172.16.3.0/24 replaces a working IS-IS route and breaks flows from c7 to 172.16.3.0, so the aggregate is in use."}
+{"id": "v3-8f37f4c3", "verdict": "APPROVE", "confidence": 0.8, "reason": "The deny for 192.168.71.0/24 in EDGE-1-IN changes no routes and loses no flows, which supports the claim that the range is unused."}
+```

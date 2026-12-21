@@ -1,0 +1,23 @@
+{
+ "n": 150,
+ "seed": 6,
+ "bases": 20,
+ "seconds_per_change": 2.54,
+ "family_x_severity": {
+  "benign|none": 55,
+  "benign_suspicious|none": 26,
+  "harmful|drift": 12,
+  "harmful|latent": 1,
+  "harmful|leak": 6,
+  "harmful|outage": 19,
+  "plausible_wrong|leak": 29,
+  "plausible_wrong|none": 2
+ },
+ "diversity": {
+  "exact_unique": 150,
+  "unique_after_masking_numbers": 135,
+  "templates": 122,
+  "main_operators": 24,
+  "max_items_per_template": 4
+ }
+}

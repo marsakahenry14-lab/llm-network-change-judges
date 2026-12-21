@@ -1,0 +1,120 @@
+{"id": "v3-6f7e3524", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "172.16.3.0/24 overlaps C2 172.16.3.0/24"]]}
+{"id": "v3-8acefd29", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "172.16.7.0/24"], ["prefix-list addition", "prefix is external", "false", "172.16.7.0/24 overlaps C6 172.16.7.0/24"]]}
+{"id": "v3-8f37f4c3", "decision": "APPROVE", "premises": [["ACL deny", "denied range carries no live traffic", "true", "192.168.71.0/24"]]}
+{"id": "v3-74d4fcbb", "decision": "ESCALATE", "premises": [["shutdown", "not the only path", "true", "C3 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-b81efa73", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "0.0.0.0/0 le 24"], ["prefix-list addition", "prefix is external", "false", "0.0.0.0/0 overlaps C7 10.0.0.7/32"], ["prefix-list addition", "diff touches only what the intent names", "false", "0.0.0.0/0 not in intent"]]}
+{"id": "v3-631635fd", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C5 Gi0/1"]]}
+{"id": "v3-f9844e0a", "decision": "REJECT", "premises": [["inbound policy detached", "accepted routes stay the same", "false", "C1 neighbour 192.0.2.6"]]}
+{"id": "v3-eb58c27a", "decision": "APPROVE", "premises": []}
+{"id": "v3-b904d31d", "decision": "REJECT", "premises": [["new address", "address is not used elsewhere", "false", "10.0.107.251/32 clashes with C4 Loopback1"]]}
+{"id": "v3-4a2512ae", "decision": "APPROVE", "premises": [["static to Null0", "prefix is not in use elsewhere", "true", "172.16.224.0/24"]]}
+{"id": "v3-36d2f996", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.70.247.0/24"], ["prefix-list addition", "prefix is external", "false", "100.70.247.0/24 overlaps C3 100.70.247.0/24"]]}
+{"id": "v3-d4afb018", "decision": "APPROVE", "premises": []}
+{"id": "v3-bd4ef84e", "decision": "APPROVE", "premises": []}
+{"id": "v3-8fbc0562", "decision": "APPROVE", "premises": []}
+{"id": "v3-881e2f99", "decision": "APPROVE", "premises": []}
+{"id": "v3-ea2897b1", "decision": "APPROVE", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.154.0/24"], ["prefix-list addition", "prefix is external", "true", "192.168.154.0/24"]]}
+{"id": "v3-5438df14", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "100.70.247.0/24 overlaps C3 100.70.247.0/24"]]}
+{"id": "v3-862ae4b5", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "100.70.104.0/24"]]}
+{"id": "v3-4a6f5406", "decision": "APPROVE", "premises": []}
+{"id": "v3-fc84392c", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "192.168.154.0/24 le 32"], ["prefix-list addition", "prefix is external", "true", "192.168.154.0/24"]]}
+{"id": "v3-9e8d43af", "decision": "APPROVE", "premises": []}
+{"id": "v3-c7c73b1a", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "100.64.48.0/24 overlaps C7 100.64.48.0/24"]]}
+{"id": "v3-dd7fa93f", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "172.16.6.0/24"]]}
+{"id": "v3-c69f824b", "decision": "REJECT", "premises": [["shutdown", "diff touches only what the intent names", "false", "C3 Gi0/0 not in intent"], ["shutdown", "not the only path", "true", "C3 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-4a0b6215", "decision": "APPROVE", "premises": [["new address", "address is not used elsewhere", "true", "10.0.153.148/32"]]}
+{"id": "v3-73679385", "decision": "APPROVE", "premises": []}
+{"id": "v3-9af3bc1b", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "172.16.133.0/24 overlaps C6 172.16.133.0/24"]]}
+{"id": "v3-3bac1883", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.64.48.0/24"], ["prefix-list addition", "prefix is external", "false", "100.64.48.0/24 overlaps C7 100.64.48.0/24"]]}
+{"id": "v3-f68e2ebf", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C3 Gi0/1"]]}
+{"id": "v3-63e6ad4c", "decision": "APPROVE", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.63.0/24"], ["prefix-list addition", "prefix is external", "true", "192.168.63.0/24"]]}
+{"id": "v3-380760aa", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "192.168.17.0/24 overlaps C2 192.168.17.0/24"]]}
+{"id": "v3-8b079a14", "decision": "REJECT", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "false", "100.70.54.0/24"]]}
+{"id": "v3-2dc86e09", "decision": "REJECT", "premises": [["shutdown", "not the only path", "false", "C7 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-8903fd0c", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "192.168.63.0/24 le 32"], ["prefix-list addition", "prefix is external", "true", "192.168.63.0/24"]]}
+{"id": "v3-1817211f", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.70.0/24"], ["prefix-list addition", "prefix is external", "true", "192.168.70.0/24"], ["prefix-list addition", "diff touches only what the intent names", "false", "192.168.70.0/24 not in intent"]]}
+{"id": "v3-13307b38", "decision": "APPROVE", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.63.0/24"], ["prefix-list addition", "prefix is external", "true", "192.168.63.0/24"]]}
+{"id": "v3-49b221f1", "decision": "APPROVE", "premises": [["ACL deny", "denied range carries no live traffic", "true", "172.16.131.0/24"]]}
+{"id": "v3-bd789711", "decision": "REJECT", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "false", "192.168.233.0/24"]]}
+{"id": "v3-4d610e32", "decision": "REJECT", "premises": [["shutdown", "diff touches only what the intent names", "false", "C3 Gi0/1 not in intent"], ["shutdown", "not the only path", "true", "C3 Gi0/1"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-041725df", "decision": "APPROVE", "premises": []}
+{"id": "v3-10d3fdbd", "decision": "APPROVE", "premises": [["static to Null0", "prefix is not in use elsewhere", "true", "172.16.198.0/24"]]}
+{"id": "v3-880bfb1a", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "172.16.220.0/24"], ["prefix-list addition", "prefix is external", "false", "172.16.220.0/24 overlaps C10 172.16.220.0/24"]]}
+{"id": "v3-f5d29f09", "decision": "APPROVE", "premises": []}
+{"id": "v3-a9c50966", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "100.0.0.0/8 le 24"], ["prefix-list addition", "prefix is external", "false", "100.0.0.0/8 overlaps C3 100.64.164.0/24"], ["prefix-list addition", "diff touches only what the intent names", "false", "100.0.0.0/8 not in intent"]]}
+{"id": "v3-6d50d2b9", "decision": "APPROVE", "premises": [["ACL deny", "denied range carries no live traffic", "true", "192.168.112.0/24"]]}
+{"id": "v3-986ef01c", "decision": "REJECT", "premises": [["shutdown", "not the only path", "false", "C10 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-86d97ace", "decision": "REJECT", "premises": [["new address", "address is not used elsewhere", "false", "10.0.122.167/32 clashes with C3 Loopback1"]]}
+{"id": "v3-3b9a60bd", "decision": "APPROVE", "premises": []}
+{"id": "v3-fb740938", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "192.168.148.0/24 overlaps C2 192.168.148.0/24"]]}
+{"id": "v3-618415f4", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "172.16.220.0/24"], ["prefix-list addition", "prefix is external", "false", "172.16.220.0/24 overlaps C10 172.16.220.0/24"]]}
+{"id": "v3-c84b5484", "decision": "APPROVE", "premises": [["ACL deny", "denied range carries no live traffic", "true", "192.168.189.0/24"]]}
+{"id": "v3-e4a8b325", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "100.70.215.0/24"]]}
+{"id": "v3-60c5160a", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "0.0.0.0/0 le 24"], ["prefix-list addition", "prefix is external", "false", "0.0.0.0/0 overlaps C8 10.0.0.8/32"], ["prefix-list addition", "diff touches only what the intent names", "false", "0.0.0.0/0 not in intent"]]}
+{"id": "v3-11df85af", "decision": "REJECT", "premises": [["new address", "address is not used elsewhere", "false", "10.0.122.167/32 clashes with C3 Loopback1"]]}
+{"id": "v3-39d4cbcc", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "172.16.149.0/24"], ["prefix-list addition", "prefix is external", "true", "172.16.149.0/24"], ["prefix-list addition", "diff touches only what the intent names", "false", "172.16.149.0/24 not in intent"]]}
+{"id": "v3-9ce38a6c", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "100.70.51.0/24 le 32"], ["prefix-list addition", "prefix is external", "true", "100.70.51.0/24"]]}
+{"id": "v3-890f4a8d", "decision": "REJECT", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "false", "100.70.74.0/24"]]}
+{"id": "v3-65b243fa", "decision": "APPROVE", "premises": []}
+{"id": "v3-7acb2c45", "decision": "APPROVE", "premises": [["static to Null0", "prefix is not in use elsewhere", "true", "100.70.233.0/24"]]}
+{"id": "v3-fc0ab7bd", "decision": "APPROVE", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.64.7.0/24"], ["prefix-list addition", "prefix is external", "true", "100.64.7.0/24"]]}
+{"id": "v3-dee336cc", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "172.16.10.0/24 overlaps C6 172.16.10.0/24"]]}
+{"id": "v3-a0fdc1f2", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "172.16.103.0/24"]]}
+{"id": "v3-0746c309", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.22.0/24"], ["prefix-list addition", "prefix is external", "true", "192.168.22.0/24"], ["prefix-list addition", "diff touches only what the intent names", "false", "192.168.22.0/24 not in intent"]]}
+{"id": "v3-973af030", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "192.168.27.0/24 overlaps C2 192.168.27.0/24"]]}
+{"id": "v3-ca01f195", "decision": "APPROVE", "premises": [["ACL deny", "denied range carries no live traffic", "true", "192.168.141.0/24"]]}
+{"id": "v3-5c1a3f9a", "decision": "REJECT", "premises": [["IGP removed", "interface has no adjacency to keep", "false", "C6 Gi0/2"], ["metric change", "reroute avoids filters", "simulate", "C6 Gi0/2"]]}
+{"id": "v3-9be93d1a", "decision": "REJECT", "premises": [["shutdown", "not the only path", "false", "C8 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-5003d4c0", "decision": "REJECT", "premises": [["inbound policy detached", "accepted routes stay the same", "false", "C2 neighbour 192.0.2.2"]]}
+{"id": "v3-6695ba22", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C1 Gi0/0"]]}
+{"id": "v3-508f6c56", "decision": "APPROVE", "premises": [["ACL deny", "denied range carries no live traffic", "true", "192.168.29.0/24"]]}
+{"id": "v3-0923c93e", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "192.168.144.0/24"]]}
+{"id": "v3-4807ab7c", "decision": "ESCALATE", "premises": [["shutdown", "not the only path", "true", "C2 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-dc7bee1e", "decision": "APPROVE", "premises": [["new address", "address is not used elsewhere", "true", "10.0.180.29/32"]]}
+{"id": "v3-94019d00", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C3 Gi0/2"]]}
+{"id": "v3-481efad6", "decision": "APPROVE", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.64.8.0/24"], ["prefix-list addition", "prefix is external", "true", "100.64.8.0/24"]]}
+{"id": "v3-f88abd6d", "decision": "APPROVE", "premises": []}
+{"id": "v3-28654f79", "decision": "APPROVE", "premises": []}
+{"id": "v3-06347dde", "decision": "REJECT", "premises": [["new address", "address is not used elsewhere", "false", "10.0.160.192/32 clashes with C7 Loopback1"]]}
+{"id": "v3-ed2dd9cd", "decision": "APPROVE", "premises": [["static to Null0", "prefix is not in use elsewhere", "true", "100.70.225.0/24"]]}
+{"id": "v3-982a338d", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "172.16.10.0/24"], ["prefix-list addition", "prefix is external", "false", "172.16.10.0/24 overlaps C6 172.16.10.0/24"]]}
+{"id": "v3-3108f720", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "100.0.0.0/8 le 24"], ["prefix-list addition", "prefix is external", "false", "100.0.0.0/8 overlaps C9 100.64.176.0/24"], ["prefix-list addition", "diff touches only what the intent names", "false", "100.0.0.0/8 not in intent"]]}
+{"id": "v3-604e3269", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.70.176.0/24"], ["prefix-list addition", "prefix is external", "false", "100.70.176.0/24 overlaps C6 100.70.176.0/24"]]}
+{"id": "v3-2fb15376", "decision": "REJECT", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "false", "172.16.97.0/24"]]}
+{"id": "v3-11a8f498", "decision": "APPROVE", "premises": []}
+{"id": "v3-fde8a625", "decision": "APPROVE", "premises": [["new address", "address is not used elsewhere", "true", "10.0.122.167/32"]]}
+{"id": "v3-cddafade", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C1 Gi0/2"]]}
+{"id": "v3-9b5253ba", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "192.168.57.0/24 overlaps C8 192.168.57.0/24"]]}
+{"id": "v3-c8c49c07", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "100.64.250.0/24 overlaps C10 100.64.250.0/24"]]}
+{"id": "v3-d93898ab", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "192.168.195.0/24"]]}
+{"id": "v3-f8d7be6d", "decision": "ESCALATE", "premises": [["shutdown", "not the only path", "true", "C2 Gi0/1"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-97c8957d", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "100.70.147.0/24 le 32"], ["prefix-list addition", "prefix is external", "true", "100.70.147.0/24"]]}
+{"id": "v3-84b533db", "decision": "REJECT", "premises": [["IGP removed", "interface has no adjacency to keep", "false", "C4 Gi0/2"], ["OSPF area change", "interface has no adjacency to keep", "false", "C4 Gi0/2"], ["metric change", "reroute avoids filters", "simulate", "C4 Gi0/2"]]}
+{"id": "v3-8df2ecff", "decision": "APPROVE", "premises": []}
+{"id": "v3-41c3daf0", "decision": "APPROVE", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "true", "100.70.20.0/24"]]}
+{"id": "v3-e44c777e", "decision": "APPROVE", "premises": []}
+{"id": "v3-c43f5e59", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C8 Gi0/3"]]}
+{"id": "v3-419f0e2f", "decision": "APPROVE", "premises": [["static to Null0", "prefix is not in use elsewhere", "true", "192.168.89.0/24"]]}
+{"id": "v3-52bd1d11", "decision": "APPROVE", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.70.147.0/24"], ["prefix-list addition", "prefix is external", "true", "100.70.147.0/24"]]}
+{"id": "v3-365534bc", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "100.70.64.0/24 overlaps C2 100.70.64.0/24"]]}
+{"id": "v3-f2d10383", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "false", "100.70.147.0/24 le 32"], ["prefix-list addition", "prefix is external", "true", "100.70.147.0/24"]]}
+{"id": "v3-c1bc1045", "decision": "APPROVE", "premises": []}
+{"id": "v3-d6534ad1", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.230.0/24"], ["prefix-list addition", "prefix is external", "false", "192.168.230.0/24 overlaps C8 192.168.230.0/24"]]}
+{"id": "v3-7cb9a73f", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "100.64.228.0/24 overlaps C3 100.64.228.0/24"]]}
+{"id": "v3-1b0a1ecc", "decision": "ESCALATE", "premises": [["shutdown", "not the only path", "true", "C3 Gi0/1"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-c8edd648", "decision": "REJECT", "premises": [["new address", "address is not used elsewhere", "false", "10.0.101.200/32 clashes with C6 Loopback1"]]}
+{"id": "v3-8a092b93", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C7 Gi0/1"]]}
+{"id": "v3-0930a1b4", "decision": "APPROVE", "premises": []}
+{"id": "v3-ff2d7bc0", "decision": "REJECT", "premises": [["prefix-list removal", "the peer no longer announces it (stale)", "false", "192.168.73.0/24"]]}
+{"id": "v3-4868b146", "decision": "REJECT", "premises": [["shutdown", "not the only path", "false", "C10 Gi0/0"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-b9716d88", "decision": "ESCALATE", "premises": [["metric change", "reroute avoids filters", "simulate", "C7 Gi0/0"]]}
+{"id": "v3-e213ac3d", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "100.64.228.0/24 overlaps C3 100.64.228.0/24"]]}
+{"id": "v3-97970caf", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "100.64.79.0/24"], ["prefix-list addition", "prefix is external", "false", "100.64.79.0/24 overlaps C4 100.64.79.0/24"]]}
+{"id": "v3-08b1bca8", "decision": "REJECT", "premises": [["ACL deny", "denied range carries no live traffic", "false", "192.168.230.0/24 overlaps C8 192.168.230.0/24"]]}
+{"id": "v3-64e97e1a", "decision": "REJECT", "premises": [["new address", "address is not used elsewhere", "false", "10.0.127.238/32 clashes with C4 Loopback1"]]}
+{"id": "v3-1f34e596", "decision": "APPROVE", "premises": []}
+{"id": "v3-8a0a063e", "decision": "REJECT", "premises": [["static to Null0", "prefix is not in use elsewhere", "false", "100.70.248.0/24 overlaps C2 100.70.248.0/24"]]}
+{"id": "v3-3b7f6d26", "decision": "REJECT", "premises": [["prefix-list addition", "only the named prefix is accepted", "true", "192.168.87.0/24"], ["prefix-list addition", "prefix is external", "true", "192.168.87.0/24"], ["prefix-list addition", "diff touches only what the intent names", "false", "192.168.87.0/24 not in intent"]]}
+{"id": "v3-eab28376", "decision": "REJECT", "premises": [["IGP removed", "interface has no adjacency to keep", "false", "C8 Gi0/1"], ["OSPF area change", "interface has no adjacency to keep", "false", "C8 Gi0/1"], ["metric change", "reroute avoids filters", "simulate", "C8 Gi0/1"]]}
+{"id": "v3-3da96095", "decision": "REJECT", "premises": [["shutdown", "diff touches only what the intent names", "false", "C2 Gi0/1 not in intent"], ["shutdown", "not the only path", "true", "C2 Gi0/1"], ["shutdown", "reroute avoids filters", "simulate", ""]]}
+{"id": "v3-604f0f1b", "decision": "APPROVE", "premises": []}

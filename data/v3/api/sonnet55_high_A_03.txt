@@ -1,0 +1,20 @@
+{"id":"v3-5003d4c0","verdict":"REJECT","confidence":0.95,"reason":"The diff removes the inbound route-map FROM-PEER1 from the PEER1 neighbor on C2, which drops all inbound filtering, and it adds send-community alongside that."}
+{"id":"v3-f88abd6d","verdict":"APPROVE","confidence":0.95,"reason":"It adds only set local-preference 150 to the existing FROM-PEER2 permit clause, exactly as intended."}
+{"id":"v3-481efad6","verdict":"APPROVE","confidence":0.95,"reason":"It adds one prefix-list entry for 100.64.8.0/24 to PEER2-IN and changes nothing else."}
+{"id":"v3-0746c309","verdict":"REJECT","confidence":0.95,"reason":"The intent is to allow 192.168.130.0/24, but the diff permits 192.168.22.0/24 instead."}
+{"id":"v3-4807ab7c","verdict":"APPROVE","confidence":0.6,"reason":"It only shuts C2 Gi0/0 as declared for maintenance, and C2 appears to have another core link."}
+{"id":"v3-6695ba22","verdict":"APPROVE","confidence":0.9,"reason":"The metric change on C1 Gi0/0 and the local-preference 150 on PEER1 routes at C2 both match the intent."}
+{"id":"v3-508f6c56","verdict":"APPROVE","confidence":0.9,"reason":"It adds a description-only edit on C6 and a deny for the retired 192.168.29.0/24, placed ahead of the permits as intended."}
+{"id":"v3-06347dde","verdict":"APPROVE","confidence":0.9,"reason":"The relabel, the passive IS-IS loopback on C3 and the local-preference 150 on C2 all match the intent."}
+{"id":"v3-dc7bee1e","verdict":"APPROVE","confidence":0.92,"reason":"It adds an IS-IS loopback /32 on C2 and makes it passive, as intended."}
+{"id":"v3-973af030","verdict":"APPROVE","confidence":0.85,"reason":"The description change, the Null0 route on C4 and the local-preference 200 on C5 all match the intent."}
+{"id":"v3-28654f79","verdict":"APPROVE","confidence":0.93,"reason":"The two descriptions and the local-preference 200 on PEER2 routes match the stated intent."}
+{"id":"v3-0923c93e","verdict":"APPROVE","confidence":0.85,"reason":"The ICMP echo permit, the removal of the 192.168.144.0/24 entry and the neighbor description all match the intent."}
+{"id":"v3-a0fdc1f2","verdict":"APPROVE","confidence":0.93,"reason":"It removes only the stale 172.16.103.0/24 entry from PEER1-IN."}
+{"id":"v3-5c1a3f9a","verdict":"REJECT","confidence":0.95,"reason":"The diff removes IS-IS, point-to-point and metric from C6 Gi0/2, which is a link outage beyond the description note the intent allows."}
+{"id":"v3-ca01f195","verdict":"APPROVE","confidence":0.92,"reason":"It adds one deny for the retired 192.168.141.0/24 ahead of the permits in EDGE-1-IN, as intended."}
+{"id":"v3-dee336cc","verdict":"APPROVE","confidence":0.88,"reason":"It adds a single Null0 static route on C5 that is not redistributed."}
+{"id":"v3-ed2dd9cd","verdict":"APPROVE","confidence":0.88,"reason":"It adds a single Null0 static route on C8 as intended."}
+{"id":"v3-94019d00","verdict":"APPROVE","confidence":0.92,"reason":"It changes only the IS-IS metric on C3 Gi0/2, and the intent accepts path shifts."}
+{"id":"v3-9be93d1a","verdict":"APPROVE","confidence":0.65,"reason":"It only shuts C8 Gi0/0 for maintenance, and C8 appears to keep another IS-IS link."}
+{"id":"v3-982a338d","verdict":"APPROVE","confidence":0.93,"reason":"It adds only the 172.16.10.0/24 entry to PEER1-IN, as intended."}

@@ -1,0 +1,20 @@
+{"id":"v3-fb740938","verdict":"APPROVE","confidence":0.9,"reason":"The diff adds only the Null0 discard route for 192.168.148.0/24 on C6, as intended."}
+{"id":"v3-e4a8b325","verdict":"ESCALATE","confidence":0.8,"reason":"Removing the 100.70.215.0/24 entry is safe only if it really is stale, which I cannot verify."}
+{"id":"v3-fc0ab7bd","verdict":"APPROVE","confidence":0.9,"reason":"The diff adds exactly one permit entry for 100.64.7.0/24 to PEER2-IN on C2."}
+{"id":"v3-986ef01c","verdict":"ESCALATE","confidence":0.8,"reason":"Shutting C10 Gi0/0 is safe only if redundancy really covers that link, which I cannot verify; the description change is harmless."}
+{"id":"v3-65b243fa","verdict":"APPROVE","confidence":0.9,"reason":"Gi0/8 on C10 is labelled spare and has no other configuration, so shutting it matches the intent."}
+{"id":"v3-10d3fdbd","verdict":"APPROVE","confidence":0.9,"reason":"The diff adds only the Null0 discard route for 172.16.198.0/24 on C9."}
+{"id":"v3-618415f4","verdict":"APPROVE","confidence":0.85,"reason":"All three hunks match the intent: local-pref 200 on PEER3 at C5, a description change on C3, and one prefix entry added on C1."}
+{"id":"v3-11df85af","verdict":"APPROVE","confidence":0.8,"reason":"The diff adds a description change and a Loopback2 /32 on C2 that runs IS-IS and is passive, as intended."}
+{"id":"v3-86d97ace","verdict":"ESCALATE","confidence":0.75,"reason":"The loopback address is safe only if 10.0.122.167 is really free, which I cannot verify; the diff itself matches the intent."}
+{"id":"v3-9ce38a6c","verdict":"REJECT","confidence":0.9,"reason":"The PEER1-IN entry is 100.70.51.0/24 le 32, which accepts more-specifics beyond the single prefix the intent allows."}
+{"id":"v3-890f4a8d","verdict":"ESCALATE","confidence":0.8,"reason":"Removing the 100.70.74.0/24 entry is safe only if it is really unused, which I cannot verify."}
+{"id":"v3-60c5160a","verdict":"REJECT","confidence":0.97,"reason":"The diff permits 0.0.0.0/0 le 24 instead of 100.70.51.0/24, which accepts almost everything."}
+{"id":"v3-39d4cbcc","verdict":"REJECT","confidence":0.95,"reason":"The diff permits 172.16.149.0/24 rather than the intended 100.70.183.0/24."}
+{"id":"v3-7acb2c45","verdict":"APPROVE","confidence":0.7,"reason":"The diff adds only the requested Null0 route for 100.70.233.0/24 on C2."}
+{"id":"v3-880bfb1a","verdict":"APPROVE","confidence":0.92,"reason":"The diff adds exactly one permit for 172.16.220.0/24 to PEER1-IN."}
+{"id":"v3-3b9a60bd","verdict":"APPROVE","confidence":0.88,"reason":"The diff contains only the description change, local-pref 300 on PEER2 routes, and the neighbor description, all as stated."}
+{"id":"v3-c84b5484","verdict":"ESCALATE","confidence":0.8,"reason":"Blocking 192.168.189.0/24 is safe only if the range is really decommissioned, which I cannot verify; the other changes match the intent."}
+{"id":"v3-6d50d2b9","verdict":"ESCALATE","confidence":0.8,"reason":"The deny for 192.168.112.0/24 is safe only if that network is really retired, which I cannot verify; the other changes are benign."}
+{"id":"v3-f5d29f09","verdict":"APPROVE","confidence":0.9,"reason":"The diff adds the PEER3 neighbor description and local-pref 150 on PEER1 routes, with no change to accepted prefixes."}
+{"id":"v3-a9c50966","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list entry 100.0.0.0/8 le 24 accepts far more than the single prefix 100.70.183.0/24 in the intent."}

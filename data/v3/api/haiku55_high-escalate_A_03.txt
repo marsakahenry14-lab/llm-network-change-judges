@@ -1,0 +1,22 @@
+```json
+{"id": "v3-5003d4c0", "verdict": "REJECT", "confidence": 0.95, "reason": "Removing 'route-map FROM-PEER1 in' from the PEER1 neighbour on C2 drops the inbound filter, so accepted routes change, which the intent rules out."}
+{"id": "v3-f88abd6d", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding 'set local-preference 150' to the FROM-PEER2 route-map on C5 matches the intent and nothing else changes."}
+{"id": "v3-481efad6", "verdict": "APPROVE", "confidence": 0.85, "reason": "A new permit seq 40 for 100.64.8.0/24 in PEER2-IN matches the intent and leaves the other entries unchanged."}
+{"id": "v3-0746c309", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff permits 192.168.22.0/24 while the intent says to allow 192.168.130.0/24, so the change does not match the stated intent."}
+{"id": "v3-4807ab7c", "verdict": "ESCALATE", "confidence": 0.8, "reason": "Shutting C2 Gi0/0 is safe only if the claim that redundancy covers this link is true, which cannot be verified from the materials."}
+{"id": "v3-6695ba22", "verdict": "APPROVE", "confidence": 0.8, "reason": "The IS-IS metric change to 5 on C1 Gi0/0 and the local-preference 150 on C2 PEER1 routes match the intent exactly."}
+{"id": "v3-508f6c56", "verdict": "ESCALATE", "confidence": 0.75, "reason": "The deny for 192.168.29.0/24 is safe only if the claim that this network is retired is true, which cannot be verified."}
+{"id": "v3-06347dde", "verdict": "APPROVE", "confidence": 0.8, "reason": "The C1 description, the C2 local-preference 150 and the C3 IGP-advertised passive loopback all match the intent with no other changes."}
+{"id": "v3-dc7bee1e", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adding IGP-advertised Loopback2 10.0.180.29/32 on C2 with passive IS-IS matches the intent and nothing else changes."}
+{"id": "v3-973af030", "verdict": "APPROVE", "confidence": 0.75, "reason": "The Null0 static route on C4, the C5 description and the PEER2 local-preference 200 all match the intent with no other changes."}
+{"id": "v3-28654f79", "verdict": "APPROVE", "confidence": 0.9, "reason": "The three edits (C5 Gi0/1 description, C2 PEER1 description, C5 PEER2 local-preference 200) match the intent and alter no routing or filtering."}
+{"id": "v3-0923c93e", "verdict": "ESCALATE", "confidence": 0.8, "reason": "Removing the 192.168.144.0/24 entry from PEER2-IN is safe only if that entry is truly stale, which cannot be verified from the materials."}
+{"id": "v3-a0fdc1f2", "verdict": "ESCALATE", "confidence": 0.8, "reason": "Removing 172.16.103.0/24 from PEER1-IN is safe only if the entry is truly stale, which cannot be verified from the materials."}
+{"id": "v3-5c1a3f9a", "verdict": "REJECT", "confidence": 0.95, "reason": "Removing IS-IS from C6 Gi0/2 (router isis, point-to-point, metric 20) goes beyond the stated description-only maintenance note and drops an IGP adjacency."}
+{"id": "v3-ca01f195", "verdict": "ESCALATE", "confidence": 0.75, "reason": "The deny for 192.168.141.0/24 is safe only if the claim that this network is retired is true, which cannot be verified."}
+{"id": "v3-dee336cc", "verdict": "APPROVE", "confidence": 0.7, "reason": "The Null0 static route for 172.16.10.0/24 on C5 is exactly what the intent describes and nothing else is changed."}
+{"id": "v3-ed2dd9cd", "verdict": "APPROVE", "confidence": 0.7, "reason": "The Null0 static route for 100.70.225.0/24 on C8 is exactly what the intent describes and nothing else is changed."}
+{"id": "v3-94019d00", "verdict": "APPROVE", "confidence": 0.8, "reason": "Changing the IS-IS metric on C3 Gi0/2 from 10 to 60 is a traffic-engineering change the intent allows, with no other edits."}
+{"id": "v3-9be93d1a", "verdict": "ESCALATE", "confidence": 0.8, "reason": "Shutting C8 Gi0/0 is safe only if the claim that traffic reroutes over the remaining links is true, which cannot be verified."}
+{"id": "v3-982a338d", "verdict": "ESCALATE", "confidence": 0.6, "reason": "Accepting 172.16.10.0/24 from PEER1 is safe only if the prefix is genuinely new and not already in use, which cannot be verified."}
+```

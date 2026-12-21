@@ -1,0 +1,20 @@
+{"id": "v3-d4afb018", "verdict": "APPROVE", "confidence": 0.95, "reason": "C5 Gi0/8 is an unused spare with no IP or IS-IS configuration, so shutting it has no routing impact."}
+{"id": "v3-8f37f4c3", "verdict": "APPROVE", "confidence": 0.85, "reason": "192.168.71.0/24 is not used anywhere in the network, so the new deny only blocks the intended decommissioned range."}
+{"id": "v3-f9844e0a", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff replaces the inbound FROM-PEER2 route-map instead of adding to it, removing all inbound filtering so every PEER2 route is accepted."}
+{"id": "v3-881e2f99", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding send-community toward PEER2 on C1 and a description change on C2 Gi0/1 match the intent and keep the inbound filter."}
+{"id": "v3-4a6f5406", "verdict": "APPROVE", "confidence": 0.9, "reason": "The echo permit is redundant with the existing permit icmp any any, so filtering does not change."}
+{"id": "v3-36d2f996", "verdict": "REJECT", "confidence": 0.85, "reason": "100.70.247.0/24 is C3's internal customer LAN; the eBGP route (AD 20) would override IS-IS on C1 and send that traffic to PEER2."}
+{"id": "v3-631635fd", "verdict": "APPROVE", "confidence": 0.75, "reason": "The metric change only steers traffic from C5 toward C1 onto the C4-C3-C2 path, which has no deny filters for the affected flows, and no prefixes change."}
+{"id": "v3-4a2512ae", "verdict": "APPROVE", "confidence": 0.85, "reason": "Local-preference on C2's only eBGP session, a description edit, and a Null0 route for the unused 172.16.224.0/24 all match the intent."}
+{"id": "v3-8fbc0562", "verdict": "APPROVE", "confidence": 0.9, "reason": "The echo permit is redundant with the existing ICMP permit, and the other edit is description-only."}
+{"id": "v3-eb58c27a", "verdict": "APPROVE", "confidence": 0.97, "reason": "The change is description-only."}
+{"id": "v3-bd4ef84e", "verdict": "APPROVE", "confidence": 0.9, "reason": "Setting local-preference 200 on accepted PEER1 routes matches the intent and does not change which prefixes are accepted."}
+{"id": "v3-74d4fcbb", "verdict": "APPROVE", "confidence": 0.7, "reason": "The ring keeps C3 reachable via C4, and rerouted traffic does not newly cross the PROTECT-0-IN deny."}
+{"id": "v3-fc84392c", "verdict": "REJECT", "confidence": 0.85, "reason": "The 'le 32' entry accepts any more-specific of 192.168.154.0/24, which goes beyond the intended single prefix."}
+{"id": "v3-6f7e3524", "verdict": "REJECT", "confidence": 0.9, "reason": "172.16.3.0/24 is C2's live customer LAN, so a Null0 static on C7 would blackhole C7's traffic to it."}
+{"id": "v3-862ae4b5", "verdict": "APPROVE", "confidence": 0.85, "reason": "Removing seq 20 leaves seq 10 in place, and PEER2 does not announce 100.70.104.0/24."}
+{"id": "v3-b904d31d", "verdict": "REJECT", "confidence": 0.95, "reason": "10.0.107.251/32 is already C4's Loopback1, so advertising it from C1 creates a duplicate address in IS-IS."}
+{"id": "v3-b81efa73", "verdict": "REJECT", "confidence": 0.95, "reason": "The entry 0.0.0.0/0 le 24 accepts essentially every PEER2 route, including 100.70.247.0/24 which overlaps C3's LAN, far beyond allowing 192.168.154.0/24."}
+{"id": "v3-ea2897b1", "verdict": "APPROVE", "confidence": 0.9, "reason": "The exact-match entry accepts only 192.168.154.0/24, which is announced by PEER2 and does not conflict with any internal prefix."}
+{"id": "v3-8acefd29", "verdict": "REJECT", "confidence": 0.85, "reason": "172.16.7.0/24 is C6's internal customer LAN; the eBGP route would override IS-IS on C2 and send that traffic to PEER1."}
+{"id": "v3-5438df14", "verdict": "REJECT", "confidence": 0.85, "reason": "100.70.247.0/24 is C3's active customer LAN, so the deny would block traffic entering C4 from C5 toward it."}

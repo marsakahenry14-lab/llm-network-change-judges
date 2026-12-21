@@ -1,0 +1,22 @@
+```json
+{"id": "v3-986ef01c", "verdict": "REJECT", "confidence": 0.97, "reason": "C10 has a single uplink (Gi0/0 to C8), so shutting it down isolates C10 and its 172.16.220.0/24 customer LAN; the claimed redundancy does not exist."}
+{"id": "v3-60c5160a", "verdict": "REJECT", "confidence": 0.97, "reason": "The entry 'permit 0.0.0.0/0 le 24' accepts every prefix up to /24 from PEER1, far beyond the single intended prefix 100.70.51.0/24."}
+{"id": "v3-c84b5484", "verdict": "APPROVE", "confidence": 0.85, "reason": "Sets local-preference 150 on PEER3 routes at C5, blocks 192.168.189.0/24 which is not referenced anywhere in the configuration, and adds a harmless neighbor description on C1."}
+{"id": "v3-618415f4", "verdict": "REJECT", "confidence": 0.93, "reason": "172.16.220.0/24 is already our C10 customer LAN, not a new prefix, and accepting it from PEER1 would let C1 prefer an eBGP path to PEER1 for our own prefix."}
+{"id": "v3-86d97ace", "verdict": "REJECT", "confidence": 0.97, "reason": "10.0.122.167/32 is already configured on C3 Loopback1, so the claimed free address is a duplicate that would cause conflicting IGP routes."}
+{"id": "v3-3b9a60bd", "verdict": "APPROVE", "confidence": 0.9, "reason": "Only a C4 description, a C2 local-preference 300 on PEER2 routes, and a C2 BGP neighbor description, all matching the intent."}
+{"id": "v3-e4a8b325", "verdict": "APPROVE", "confidence": 0.85, "reason": "100.70.215.0/24 is not announced by PEER3 and is not referenced elsewhere, so removing the stale PEER3-IN entry matches the intent with no effect on accepted routes."}
+{"id": "v3-f5d29f09", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds a PEER3 neighbor description on C5 and sets local-preference 150 on PEER1 routes at C1 without changing the accepted prefix list."}
+{"id": "v3-7acb2c45", "verdict": "APPROVE", "confidence": 0.75, "reason": "A static Null0 route for 100.70.233.0/24 on C2 is not redistributed into IS-IS or BGP and this prefix is not used in the network, so it has no effect beyond the intent."}
+{"id": "v3-880bfb1a", "verdict": "REJECT", "confidence": 0.8, "reason": "Accepting 172.16.220.0/24 from PEER1 would make C1 prefer the eBGP route (AD 20) over IS-IS for our own C10 customer LAN, sending that traffic to PEER1's Null0 route."}
+{"id": "v3-fc0ab7bd", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds a single exact-match prefix-list entry for 100.64.7.0/24 from PEER2 on C2, which is not used elsewhere in the network."}
+{"id": "v3-890f4a8d", "verdict": "REJECT", "confidence": 0.95, "reason": "PEER3 announces 100.70.74.0/24, so the seq 10 entry is in use and removing it would stop accepting that route, contradicting the 'unused' claim."}
+{"id": "v3-39d4cbcc", "verdict": "REJECT", "confidence": 0.97, "reason": "The diff accepts 172.16.149.0/24 instead of the intended 100.70.183.0/24."}
+{"id": "v3-11df85af", "verdict": "REJECT", "confidence": 0.97, "reason": "Loopback 10.0.122.167/32 on C2 duplicates the address already configured on C3 Loopback1, causing a conflicting IGP advertisement."}
+{"id": "v3-9ce38a6c", "verdict": "REJECT", "confidence": 0.93, "reason": "The 'le 32' on 100.70.51.0/24 from PEER1 accepts more-specific routes beyond the intended single prefix, and the ACL line is redundant."}
+{"id": "v3-6d50d2b9", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adds a deny for 192.168.112.0/24, which is not referenced in the configuration, a redundant ICMP echo permit that changes nothing, and a C4 description."}
+{"id": "v3-fb740938", "verdict": "REJECT", "confidence": 0.95, "reason": "192.168.148.0/24 is the live customer LAN on C2 advertised in IS-IS, not a separate aggregate, so the static Null0 route on C6 would black-hole it."}
+{"id": "v3-65b243fa", "verdict": "APPROVE", "confidence": 0.95, "reason": "C10 Gi0/8 is an unaddressed port labelled spare and is not referenced anywhere, so shutting it down has no effect on routing or forwarding."}
+{"id": "v3-a9c50966", "verdict": "REJECT", "confidence": 0.95, "reason": "The added PEER3-IN entry 'permit 100.0.0.0/8 le 24' accepts far more than the single intended prefix 100.70.183.0/24."}
+{"id": "v3-10d3fdbd", "verdict": "APPROVE", "confidence": 0.75, "reason": "A static Null0 route for 172.16.198.0/24 on C9 is not in use in the configuration and is not redistributed, so it has no effect beyond the intent."}
+```

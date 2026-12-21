@@ -1,0 +1,20 @@
+{"id": "v3-c8c49c07", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adds a deny for destination 100.64.250.0/24 ahead of the permits in EDGE-1-IN on C3, as intended, with no other change."}
+{"id": "v3-52bd1d11", "verdict": "APPROVE", "confidence": 0.92, "reason": "Adds an exact-match permit for 100.70.147.0/24 to PEER2-IN and leaves the other entries untouched."}
+{"id": "v3-41c3daf0", "verdict": "APPROVE", "confidence": 0.9, "reason": "Removes only the seq 20 entry for 100.70.20.0/24 from PEER2-IN, as intended."}
+{"id": "v3-d93898ab", "verdict": "APPROVE", "confidence": 0.9, "reason": "Removes the stale 192.168.195.0/24 entry and adds a cosmetic neighbor description, matching both parts of the intent."}
+{"id": "v3-e44c777e", "verdict": "APPROVE", "confidence": 0.85, "reason": "send-community only affects outbound attributes to PEER2 and does not change accepted routes."}
+{"id": "v3-419f0e2f", "verdict": "APPROVE", "confidence": 0.65, "reason": "The C2 description cites CHG-7242 rather than CHG-7376, which is cosmetic only; the C8 description and the C9 Null0 aggregate route match the intent."}
+{"id": "v3-8df2ecff", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds a redundant ICMP echo permit to EDGE-1-IN that does not change filtering behaviour."}
+{"id": "v3-f8d7be6d", "verdict": "APPROVE", "confidence": 0.6, "reason": "Shuts C2 Gi0/1 and adds a PEER2 description as declared; C2 appears to keep other core links for rerouting, but this cannot be verified from the diff alone."}
+{"id": "v3-c43f5e59", "verdict": "APPROVE", "confidence": 0.65, "reason": "Raises an OSPF cost to 100 as intended (the diff does not show which interface the hunk belongs to) and adds a harmless echo permit after the existing deny."}
+{"id": "v3-84b533db", "verdict": "REJECT", "confidence": 0.95, "reason": "Besides the description edit, it removes OSPF from C4 Gi0/2, which drops the C4-C8 adjacency."}
+{"id": "v3-11a8f498", "verdict": "APPROVE", "confidence": 0.9, "reason": "Sets local-preference 300 in FROM-PEER1 without altering the prefix match."}
+{"id": "v3-cddafade", "verdict": "APPROVE", "confidence": 0.85, "reason": "Changes only the OSPF cost from 10 to 100 on the C1 interface, as intended."}
+{"id": "v3-365534bc", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds the deny for 100.70.64.0/24 on C5 and a cosmetic PEER2 description on C8, matching the intent."}
+{"id": "v3-f2d10383", "verdict": "REJECT", "confidence": 0.92, "reason": "The 'le 32' on the new PEER2-IN entry accepts every more-specific of 100.70.147.0/24, which is beyond the intent."}
+{"id": "v3-9b5253ba", "verdict": "APPROVE", "confidence": 0.8, "reason": "Installs exactly the declared Null0 static route for 192.168.57.0/24 on C10."}
+{"id": "v3-2fb15376", "verdict": "APPROVE", "confidence": 0.8, "reason": "The description edit, the stale 172.16.97.0/24 removal and local-preference 150 on PEER2 all match the intent."}
+{"id": "v3-604e3269", "verdict": "APPROVE", "confidence": 0.92, "reason": "Adds an exact-match permit for 100.70.176.0/24 only."}
+{"id": "v3-3108f720", "verdict": "REJECT", "confidence": 0.97, "reason": "The prefix-list entry 100.0.0.0/8 le 24 accepts a huge range of prefixes instead of just 100.70.147.0/24."}
+{"id": "v3-fde8a625", "verdict": "APPROVE", "confidence": 0.75, "reason": "Adds a passive /32 management loopback in OSPF on C2 and local-preference 300 for PEER1 on C4, both as intended."}
+{"id": "v3-97c8957d", "verdict": "REJECT", "confidence": 0.92, "reason": "The 'le 32' accepts more-specifics of 100.70.147.0/24, which goes beyond 'nothing else'."}

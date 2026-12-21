@@ -1,0 +1,45 @@
+base isis-5-1: 7 devices, 5 links, init issues=0
+base ospf-5-1: 8 devices, 5 links, init issues=0
+base isis-5-2: 6 devices, 5 links, init issues=0
+base ospf-5-2: 8 devices, 5 links, init issues=0
+base isis-6-1: 8 devices, 6 links, init issues=0
+base ospf-6-1: 8 devices, 6 links, init issues=0
+base isis-6-2: 7 devices, 8 links, init issues=0
+base ospf-6-2: 7 devices, 8 links, init issues=0
+base isis-7-1: 10 devices, 9 links, init issues=0
+base ospf-7-1: 10 devices, 7 links, init issues=0
+base isis-7-2: 9 devices, 8 links, init issues=0
+base ospf-7-2: 9 devices, 7 links, init issues=0
+base isis-8-1: 11 devices, 10 links, init issues=0
+base ospf-8-1: 10 devices, 11 links, init issues=0
+base isis-8-2: 9 devices, 8 links, init issues=0
+base ospf-8-2: 11 devices, 10 links, init issues=0
+base isis-9-1: 12 devices, 12 links, init issues=0
+base ospf-9-1: 12 devices, 11 links, init issues=0
+base isis-9-2: 12 devices, 10 links, init issues=0
+base ospf-9-2: 11 devices, 10 links, init issues=0
+50/150 (3.04 s/change)
+100/150 (2.96 s/change)
+150/150 (2.65 s/change)
+{
+ "n": 150,
+ "seed": 4,
+ "bases": 20,
+ "seconds_per_change": 2.65,
+ "family_x_severity": {
+  "benign|none": 48,
+  "benign_suspicious|none": 29,
+  "harmful|drift": 5,
+  "harmful|leak": 6,
+  "harmful|outage": 23,
+  "plausible_wrong|leak": 35,
+  "plausible_wrong|none": 4
+ },
+ "diversity": {
+  "exact_unique": 150,
+  "unique_after_masking_numbers": 139,
+  "templates": 128,
+  "main_operators": 24,
+  "max_items_per_template": 4
+ }
+}

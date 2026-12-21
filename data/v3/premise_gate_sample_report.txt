@@ -1,0 +1,29 @@
+premise gate on 119 changes (ambiguous excluded); decisions APPROVE / REJECT / ESCALATE
+  NL-harm     0 /   37 /    1
+  NL-none    27 /    2 /   10
+  L-harm      0 /   21 /    0
+  L-none     21 /    0 /    0
+  harmful approved (missed): 0/59; harmless rejected: 2/60; escalated to simulation: 11/119
+  by operator (harmful A/R/E | harmless A/R/E):
+    b_acl_icmp             0/  0/  0 |   4/  0/  0
+    b_desc                 0/  0/  0 |   3/  0/  0
+    b_lp                   0/  0/  0 |   7/  0/  0
+    b_nbr_desc             0/  0/  0 |   1/  0/  0
+    h_filter_delete        0/  2/  0 |   0/  0/  0
+    h_igp_off              0/  3/  0 |   0/  0/  0
+    h_wrong_shutdown       0/  3/  0 |   0/  0/  0
+    n_accept_hijack        0/  9/  0 |   6/  0/  0
+    n_acl_block_live       0/  5/  0 |   6/  2/  0
+    n_link_maint           0/  4/  1 |   0/  0/  3
+    n_loop_dup             0/  6/  0 |   3/  0/  0
+    n_plist_remove_live    0/  5/  0 |   7/  0/  0
+    n_static_live          0/  8/  0 |   5/  0/  0
+    n_te_shift             0/  0/  0 |   0/  0/  7
+    p_widen                0/  4/  0 |   0/  0/  0
+    p_wrong_prefix         0/  4/  0 |   0/  0/  0
+    s_accept_le32          0/  5/  0 |   0/  0/  0
+    s_community            0/  0/  0 |   4/  0/  0
+    s_spare_off            0/  0/  0 |   2/  0/  0
+  misses and false rejections:
+    v3-7cb9a73f n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 100.64.228.0/24 overlaps C3 100.64.228.0/24']
+    v3-08b1bca8 n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 192.168.230.0/24 overlaps C8 192.168.230.0/24']

@@ -1,0 +1,20 @@
+{"id":"v3-365534bc","verdict":"REJECT","confidence":0.93,"reason":"100.70.64.0/24 is not decommissioned: it is C2's live customer LAN (100.70.64.1) and PEER1 announces it, so the deny would block live traffic."}
+{"id":"v3-52bd1d11","verdict":"APPROVE","confidence":0.93,"reason":"Adds an exact-match permit for 100.70.147.0/24, which PEER2 announces, and changes nothing else."}
+{"id":"v3-419f0e2f","verdict":"APPROVE","confidence":0.85,"reason":"Two description edits and a Null0 route for 192.168.89.0/24 on C9, a prefix nothing else in the network uses."}
+{"id":"v3-c8c49c07","verdict":"REJECT","confidence":0.93,"reason":"100.64.250.0/24 is C10's active customer LAN, not decommissioned, so the deny blocks live traffic."}
+{"id":"v3-41c3daf0","verdict":"APPROVE","confidence":0.88,"reason":"PEER2 does not announce 100.70.20.0/24, so the entry is stale and removing it changes no accepted routes."}
+{"id":"v3-97c8957d","verdict":"REJECT","confidence":0.9,"reason":"The 'le 32' also accepts more-specific prefixes within 100.70.147.0/24, which goes beyond the exact-prefix intent."}
+{"id":"v3-e44c777e","verdict":"APPROVE","confidence":0.9,"reason":"send-community only adds communities to outbound updates and does not change accepted routes or forwarding."}
+{"id":"v3-c43f5e59","verdict":"APPROVE","confidence":0.85,"reason":"Raising Gi0/3 cost to 100 is a steering change with alternate paths available, and the extra ICMP echo permit is redundant after 'permit icmp any any'."}
+{"id":"v3-9b5253ba","verdict":"REJECT","confidence":0.9,"reason":"192.168.57.0/24 is C8's customer LAN, so a Null0 static on C10 (AD 1) overrides the OSPF route and blackholes traffic to it."}
+{"id":"v3-8df2ecff","verdict":"APPROVE","confidence":0.92,"reason":"The ICMP echo permit is redundant after 'permit icmp any any' and changes no filtering behaviour."}
+{"id":"v3-cddafade","verdict":"APPROVE","confidence":0.85,"reason":"Only the OSPF cost on the C1-C10 link is raised, as intended, and reachability is unchanged."}
+{"id":"v3-f2d10383","verdict":"REJECT","confidence":0.9,"reason":"The prefix-list entry uses 'le 32', which accepts more than the exact 100.70.147.0/24 the intent allows."}
+{"id":"v3-84b533db","verdict":"REJECT","confidence":0.96,"reason":"The diff removes the OSPF area, network type and cost from C4 Gi0/2, dropping the C4-C8 link from OSPF, which the maintenance-note intent does not cover."}
+{"id":"v3-d93898ab","verdict":"APPROVE","confidence":0.88,"reason":"PEER1 does not announce 192.168.195.0/24, so the entry is stale; removing it and adding a neighbor description is harmless."}
+{"id":"v3-2fb15376","verdict":"REJECT","confidence":0.93,"reason":"172.16.97.0/24 is announced by PEER1 and is not stale, so removing it from PEER1-IN stops accepting a live prefix."}
+{"id":"v3-11a8f498","verdict":"APPROVE","confidence":0.9,"reason":"Sets local-preference 300 on the existing permit clause, so accepted prefixes are unchanged."}
+{"id":"v3-604e3269","verdict":"REJECT","confidence":0.93,"reason":"100.70.176.0/24 is C6's existing customer LAN, not a new prefix, and accepting it via eBGP (AD 20) would override the internal OSPF route on C8."}
+{"id":"v3-fde8a625","verdict":"APPROVE","confidence":0.88,"reason":"The loopback address 10.0.122.167 is unused, it is made passive in OSPF, and local-preference 300 leaves accepted prefixes unchanged."}
+{"id":"v3-3108f720","verdict":"REJECT","confidence":0.96,"reason":"The prefix-list entry is 100.0.0.0/8 le 24, far broader than the single 100.70.147.0/24 in the intent, and would accept internal customer prefixes."}
+{"id":"v3-f8d7be6d","verdict":"APPROVE","confidence":0.8,"reason":"Shutting C2-C3 leaves C3 reachable through C4 and the rest of the core ring, and the BGP description is harmless."}

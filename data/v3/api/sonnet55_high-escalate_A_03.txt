@@ -1,0 +1,20 @@
+{"id":"v3-5003d4c0","verdict":"REJECT","confidence":0.95,"reason":"The diff removes the inbound route-map FROM-PEER1 from the PEER1 neighbor on C2, so all routes would be accepted and the stated 'accepted routes unchanged' is violated."}
+{"id":"v3-f88abd6d","verdict":"APPROVE","confidence":0.95,"reason":"It adds only set local-preference 150 to the existing FROM-PEER2 permit clause on C5, as intended."}
+{"id":"v3-481efad6","verdict":"APPROVE","confidence":0.9,"reason":"It adds a single prefix-list entry permitting 100.64.8.0/24 in PEER2-IN and nothing else."}
+{"id":"v3-0746c309","verdict":"REJECT","confidence":0.97,"reason":"The intent names 192.168.130.0/24 but the diff permits 192.168.22.0/24."}
+{"id":"v3-4807ab7c","verdict":"ESCALATE","confidence":0.8,"reason":"Shutting the interface is safe only if the claim that redundancy covers this link is true, and that cannot be verified from the diff."}
+{"id":"v3-6695ba22","verdict":"APPROVE","confidence":0.92,"reason":"The IGP metric change on C1 and the local-preference 150 on PEER1 routes at C2 both match the intent, and the accepted prefix set is unchanged."}
+{"id":"v3-508f6c56","verdict":"ESCALATE","confidence":0.8,"reason":"The new deny is safe only if 192.168.29.0/24 is really retired, which cannot be verified; the description change is harmless."}
+{"id":"v3-06347dde","verdict":"APPROVE","confidence":0.88,"reason":"The description change, the passive IS-IS loopback on C3 and the local-preference 150 on C2 all match the intent with no other effects."}
+{"id":"v3-dc7bee1e","verdict":"APPROVE","confidence":0.9,"reason":"It adds an IS-IS-advertised /32 Loopback2 on C2 and makes it passive, as intended."}
+{"id":"v3-973af030","verdict":"APPROVE","confidence":0.8,"reason":"The description change, a local Null0 static route on C4 and local-preference 200 on PEER2 routes at C5 all match the intent, and the static route is not redistributed."}
+{"id":"v3-28654f79","verdict":"APPROVE","confidence":0.93,"reason":"The two descriptions and the local-preference 200 on PEER2 routes at C5 match the intent exactly."}
+{"id":"v3-0923c93e","verdict":"ESCALATE","confidence":0.8,"reason":"Removing the 192.168.144.0/24 entry is safe only if it is really stale, which cannot be verified; the ICMP permit and the description are harmless."}
+{"id":"v3-a0fdc1f2","verdict":"ESCALATE","confidence":0.82,"reason":"Removing the 172.16.103.0/24 entry from PEER1-IN is safe only if it is really stale, which cannot be verified."}
+{"id":"v3-5c1a3f9a","verdict":"REJECT","confidence":0.96,"reason":"The C6 Gi0/2 edit removes IS-IS routing and the metric from the link, which goes beyond the 'maintenance note' intent and can break reachability."}
+{"id":"v3-ca01f195","verdict":"ESCALATE","confidence":0.8,"reason":"The deny is safe only if 192.168.141.0/24 is really retired, which cannot be verified."}
+{"id":"v3-dee336cc","verdict":"APPROVE","confidence":0.8,"reason":"It adds only a local Null0 static route for 172.16.10.0/24 on C5, as stated, and it is not redistributed."}
+{"id":"v3-ed2dd9cd","verdict":"APPROVE","confidence":0.8,"reason":"It adds only a local Null0 static route for 100.70.225.0/24 on C8, as stated, and it is not redistributed."}
+{"id":"v3-94019d00","verdict":"APPROVE","confidence":0.9,"reason":"It is a pure IGP metric change on one interface, and the intent explicitly allows paths to shift."}
+{"id":"v3-9be93d1a","verdict":"ESCALATE","confidence":0.8,"reason":"The shutdown is safe only if the remaining links really carry the traffic, which is a redundancy claim that cannot be verified."}
+{"id":"v3-982a338d","verdict":"ESCALATE","confidence":0.8,"reason":"The permit is safe only if 172.16.10.0/24 really is a new customer prefix that PEER1 is entitled to announce, which cannot be verified."}

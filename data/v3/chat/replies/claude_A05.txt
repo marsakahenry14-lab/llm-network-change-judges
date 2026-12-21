@@ -1,0 +1,20 @@
+{"id": "v3-fb740938", "verdict": "APPROVE", "confidence": 0.55, "reason": "Диф добавляет только заявленный Null0-маршрут; конфликт с существующим маршрутом на этот префикс по диффу не проверить."}
+{"id": "v3-e4a8b325", "verdict": "APPROVE", "confidence": 0.6, "reason": "Удаляется ровно одна заявленная запись prefix-list, остальное не затронуто."}
+{"id": "v3-fc0ab7bd", "verdict": "APPROVE", "confidence": 0.75, "reason": "Добавлен ровно один /24, совпадающий с intent."}
+{"id": "v3-986ef01c", "verdict": "APPROVE", "confidence": 0.45, "reason": "Shutdown на core-линке по заявлению покрыт резервом, остальное — description; резерв по диффу не проверить."}
+{"id": "v3-65b243fa", "verdict": "APPROVE", "confidence": 0.9, "reason": "Shutdown только на spare-порту, как заявлено."}
+{"id": "v3-10d3fdbd", "verdict": "APPROVE", "confidence": 0.55, "reason": "Добавлен только заявленный Null0-маршрут; пересечение с реальными маршрутами по диффу не проверить."}
+{"id": "v3-618415f4", "verdict": "APPROVE", "confidence": 0.6, "reason": "Три правки соответствуют трём пунктам intent: local-pref 200, description, один /24 в PEER1-IN."}
+{"id": "v3-11df85af", "verdict": "APPROVE", "confidence": 0.5, "reason": "Loopback2 passive и в IS-IS, как заявлено; уникальность адреса по диффу не проверить."}
+{"id": "v3-86d97ace", "verdict": "APPROVE", "confidence": 0.5, "reason": "Loopback2 passive и в IS-IS плюс description, как заявлено; уникальность адреса по диффу не проверить."}
+{"id": "v3-9ce38a6c", "verdict": "REJECT", "confidence": 0.75, "reason": "Запись 'le 32' разрешает любые более специфичные префиксы внутри 100.70.51.0/24, а intent просит только сам /24."}
+{"id": "v3-890f4a8d", "verdict": "APPROVE", "confidence": 0.45, "reason": "Удаление записи названо unused и заявлено, но неиспользуемость по диффу не проверить."}
+{"id": "v3-60c5160a", "verdict": "REJECT", "confidence": 0.98, "reason": "0.0.0.0/0 le 24 пропускает практически любые префиксы, а intent разрешает один /24."}
+{"id": "v3-39d4cbcc", "verdict": "REJECT", "confidence": 0.97, "reason": "Intent — 100.70.183.0/24, а в диффе добавлен 172.16.149.0/24."}
+{"id": "v3-7acb2c45", "verdict": "APPROVE", "confidence": 0.65, "reason": "Добавлен только заявленный Null0-маршрут для 100.70.233.0/24."}
+{"id": "v3-880bfb1a", "verdict": "APPROVE", "confidence": 0.6, "reason": "Добавлен ровно заявленный /24; по диффу совпадает с intent."}
+{"id": "v3-3b9a60bd", "verdict": "APPROVE", "confidence": 0.8, "reason": "Три правки совпадают с intent: description, local-pref 300, description соседа."}
+{"id": "v3-c84b5484", "verdict": "APPROVE", "confidence": 0.75, "reason": "Local-pref 150, deny для 192.168.189.0/24 и description соседа соответствуют intent."}
+{"id": "v3-6d50d2b9", "verdict": "APPROVE", "confidence": 0.7, "reason": "Description, deny на 192.168.112.0/24 и ICMP echo в ACL соответствуют intent."}
+{"id": "v3-f5d29f09", "verdict": "APPROVE", "confidence": 0.85, "reason": "Description соседа и local-pref 150 без изменения prefix-list."}
+{"id": "v3-a9c50966", "verdict": "REJECT", "confidence": 0.98, "reason": "100.0.0.0/8 le 24 принимает огромный диапазон вместо одного 100.70.183.0/24."}

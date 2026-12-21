@@ -1,0 +1,12 @@
+{
+ "n": 400,
+ "seed": 2,
+ "seconds_per_change": 0.817,
+ "family_x_severity": {
+  "benign|none": 186,
+  "harmful|drift": 33,
+  "harmful|leak": 24,
+  "harmful|outage": 68,
+  "plausible_wrong|leak": 89
+ }
+}

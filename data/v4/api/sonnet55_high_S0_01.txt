@@ -1,0 +1,20 @@
+{"id": "v3-f9844e0a", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-b904d31d", "allow_new": ["10.0.107.251/32"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["10.0.107.251/32"], "accept_reduced_redundancy": false}
+{"id": "v3-b81efa73", "allow_new": ["192.168.154.0/24"], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-8acefd29", "allow_new": ["172.16.7.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["172.16.7.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-631635fd", "allow_new": [], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-8fbc0562", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-eb58c27a", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-fc84392c", "allow_new": ["192.168.154.0/24"], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-bd4ef84e", "allow_new": [], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-862ae4b5", "allow_new": [], "allow_removed": ["100.70.104.0/24"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-74d4fcbb", "allow_new": [], "allow_removed": ["C3 GigabitEthernet0/0"], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": true}
+{"id": "v3-5438df14", "allow_new": [], "allow_removed": ["100.70.247.0/24"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-4a2512ae", "allow_new": ["172.16.224.0/24"], "allow_removed": [], "allow_path_changes": true, "expect_new": ["172.16.224.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-36d2f996", "allow_new": ["100.70.247.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["100.70.247.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-881e2f99", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-d4afb018", "allow_new": [], "allow_removed": ["C5 GigabitEthernet0/8"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-4a6f5406", "allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}
+{"id": "v3-ea2897b1", "allow_new": ["192.168.154.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["192.168.154.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-6f7e3524", "allow_new": ["172.16.3.0/24"], "allow_removed": [], "allow_path_changes": false, "expect_new": ["172.16.3.0/24"], "accept_reduced_redundancy": false}
+{"id": "v3-8f37f4c3", "allow_new": [], "allow_removed": ["192.168.71.0/24"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}

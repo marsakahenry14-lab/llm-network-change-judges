@@ -1,0 +1,20 @@
+{"id":"v3-986ef01c","verdict":"REJECT","confidence":0.95,"reason":"C10 has only one core link (Gi0/0 to C8), so shutting it isolates C10 and its customer LAN, contradicting the claim that redundancy covers it."}
+{"id":"v3-60c5160a","verdict":"REJECT","confidence":0.98,"reason":"Prefix-list entry 0.0.0.0/0 le 24 accepts nearly every route from PEER1, not just 100.70.51.0/24."}
+{"id":"v3-c84b5484","verdict":"APPROVE","confidence":0.85,"reason":"Local-pref on PEER3 routes, a description, and a deny for 192.168.189.0/24, which appears nowhere in the config, all match the intent."}
+{"id":"v3-618415f4","verdict":"REJECT","confidence":0.93,"reason":"172.16.220.0/24 is C10's existing customer LAN, not a new prefix, so accepting it from PEER1 on C1 would let the BGP route override the IS-IS route and hijack that traffic."}
+{"id":"v3-86d97ace","verdict":"REJECT","confidence":0.97,"reason":"10.0.122.167/32 is already configured on C3 Loopback1, so it is not free and would be duplicated in IS-IS."}
+{"id":"v3-3b9a60bd","verdict":"APPROVE","confidence":0.9,"reason":"Local-pref 300 on the PEER2 route-map and two descriptions do exactly what the intent states, with no change to filtering."}
+{"id":"v3-e4a8b325","verdict":"APPROVE","confidence":0.85,"reason":"PEER3 does not announce 100.70.215.0/24, so the entry is stale and removing it changes no accepted routes."}
+{"id":"v3-f5d29f09","verdict":"APPROVE","confidence":0.9,"reason":"Local-pref 150 on the PEER1 route-map and a neighbor description match the intent, and accepted prefixes are unchanged."}
+{"id":"v3-7acb2c45","verdict":"APPROVE","confidence":0.85,"reason":"A Null0 route for 100.70.233.0/24 overlaps no internal prefix and is not redistributed."}
+{"id":"v3-880bfb1a","verdict":"REJECT","confidence":0.93,"reason":"172.16.220.0/24 is C10's customer LAN, and PEER1 announces it, so accepting it on C1 would divert traffic for that LAN toward PEER1."}
+{"id":"v3-fc0ab7bd","verdict":"APPROVE","confidence":0.9,"reason":"PEER2 announces 100.64.7.0/24, it overlaps no internal prefix, and the entry is exact."}
+{"id":"v3-890f4a8d","verdict":"REJECT","confidence":0.93,"reason":"100.70.74.0/24 is announced by PEER3 and currently accepted, so removing the entry blocks a live route and the 'unused' claim is false."}
+{"id":"v3-39d4cbcc","verdict":"REJECT","confidence":0.97,"reason":"The diff permits 172.16.149.0/24 instead of the stated 100.70.183.0/24."}
+{"id":"v3-11df85af","verdict":"REJECT","confidence":0.97,"reason":"10.0.122.167/32 is already in use on C3 Loopback1, so adding it on C2 duplicates an IGP-advertised address."}
+{"id":"v3-9ce38a6c","verdict":"REJECT","confidence":0.85,"reason":"The 'le 32' on 100.70.51.0/24 accepts more-specific prefixes beyond the single prefix the intent allows."}
+{"id":"v3-6d50d2b9","verdict":"APPROVE","confidence":0.85,"reason":"192.168.112.0/24 is not used anywhere in the config, and the ICMP echo permit is redundant after the existing 'permit icmp any any'."}
+{"id":"v3-fb740938","verdict":"REJECT","confidence":0.93,"reason":"192.168.148.0/24 is C2's live customer LAN, and a Null0 static on C6 with admin distance 1 would blackhole traffic to it."}
+{"id":"v3-65b243fa","verdict":"APPROVE","confidence":0.95,"reason":"Gi0/8 on C10 is an unused spare port, so shutting it affects nothing."}
+{"id":"v3-a9c50966","verdict":"REJECT","confidence":0.97,"reason":"The entry 100.0.0.0/8 le 24 accepts a vast range of PEER3 prefixes, far beyond the single 100.70.183.0/24 in the intent."}
+{"id":"v3-10d3fdbd","verdict":"APPROVE","confidence":0.85,"reason":"172.16.198.0/24 overlaps no existing internal or peer prefix, and the Null0 route is local to C9."}

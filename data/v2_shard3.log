@@ -1,0 +1,46 @@
+base isis-5-1: 7 devices, 5 links, init issues=0
+base ospf-5-1: 8 devices, 5 links, init issues=0
+base isis-5-2: 6 devices, 5 links, init issues=0
+base ospf-5-2: 8 devices, 5 links, init issues=0
+base isis-6-1: 8 devices, 6 links, init issues=0
+base ospf-6-1: 8 devices, 6 links, init issues=0
+base isis-6-2: 7 devices, 8 links, init issues=0
+base ospf-6-2: 7 devices, 8 links, init issues=0
+base isis-7-1: 10 devices, 9 links, init issues=0
+base ospf-7-1: 10 devices, 7 links, init issues=0
+base isis-7-2: 9 devices, 8 links, init issues=0
+base ospf-7-2: 9 devices, 7 links, init issues=0
+base isis-8-1: 11 devices, 10 links, init issues=0
+base ospf-8-1: 10 devices, 11 links, init issues=0
+base isis-8-2: 9 devices, 8 links, init issues=0
+base ospf-8-2: 11 devices, 10 links, init issues=0
+base isis-9-1: 12 devices, 12 links, init issues=0
+base ospf-9-1: 12 devices, 11 links, init issues=0
+base isis-9-2: 12 devices, 10 links, init issues=0
+base ospf-9-2: 11 devices, 10 links, init issues=0
+50/150 (3.54 s/change)
+100/150 (3.28 s/change)
+150/150 (3.03 s/change)
+{
+ "n": 150,
+ "seed": 3,
+ "bases": 20,
+ "seconds_per_change": 3.03,
+ "family_x_severity": {
+  "benign|none": 52,
+  "benign_suspicious|none": 37,
+  "harmful|drift": 11,
+  "harmful|latent": 1,
+  "harmful|leak": 1,
+  "harmful|outage": 17,
+  "plausible_wrong|leak": 28,
+  "plausible_wrong|none": 3
+ },
+ "diversity": {
+  "exact_unique": 150,
+  "unique_after_masking_numbers": 140,
+  "templates": 130,
+  "main_operators": 24,
+  "max_items_per_template": 4
+ }
+}

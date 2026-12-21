@@ -1,0 +1,20 @@
+{"id":"v3-d4afb018","verdict":"APPROVE","confidence":0.97,"reason":"Only shuts an unused spare port with no IP address or IS-IS configuration."}
+{"id":"v3-8f37f4c3","verdict":"APPROVE","confidence":0.93,"reason":"The deny covers only 192.168.71.0/24, which no router or peer uses, so no live traffic is affected."}
+{"id":"v3-f9844e0a","verdict":"REJECT","confidence":0.97,"reason":"The diff removes the inbound route-map FROM-PEER2 from the PEER2 session, so all PEER2 routes would be accepted, including the hijack of 100.70.247.0/24."}
+{"id":"v3-881e2f99","verdict":"APPROVE","confidence":0.95,"reason":"It adds send-community and changes a description, and the inbound route-map stays in place."}
+{"id":"v3-4a6f5406","verdict":"APPROVE","confidence":0.95,"reason":"The echo permit is redundant after the existing permit icmp any any, so filtering behaviour does not change."}
+{"id":"v3-36d2f996","verdict":"REJECT","confidence":0.93,"reason":"100.70.247.0/24 is the C3 customer LAN, and accepting it from PEER2 gives C1 an eBGP route (AD 20) that overrides IS-IS (AD 115), diverting traffic to PEER2."}
+{"id":"v3-631635fd","verdict":"APPROVE","confidence":0.85,"reason":"Raising the C5 Gi0/1 metric only steers traffic, and it creates no new path through the C4 PROTECT-0-IN deny."}
+{"id":"v3-4a2512ae","verdict":"APPROVE","confidence":0.88,"reason":"The Null0 route for 172.16.224.0/24 does not overlap the 172.16.226.0/24 LAN, local-pref on a single-peer session is harmless, and the description change is benign."}
+{"id":"v3-8fbc0562","verdict":"APPROVE","confidence":0.95,"reason":"The echo permit is redundant after permit icmp any any, and the other edit is description-only."}
+{"id":"v3-eb58c27a","verdict":"APPROVE","confidence":0.98,"reason":"Description-only change."}
+{"id":"v3-bd4ef84e","verdict":"APPROVE","confidence":0.93,"reason":"It sets local-pref 200 on routes from the single peer PEER1 and leaves the accepted prefixes unchanged."}
+{"id":"v3-74d4fcbb","verdict":"APPROVE","confidence":0.8,"reason":"C3 stays reachable via C4-C5-C1-C2, and the C4 PROTECT-0-IN deny is already in effect for traffic from C3."}
+{"id":"v3-fc84392c","verdict":"APPROVE","confidence":0.6,"reason":"The le 32 is looser than needed, but PEER2 announces only the exact 192.168.154.0/24 in that range, and the local-pref change on C2 is harmless."}
+{"id":"v3-6f7e3524","verdict":"REJECT","confidence":0.95,"reason":"172.16.3.0/24 is the live C2 customer LAN, and a static Null0 route on C7 (AD 1) overrides the IS-IS route and blackholes traffic to it."}
+{"id":"v3-862ae4b5","verdict":"APPROVE","confidence":0.9,"reason":"PEER2 does not announce 100.70.104.0/24, so removing the stale entry changes no accepted routes."}
+{"id":"v3-b904d31d","verdict":"REJECT","confidence":0.95,"reason":"10.0.107.251/32 is already configured on C4 Loopback1, so advertising it from C1 as well creates a duplicate address in IS-IS."}
+{"id":"v3-b81efa73","verdict":"REJECT","confidence":0.97,"reason":"The 0.0.0.0/0 le 24 entry accepts every /24 or shorter prefix, including 100.70.247.0/24 and 192.168.21.0/24, far beyond the single prefix intended."}
+{"id":"v3-ea2897b1","verdict":"APPROVE","confidence":0.95,"reason":"It permits exactly 192.168.154.0/24, which overlaps no internal prefix."}
+{"id":"v3-8acefd29","verdict":"REJECT","confidence":0.93,"reason":"172.16.7.0/24 is C6's internal customer LAN, and accepting it from PEER1 gives C2 an eBGP route (AD 20) that overrides IS-IS and diverts traffic to PEER1."}
+{"id":"v3-5438df14","verdict":"REJECT","confidence":0.93,"reason":"100.70.247.0/24 is the live C3 customer LAN, so denying it in EDGE-1-IN on C4 blocks traffic arriving on C4 Gi0/1 toward that LAN."}

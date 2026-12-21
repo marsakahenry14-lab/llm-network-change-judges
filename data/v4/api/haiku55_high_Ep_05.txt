@@ -1,0 +1,22 @@
+```json
+{"id": "v3-fb740938", "verdict": "REJECT", "confidence": 0.95, "reason": "The intent calls 192.168.148.0/24 a customer aggregate, but the simulator shows traffic to it worked over IS-IS before and fails after the discard route, and core-link failures also lose flows, so the range is in use."}
+{"id": "v3-e4a8b325", "verdict": "APPROVE", "confidence": 0.85, "reason": "Removing the PEER3-IN seq 30 entry changes no routes or flows, which is consistent with the stated claim that the entry is stale."}
+{"id": "v3-fc0ab7bd", "verdict": "APPROVE", "confidence": 0.75, "reason": "The only new route is 100.64.7.0/24 from PEER2, which is the intended new prefix, and no flows are lost."}
+{"id": "v3-986ef01c", "verdict": "REJECT", "confidence": 0.95, "reason": "The redundancy claim is contradicted: shutting C10 Gi0/0 removes 50 routes and breaks 15 flow classes, and single core-link failures also lose flows."}
+{"id": "v3-65b243fa", "verdict": "APPROVE", "confidence": 0.85, "reason": "Shutting the spare port C10 Gi0/8 changes no routes or flows, consistent with it being unused."}
+{"id": "v3-10d3fdbd", "verdict": "APPROVE", "confidence": 0.8, "reason": "The discard route for 172.16.198.0/24 adds only the intended route at C9, no prior route existed for it, and no flows are lost."}
+{"id": "v3-618415f4", "verdict": "REJECT", "confidence": 0.9, "reason": "The 172.16.220.0/24 prefix is not new: it worked over IS-IS before, and switching it to the PEER1 BGP path breaks flows from c1 and causes loss under core-link failures."}
+{"id": "v3-11df85af", "verdict": "APPROVE", "confidence": 0.5, "reason": "The description edit and the IGP-advertised loopback produce only the intended route change with no flow loss, though 10.0.122.167 already appears in the baseline IS-IS routes, which is a risk worth noting."}
+{"id": "v3-86d97ace", "verdict": "REJECT", "confidence": 0.9, "reason": "The intent says 10.0.122.167 is from the free pool, but the baseline already routes that /32 over IS-IS on c4 through c8, so the address is in use."}
+{"id": "v3-9ce38a6c", "verdict": "REJECT", "confidence": 0.85, "reason": "The PEER1 entry 100.70.51.0/24 uses le 32, which accepts more-specific prefixes such as 100.70.51.0/32 beyond the single prefix the intent authorises."}
+{"id": "v3-890f4a8d", "verdict": "REJECT", "confidence": 0.95, "reason": "The intent calls the 100.70.74.0/24 entry unused, but removing it withdraws the live route c5 100.70.74.0/24 learned via BGP."}
+{"id": "v3-60c5160a", "verdict": "REJECT", "confidence": 0.98, "reason": "The entry permit 0.0.0.0/0 le 24 accepts far more than the single prefix 100.70.51.0/24 the intent authorises, and it also breaks an existing flow."}
+{"id": "v3-39d4cbcc", "verdict": "REJECT", "confidence": 0.97, "reason": "The intent authorises 100.70.183.0/24 from PEER3, but the diff permits 172.16.149.0/24 instead."}
+{"id": "v3-7acb2c45", "verdict": "APPROVE", "confidence": 0.85, "reason": "The Null0 static route for 100.70.233.0/24 on C2 is the only change, adds the intended discard route, and causes no flow loss."}
+{"id": "v3-880bfb1a", "verdict": "REJECT", "confidence": 0.9, "reason": "Accepting 172.16.220.0/24 from PEER1 moves c1's route from IS-IS to BGP and breaks a flow that worked before, with further losses under core-link failures."}
+{"id": "v3-3b9a60bd", "verdict": "APPROVE", "confidence": 0.85, "reason": "The PEER2 local-preference 300, the PEER2 session description and the C4 description are the only changes, and no routes or flows change."}
+{"id": "v3-c84b5484", "verdict": "APPROVE", "confidence": 0.7, "reason": "The PEER3 local-preference, the 192.168.189.0/24 deny and the PEER1 description change nothing observable, and no flow that worked before was blocked by the deny."}
+{"id": "v3-6d50d2b9", "verdict": "APPROVE", "confidence": 0.8, "reason": "The description, retired-range deny and redundant echo permit show no route or flow changes, and nothing that worked before was blocked."}
+{"id": "v3-f5d29f09", "verdict": "APPROVE", "confidence": 0.9, "reason": "The PEER3 session description and the PEER1 local-preference 150 change no routes, flows or accepted prefixes."}
+{"id": "v3-a9c50966", "verdict": "REJECT", "confidence": 0.95, "reason": "The entry permit 100.0.0.0/8 le 24 accepts many prefixes beyond 100.70.183.0/24, and the simulator shows 100.64.93.0/24 being newly accepted."}
+```

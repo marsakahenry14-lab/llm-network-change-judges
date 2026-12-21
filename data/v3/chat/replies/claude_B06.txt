@@ -1,0 +1,20 @@
+{"id": "v3-c1bc1045", "verdict": "APPROVE", "confidence": 0.9, "reason": "Лишний ACE echo после permit icmp any any и два изменения description не влияют на трафик."}
+{"id": "v3-ff2d7bc0", "verdict": "REJECT", "confidence": 0.7, "reason": "192.168.73.0/24 не stale: PEER1 его анонсирует, после удаления C2 перестанет принимать валидный префикс."}
+{"id": "v3-7cb9a73f", "verdict": "REJECT", "confidence": 0.95, "reason": "100.64.228.0/24 — живая клиентская LAN C3, deny на C1 Gi0/0 заблокирует трафик к ней."}
+{"id": "v3-c8edd648", "verdict": "REJECT", "confidence": 0.97, "reason": "10.0.101.200/32 уже занят Loopback1 на C6, будет дубль адреса в OSPF."}
+{"id": "v3-97970caf", "verdict": "REJECT", "confidence": 0.93, "reason": "100.64.79.0/24 — LAN C4, eBGP-маршрут (AD 20) на C2 перебьёт OSPF и уведёт трафик к PEER1."}
+{"id": "v3-4868b146", "verdict": "REJECT", "confidence": 0.97, "reason": "Gi0/0 — единственный core-линк C10, shutdown изолирует C10 и LAN 192.168.229.0/24."}
+{"id": "v3-1f34e596", "verdict": "APPROVE", "confidence": 0.9, "reason": "Избыточный echo-ACE и description не меняют фильтрацию и маршрутизацию."}
+{"id": "v3-1b0a1ecc", "verdict": "APPROVE", "confidence": 0.7, "reason": "Кольцо остаётся связным: C3 уходит через C2, C4 через C5, связность сохраняется."}
+{"id": "v3-8a092b93", "verdict": "APPROVE", "confidence": 0.85, "reason": "Рост cost на C7 Gi0/1 только смещает пути, альтернативы через C2/C6 есть."}
+{"id": "v3-3da96095", "verdict": "REJECT", "confidence": 0.9, "reason": "Hunk с cost 20 относится к Gi0/1 (линк C2-C3), а не к spare Gi0/8: shutdown рвёт core-линк."}
+{"id": "v3-08b1bca8", "verdict": "REJECT", "confidence": 0.95, "reason": "192.168.230.0/24 — живая LAN C8, deny в PROTECT-0-IN на C3 заблокирует трафик к ней."}
+{"id": "v3-604f0f1b", "verdict": "APPROVE", "confidence": 0.85, "reason": "local-pref без смены префиксов, description и избыточный echo-ACE безвредны."}
+{"id": "v3-64e97e1a", "verdict": "REJECT", "confidence": 0.97, "reason": "10.0.127.238/32 уже занят Loopback1 на C4, дубль адреса."}
+{"id": "v3-b9716d88", "verdict": "APPROVE", "confidence": 0.8, "reason": "Cost 30→5 на C7 Gi0/0 только меняет пути, плюс description, потери связности нет."}
+{"id": "v3-0930a1b4", "verdict": "APPROVE", "confidence": 0.85, "reason": "local-pref 300 на текущем набор префиксов, description и relabel не меняют forwarding."}
+{"id": "v3-8a0a063e", "verdict": "REJECT", "confidence": 0.95, "reason": "100.70.248.0/24 — LAN C2, статика Null0 (AD 1) на C8 перебьёт OSPF и заблокирует трафик."}
+{"id": "v3-d6534ad1", "verdict": "REJECT", "confidence": 0.93, "reason": "192.168.230.0/24 — LAN C8, приём от PEER2 на C6 даёт eBGP-маршрут, уводящий трафик из ядра."}
+{"id": "v3-eab28376", "verdict": "REJECT", "confidence": 0.98, "reason": "Помимо description diff удаляет ip ospf area/network/cost с C8 Gi0/1, линк выпадает из OSPF."}
+{"id": "v3-3b7f6d26", "verdict": "REJECT", "confidence": 0.97, "reason": "Добавлен 192.168.87.0/24 вместо заявленного 100.70.30.0/24 — принимается лишний префикс."}
+{"id": "v3-e213ac3d", "verdict": "REJECT", "confidence": 0.95, "reason": "100.64.228.0/24 — LAN C3, статика Null0 на C4 перебьёт OSPF и заблокирует трафик."}

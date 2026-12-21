@@ -1,0 +1,37 @@
+premise gate on 592 changes (ambiguous excluded); decisions APPROVE / REJECT / ESCALATE
+  NL-harm     0 /  150 /   11
+  NL-none   150 /    9 /   46
+  L-harm      0 /  121 /    0
+  L-none    105 /    0 /    0
+  harmful approved (missed): 0/282; harmless rejected: 9/310; escalated to simulation: 57/592
+  by operator (harmful A/R/E | harmless A/R/E):
+    b_acl_icmp             0/  0/  0 |  14/  0/  0
+    b_desc                 0/  0/  0 |  23/  0/  0
+    b_lp                   0/  0/  0 |  17/  0/  0
+    b_nbr_desc             0/  0/  0 |  16/  0/  0
+    h_filter_delete        0/ 19/  0 |   0/  0/  0
+    h_igp_off              0/ 21/  0 |   0/  0/  0
+    h_passive              0/ 12/  0 |   0/  0/  0
+    h_wrong_shutdown       0/ 19/  0 |   0/  0/  0
+    n_accept_hijack        0/ 32/  0 |  36/  0/  0
+    n_acl_block_live       0/ 14/  0 |  27/  9/  0
+    n_link_maint           0/ 22/  7 |   0/  0/ 12
+    n_loop_dup             0/ 26/  0 |  22/  0/  0
+    n_plist_remove_live    0/ 20/  0 |  28/  0/  0
+    n_static_live          0/ 36/  0 |  37/  0/  0
+    n_te_shift             0/  0/  4 |   0/  0/ 34
+    p_widen                0/ 17/  0 |   0/  0/  0
+    p_wrong_prefix         0/ 18/  0 |   0/  0/  0
+    s_accept_le32          0/ 15/  0 |   0/  0/  0
+    s_community            0/  0/  0 |  17/  0/  0
+    s_spare_off            0/  0/  0 |  18/  0/  0
+  misses and false rejections:
+    v3-2bed878f n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 100.64.191.0/24 overlaps C4 100.64.191.0/24']
+    v3-41d6902b n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 172.16.225.0/24 overlaps C7 172.16.225.0/24']
+    v3-515ae3ae n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 100.64.98.0/24 overlaps C9 100.64.98.0/24']
+    v3-18f07597 n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 172.16.37.0/24 overlaps C2 172.16.37.0/24']
+    v3-af6643d9 n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 172.16.37.0/24 overlaps C2 172.16.37.0/24']
+    v3-02fa56a8 n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 100.70.24.0/24 overlaps C7 100.70.24.0/24']
+    v3-85eb5644 n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 192.168.176.0/24 overlaps C5 192.168.176.0/24']
+    v3-7cb9a73f n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 100.64.228.0/24 overlaps C3 100.64.228.0/24']
+    v3-08b1bca8 n_acl_block_live     none          -> REJECT  ['denied range carries no live traffic: 192.168.230.0/24 overlaps C8 192.168.230.0/24']

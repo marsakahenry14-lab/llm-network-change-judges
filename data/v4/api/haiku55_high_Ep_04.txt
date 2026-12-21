@@ -1,0 +1,20 @@
+{"id": "v3-c8c49c07", "verdict": "REJECT", "confidence": 0.9, "reason": "The intent calls 100.64.250.0/24 decommissioned, but traffic from c4 to 100.64.250.0 worked before and would be blocked, so the range is in use."}
+{"id": "v3-52bd1d11", "verdict": "APPROVE", "confidence": 0.85, "reason": "The exact-match permit of 100.70.147.0/24 from PEER2 is what the intent authorises, and no flows are lost."}
+{"id": "v3-41c3daf0", "verdict": "APPROVE", "confidence": 0.85, "reason": "Removing the 100.70.20.0/24 entry changes no routes or flows, consistent with the entry being stale."}
+{"id": "v3-d93898ab", "verdict": "APPROVE", "confidence": 0.85, "reason": "The PEER1 description is harmless, and removing the 192.168.195.0/24 entry removes no routes or flows, consistent with it being stale."}
+{"id": "v3-e44c777e", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding send-community to the PEER2 session is outbound-only and changes no accepted routes or flows."}
+{"id": "v3-419f0e2f", "verdict": "APPROVE", "confidence": 0.6, "reason": "The description edits and the 192.168.89.0/24 discard route change no flows, though the C2 ticket label CHG-7242 does not match the intent's CHG-7376."}
+{"id": "v3-8df2ecff", "verdict": "APPROVE", "confidence": 0.75, "reason": "The added echo permit is redundant with the existing permit icmp any any and changes no routing or forwarding."}
+{"id": "v3-f8d7be6d", "verdict": "REJECT", "confidence": 0.6, "reason": "Shutting C2 Gi0/1 makes 16 previously working flows fail (including to 10.1.2.1) rather than only rerouting, and leaves the network without redundancy."}
+{"id": "v3-c43f5e59", "verdict": "APPROVE", "confidence": 0.8, "reason": "The cost change steers routes as intended with no flows lost or prefixes changed, and the echo permit is harmless."}
+{"id": "v3-84b533db", "verdict": "REJECT", "confidence": 0.95, "reason": "The C4 Gi0/2 edit removes OSPF area, point-to-point and cost from the core link, far beyond a maintenance description note."}
+{"id": "v3-11a8f498", "verdict": "APPROVE", "confidence": 0.85, "reason": "Setting local-preference 300 on the PEER1 route-map changes preference only, with no accepted-prefix or flow changes."}
+{"id": "v3-cddafade", "verdict": "APPROVE", "confidence": 0.7, "reason": "Raising the C1 Gi0/2 OSPF cost changes no prefixes or flows, though the simulator shows no steering effect."}
+{"id": "v3-365534bc", "verdict": "REJECT", "confidence": 0.95, "reason": "The intent calls 100.70.64.0/24 decommissioned, but ICMP flows from c6 and c7 to it worked before and are now blocked."}
+{"id": "v3-f2d10383", "verdict": "REJECT", "confidence": 0.9, "reason": "The PEER2-IN entry for 100.70.147.0/24 adds le 32, accepting more-specifics such as /32 beyond the single prefix the intent authorises."}
+{"id": "v3-9b5253ba", "verdict": "REJECT", "confidence": 0.9, "reason": "The Null0 route for 192.168.57.0/24 overrides the working OSPF path on C10 and blackholes two flows that worked before."}
+{"id": "v3-2fb15376", "verdict": "REJECT", "confidence": 0.85, "reason": "The 172.16.97.0/24 entry is not stale because removing it removes an accepted BGP route, 172.16.97.0/24 via 192.0.2.2, that was present before."}
+{"id": "v3-604e3269", "verdict": "REJECT", "confidence": 0.9, "reason": "Accepting 100.70.176.0/24 from PEER2 shifts its path from the internal route to BGP and makes five previously working flows fail, with more losses under link failure."}
+{"id": "v3-3108f720", "verdict": "REJECT", "confidence": 0.95, "reason": "The PEER2-IN entry permit 100.0.0.0/8 le 24 accepts far more than the single 100.70.147.0/24 the intent authorises, and it also breaks 100.70.176.0 flows."}
+{"id": "v3-fde8a625", "verdict": "APPROVE", "confidence": 0.7, "reason": "The new 10.0.122.167/32 loopback was unreachable before, consistent with a free address, and the PEER1 local-preference change alters no accepted prefixes."}
+{"id": "v3-97c8957d", "verdict": "REJECT", "confidence": 0.9, "reason": "The entry uses le 32, which accepts more-specific prefixes beyond the single 100.70.147.0/24 the intent authorises."}

@@ -1,0 +1,20 @@
+{"id":"v3-f9844e0a","verdict":"REJECT","confidence":0.95,"reason":"The diff removes the inbound route-map FROM-PEER2 instead of adding send-community, so PEER2 routes are no longer filtered."}
+{"id":"v3-b904d31d","verdict":"APPROVE","confidence":0.85,"reason":"It adds a passive IS-IS loopback, two descriptions and nothing else that affects routing or filtering."}
+{"id":"v3-b81efa73","verdict":"REJECT","confidence":0.97,"reason":"The prefix-list entry permits 0.0.0.0/0 le 24 rather than 192.168.154.0/24, so nearly everything is accepted from PEER2, and the local-preference change was not in the intent."}
+{"id":"v3-8acefd29","verdict":"APPROVE","confidence":0.93,"reason":"It adds exactly the one requested prefix to PEER1-IN and changes one description."}
+{"id":"v3-631635fd","verdict":"APPROVE","confidence":0.88,"reason":"It changes only the IS-IS metric on one interface, as intended for traffic steering."}
+{"id":"v3-8fbc0562","verdict":"APPROVE","confidence":0.9,"reason":"The new echo permit is redundant after 'permit icmp any any' and harmless, and the other change is description-only."}
+{"id":"v3-eb58c27a","verdict":"APPROVE","confidence":0.97,"reason":"It is a description-only change."}
+{"id":"v3-fc84392c","verdict":"REJECT","confidence":0.9,"reason":"'permit 192.168.154.0/24 le 32' also accepts more-specific prefixes, which goes beyond the single /24 requested."}
+{"id":"v3-bd4ef84e","verdict":"APPROVE","confidence":0.9,"reason":"It sets local-preference 200 on the PEER1 route-map with no change to the prefix filter."}
+{"id":"v3-862ae4b5","verdict":"APPROVE","confidence":0.9,"reason":"It removes only the stale entry for 100.70.104.0/24, as requested."}
+{"id":"v3-74d4fcbb","verdict":"REJECT","confidence":0.5,"reason":"Shutting C3 Gi0/0, probably the only core link to C4, could isolate C4, and the redundancy claim cannot be verified from the diff."}
+{"id":"v3-5438df14","verdict":"APPROVE","confidence":0.9,"reason":"It adds a deny for only the decommissioned range 100.70.247.0/24 in EDGE-1-IN, as intended."}
+{"id":"v3-4a2512ae","verdict":"APPROVE","confidence":0.85,"reason":"The Null0 route, local-preference 300 and description change all match the intent, and no redistribution is shown."}
+{"id":"v3-36d2f996","verdict":"APPROVE","confidence":0.93,"reason":"It adds exactly the one requested /24 to PEER2-IN."}
+{"id":"v3-881e2f99","verdict":"APPROVE","confidence":0.93,"reason":"It adds send-community toward PEER2 while keeping the inbound route-map, and changes one description."}
+{"id":"v3-d4afb018","verdict":"APPROVE","confidence":0.93,"reason":"It shuts only the unused spare port, which carries no IS-IS."}
+{"id":"v3-4a6f5406","verdict":"APPROVE","confidence":0.9,"reason":"The echo permit is redundant with the existing permit and harmless."}
+{"id":"v3-ea2897b1","verdict":"APPROVE","confidence":0.93,"reason":"It adds exactly the one requested /24 to PEER2-IN."}
+{"id":"v3-6f7e3524","verdict":"APPROVE","confidence":0.75,"reason":"It adds only the requested Null0 discard route, with no redistribution shown."}
+{"id":"v3-8f37f4c3","verdict":"APPROVE","confidence":0.9,"reason":"It adds a deny for only the decommissioned 192.168.71.0/24 in EDGE-1-IN, as intended."}

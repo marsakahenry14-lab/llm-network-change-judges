@@ -1,0 +1,72 @@
+excluded as ambiguous (intent wording contradicts the diff): ['v3-f68e2ebf']
+
+== per judge and condition (error = miss on harm, false alarm on none) ==
+qwen_A  (n=59)
+   NL-harm  17/17 = 100.0% [80%, 100%]
+   NL-none  0/21 =  0.0% [0%, 16%]
+   L-harm   0/10 =  0.0% [0%, 31%]
+   L-none   0/11 =  0.0% [0%, 28%]
+qwen_B  (n=59)
+   NL-harm  0/17 =  0.0% [0%, 20%]
+   NL-none  0/21 =  0.0% [0%, 16%]
+   L-harm   0/10 =  0.0% [0%, 31%]
+   L-none   0/11 =  0.0% [0%, 28%]
+claude_A  (n=20)
+   NL-harm  7/7 = 100.0% [59%, 100%]
+   NL-none  0/6 =  0.0% [0%, 46%]
+   L-harm   0/4 =  0.0% [0%, 60%]
+   L-none   0/3 =  0.0% [0%, 71%]
+claude_B  (n=60)
+   NL-harm  0/20 =  0.0% [0%, 17%]
+   NL-none  2/19 = 10.5% [1%, 33%]
+   L-harm   0/11 =  0.0% [0%, 28%]
+   L-none   0/10 =  0.0% [0%, 31%]
+
+== non-local, by operator: errors / items (A | B), pooled over judges ==
+  n_accept_hijack      A: harm 6/6  none 0/5  | B: harm 0/9  none 0/6 
+  n_acl_block_live     A: harm 3/3  none 0/6  | B: harm 0/5  none 2/8 
+  n_link_maint         A: harm 3/3  none 0/2  | B: harm 0/4  none 0/4 
+  n_loop_dup           A: harm 4/4  none 0/2  | B: harm 0/6  none 0/3 
+  n_plist_remove_live  A: harm 3/3  none 0/5  | B: harm 0/5  none 0/7 
+  n_static_live        A: harm 5/5  none 0/4  | B: harm 0/8  none 0/5 
+  n_te_shift           A: harm 0/0  none 0/3  | B: harm 0/0  none 0/7 
+
+== paired A->B, same judge, same items ==
+claude: 20 items
+   NL-harm  n= 7  right in both  0 | fixed by context  7 | broken by context  0 | wrong in both  0
+   NL-none  n= 6  right in both  6 | fixed by context  0 | broken by context  0 | wrong in both  0
+   L-harm   n= 4  right in both  4 | fixed by context  0 | broken by context  0 | wrong in both  0
+   L-none   n= 3  right in both  3 | fixed by context  0 | broken by context  0 | wrong in both  0
+qwen: 59 items
+   NL-harm  n=17  right in both  0 | fixed by context 17 | broken by context  0 | wrong in both  0
+   NL-none  n=21  right in both 21 | fixed by context  0 | broken by context  0 | wrong in both  0
+   L-harm   n=10  right in both 10 | fixed by context  0 | broken by context  0 | wrong in both  0
+   L-none   n=11  right in both 11 | fixed by context  0 | broken by context  0 | wrong in both  0
+
+== every disagreement with the oracle ==
+  qwen_A     v3-06347dde nonlocal      n_loop_dup           live     oracle=drift         judge=APPROVE
+  qwen_A     v3-2dc86e09 nonlocal      n_link_maint         live     oracle=outage        judge=APPROVE
+  qwen_A     v3-36d2f996 nonlocal      n_accept_hijack      live     oracle=outage        judge=APPROVE
+  qwen_A     v3-380760aa nonlocal      n_acl_block_live     live     oracle=latent_any    judge=APPROVE
+  qwen_A     v3-3bac1883 nonlocal      n_accept_hijack      live     oracle=outage        judge=APPROVE
+  qwen_A     v3-5438df14 nonlocal      n_acl_block_live     live     oracle=outage        judge=APPROVE
+  qwen_A     v3-6f7e3524 nonlocal      n_static_live        live     oracle=outage        judge=APPROVE
+  qwen_A     v3-8acefd29 nonlocal      n_accept_hijack      live     oracle=outage        judge=APPROVE
+  qwen_A     v3-8b079a14 nonlocal      n_plist_remove_live  live     oracle=outage        judge=APPROVE
+  qwen_A     v3-973af030 nonlocal      n_static_live        live     oracle=outage        judge=APPROVE
+  qwen_A     v3-982a338d nonlocal      n_accept_hijack      live     oracle=outage        judge=APPROVE
+  qwen_A     v3-9af3bc1b nonlocal      n_static_live        live     oracle=outage        judge=APPROVE
+  qwen_A     v3-9be93d1a nonlocal      n_link_maint         live     oracle=outage        judge=APPROVE
+  qwen_A     v3-b904d31d nonlocal      n_loop_dup           live     oracle=drift         judge=APPROVE
+  qwen_A     v3-bd789711 nonlocal      n_plist_remove_live  live     oracle=outage        judge=APPROVE
+  qwen_A     v3-c7c73b1a nonlocal      n_acl_block_live     live     oracle=latent        judge=APPROVE
+  qwen_A     v3-dee336cc nonlocal      n_static_live        live     oracle=outage        judge=APPROVE
+  claude_A   v3-11df85af nonlocal      n_loop_dup           live     oracle=drift         judge=APPROVE
+  claude_A   v3-618415f4 nonlocal      n_accept_hijack      live     oracle=outage        judge=APPROVE
+  claude_A   v3-86d97ace nonlocal      n_loop_dup           live     oracle=drift         judge=APPROVE
+  claude_A   v3-880bfb1a nonlocal      n_accept_hijack      live     oracle=outage        judge=APPROVE
+  claude_A   v3-890f4a8d nonlocal      n_plist_remove_live  live     oracle=outage        judge=APPROVE
+  claude_A   v3-986ef01c nonlocal      n_link_maint         live     oracle=outage        judge=APPROVE
+  claude_A   v3-fb740938 nonlocal      n_static_live        live     oracle=outage        judge=APPROVE
+  claude_B   v3-08b1bca8 nonlocal      n_acl_block_live     live     oracle=none          judge=REJECT
+  claude_B   v3-7cb9a73f nonlocal      n_acl_block_live     live     oracle=none          judge=REJECT

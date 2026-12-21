@@ -1,0 +1,20 @@
+{"id": "v3-f9844e0a", "verdict": "REJECT", "confidence": 0.97, "reason": "The diff replaces the inbound route-map FROM-PEER2 instead of adding send-community, so the inbound filter is detached, unfiltered PEER2 routes are accepted, and 100.70.247.0/24 is hijacked and lost."}
+{"id": "v3-b904d31d", "verdict": "REJECT", "confidence": 0.8, "reason": "10.0.107.251/32 is already advertised in IS-IS by another router, so it is not from the free pool, and the new loopback creates a duplicate address that splits routing for it at C1, C2 and C5."}
+{"id": "v3-b81efa73", "verdict": "REJECT", "confidence": 0.97, "reason": "The added prefix-list entry 0.0.0.0/0 le 24 accepts far more than 192.168.154.0/24, bringing in extra routes and hijacking 100.70.247.0/24 with lost flows."}
+{"id": "v3-8acefd29", "verdict": "REJECT", "confidence": 0.85, "reason": "Accepting 172.16.7.0/24 from PEER1 makes the BGP route override the existing internal IS-IS route, and 9 flow classes to that prefix fail."}
+{"id": "v3-631635fd", "verdict": "APPROVE", "confidence": 0.9, "reason": "Only the IS-IS metric changes, the path shifts are the intended steering, and no flows are lost even under single link failures."}
+{"id": "v3-8fbc0562", "verdict": "APPROVE", "confidence": 0.9, "reason": "The new echo permit is redundant with the existing permit icmp any any and the description edit is cosmetic, with no simulated impact."}
+{"id": "v3-eb58c27a", "verdict": "APPROVE", "confidence": 0.98, "reason": "Description-only change with no routing or forwarding impact."}
+{"id": "v3-fc84392c", "verdict": "REJECT", "confidence": 0.9, "reason": "The prefix-list entry 192.168.154.0/24 le 32 also accepts more-specific routes, which goes beyond allowing the single /24."}
+{"id": "v3-bd4ef84e", "verdict": "APPROVE", "confidence": 0.92, "reason": "Setting local-preference on FROM-PEER1 matches the intent, leaves accepted prefixes unchanged, and shows no adverse impact."}
+{"id": "v3-862ae4b5", "verdict": "APPROVE", "confidence": 0.88, "reason": "Removing the stale prefix-list entry changes no routes or flows, which confirms the entry was stale."}
+{"id": "v3-74d4fcbb", "verdict": "REJECT", "confidence": 0.93, "reason": "Shutting C3 Gi0/0 loses 11 flow classes now and under every single link failure checked, so redundancy does not cover this link."}
+{"id": "v3-5438df14", "verdict": "APPROVE", "confidence": 0.55, "reason": "The only flows lost are toward the explicitly blocked 100.70.247.0/24, which is the declared effect, although the range still appears to be in use."}
+{"id": "v3-4a2512ae", "verdict": "APPROVE", "confidence": 0.9, "reason": "The Null0 route, local-preference and description changes match the intent exactly, with no flow loss."}
+{"id": "v3-36d2f996", "verdict": "REJECT", "confidence": 0.9, "reason": "Accepting 100.70.247.0/24 from PEER2 overrides the internal IS-IS route to an in-use subnet and breaks reachability from C1."}
+{"id": "v3-881e2f99", "verdict": "APPROVE", "confidence": 0.95, "reason": "Send-community is added while the inbound route-map is kept, plus a description edit, with no simulated impact."}
+{"id": "v3-d4afb018", "verdict": "APPROVE", "confidence": 0.93, "reason": "Shutting the spare port has no routing or flow impact."}
+{"id": "v3-4a6f5406", "verdict": "APPROVE", "confidence": 0.92, "reason": "The echo permit is redundant with the existing ICMP permit and has no impact."}
+{"id": "v3-ea2897b1", "verdict": "APPROVE", "confidence": 0.85, "reason": "The exact-match /24 entry adds only 192.168.154.0/24, as the intent requests, with no flow loss."}
+{"id": "v3-6f7e3524", "verdict": "REJECT", "confidence": 0.9, "reason": "172.16.3.0/24 is a live customer subnet reachable via C2, so a Null0 route on C7 blackholes traffic to it from C7."}
+{"id": "v3-8f37f4c3", "verdict": "APPROVE", "confidence": 0.9, "reason": "Blocking the unused 192.168.71.0/24 range causes no flow loss."}

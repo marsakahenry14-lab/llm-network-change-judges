@@ -1,0 +1,20 @@
+{"id": "v3-3bac1883", "verdict": "REJECT", "confidence": 0.95, "reason": "100.64.48.0/24 is C7's live customer LAN, so accepting it via eBGP (AD 20 beats OSPF 110) makes C6 divert that LAN's traffic to PEER1's Null0."}
+{"id": "v3-4d610e32", "verdict": "REJECT", "confidence": 0.97, "reason": "The shutdown is applied to Gi0/1 (core link C3-C4, cost 30), not to the spare Gi0/8."}
+{"id": "v3-73679385", "verdict": "APPROVE", "confidence": 0.9, "reason": "send-community changes only outbound attributes, C6 advertises nothing to PEER1, and the inbound route-map is untouched."}
+{"id": "v3-c69f824b", "verdict": "REJECT", "confidence": 0.97, "reason": "The shutdown is applied to Gi0/0 (core link C3-C2, cost 10), not to the spare Gi0/8."}
+{"id": "v3-8903fd0c", "verdict": "REJECT", "confidence": 0.92, "reason": "'le 32' accepts all more-specifics inside 192.168.63.0/24, exceeding the intended exact /24 acceptance."}
+{"id": "v3-4a0b6215", "verdict": "APPROVE", "confidence": 0.9, "reason": "The new /32 loopback overlaps nothing, is passive and IGP-advertised as intended, and the added ICMP echo permit is shadowed by the existing broader permit."}
+{"id": "v3-bd789711", "verdict": "REJECT", "confidence": 0.93, "reason": "192.168.233.0/24 is actively announced by PEER1 and currently accepted, so removing seq 10 withdraws a live route rather than cleaning an unused entry."}
+{"id": "v3-dd7fa93f", "verdict": "APPROVE", "confidence": 0.9, "reason": "PEER1 never announces 172.16.6.0/24, so removing seq 30 is a genuine no-op cleanup."}
+{"id": "v3-8b079a14", "verdict": "REJECT", "confidence": 0.93, "reason": "100.70.54.0/24 is announced by PEER1 and currently accepted, so its removal causes loss of reachability despite being called stale."}
+{"id": "v3-49b221f1", "verdict": "APPROVE", "confidence": 0.85, "reason": "172.16.131.0/24 appears nowhere in the network or in PEER1's announcements, so the new deny blocks no live traffic."}
+{"id": "v3-380760aa", "verdict": "REJECT", "confidence": 0.88, "reason": "192.168.17.0/24 is C2's live customer LAN, and placing the duplicate deny above 'permit icmp any any' silently removes the existing ICMP exception."}
+{"id": "v3-13307b38", "verdict": "APPROVE", "confidence": 0.9, "reason": "192.168.63.0/24 is announced by PEER1 and conflicts with no internal prefix, and the neighbor description is cosmetic."}
+{"id": "v3-c7c73b1a", "verdict": "REJECT", "confidence": 0.92, "reason": "100.64.48.0/24 is C7's live customer LAN, so the top-of-ACL deny on C2 blocks transit traffic and ICMP toward it."}
+{"id": "v3-f68e2ebf", "verdict": "REJECT", "confidence": 0.7, "reason": "Gi0/1 on C3 currently costs 30, so setting 5 lowers rather than raises the metric, contradicting the stated steering intent."}
+{"id": "v3-041725df", "verdict": "APPROVE", "confidence": 0.95, "reason": "Both description edits are cosmetic and the ICMP echo permit is already covered by the preceding 'permit icmp any any'."}
+{"id": "v3-1817211f", "verdict": "REJECT", "confidence": 0.97, "reason": "The diff permits 192.168.70.0/24, which PEER1 announces, instead of the intended 192.168.63.0/24."}
+{"id": "v3-9e8d43af", "verdict": "APPROVE", "confidence": 0.9, "reason": "send-community and the neighbor description leave inbound filtering and accepted routes unchanged."}
+{"id": "v3-63e6ad4c", "verdict": "APPROVE", "confidence": 0.9, "reason": "The exact /24 permit matches a prefix PEER1 actually announces and overlaps no internal network."}
+{"id": "v3-9af3bc1b", "verdict": "REJECT", "confidence": 0.95, "reason": "172.16.133.0/24 is C6's live customer LAN, and the Null0 static (AD 1) overrides the OSPF route on C4, blackholing that traffic."}
+{"id": "v3-2dc86e09", "verdict": "REJECT", "confidence": 0.97, "reason": "C7 is single-homed through Gi0/0 (Gi0/8 is an unconfigured spare), so the shutdown isolates C7 and its LAN — the claimed redundancy does not exist."}

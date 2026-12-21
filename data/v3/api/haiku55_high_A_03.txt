@@ -1,0 +1,20 @@
+{"id": "v3-5003d4c0", "verdict": "REJECT", "confidence": 0.97, "reason": "Removing the inbound route-map FROM-PEER1 from neighbor 192.0.2.2 on C2 drops inbound filtering, which the intent does not call for and which would change accepted routes."}
+{"id": "v3-f88abd6d", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding set local-preference 150 to the existing FROM-PEER2 permit 10 entry on C5 matches the intent and changes nothing else."}
+{"id": "v3-481efad6", "verdict": "APPROVE", "confidence": 0.88, "reason": "Adding seq 40 permit 100.64.8.0/24 to PEER2-IN on C5 matches the intent and leaves other entries unchanged."}
+{"id": "v3-0746c309", "verdict": "REJECT", "confidence": 0.96, "reason": "The diff permits 192.168.22.0/24 in PEER1-IN, but the intent says to allow 192.168.130.0/24, so the change does not match the stated intent."}
+{"id": "v3-4807ab7c", "verdict": "APPROVE", "confidence": 0.55, "reason": "Shutting down C2 GigabitEthernet0/0 matches the stated maintenance intent, and the claimed redundancy cannot be verified from the diff alone."}
+{"id": "v3-6695ba22", "verdict": "APPROVE", "confidence": 0.85, "reason": "The IS-IS metric change to 5 on C1 Gi0/0 and the local-preference 150 on FROM-PEER1 at C2 are exactly what the intent describes."}
+{"id": "v3-508f6c56", "verdict": "APPROVE", "confidence": 0.85, "reason": "The C6 change is description-only, and the deny for 192.168.29.0/24 at the top of EDGE-1-IN matches the intent."}
+{"id": "v3-06347dde", "verdict": "APPROVE", "confidence": 0.8, "reason": "The C1 description, C2 local-preference 150 and C3 IGP-advertised loopback (passive, so still advertised) all match the stated intent."}
+{"id": "v3-dc7bee1e", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adding IGP-advertised Loopback2 10.0.180.29/32 on C2 with passive IS-IS matches the intent."}
+{"id": "v3-973af030", "verdict": "APPROVE", "confidence": 0.82, "reason": "The Null0 static route for 192.168.27.0/24 on C4, the C5 description and the local-preference 200 on FROM-PEER2 all match the intent."}
+{"id": "v3-28654f79", "verdict": "APPROVE", "confidence": 0.88, "reason": "The C5 description, the C2 BGP neighbor description and the local-preference 200 on FROM-PEER2 are the three changes the intent declares, with no extras."}
+{"id": "v3-0923c93e", "verdict": "APPROVE", "confidence": 0.7, "reason": "The echo permit on PROTECT-2-IN, the removal of the stale PEER2-IN seq 30 entry and the C2 description match the intent, though the prefix removal does change accepted routes."}
+{"id": "v3-a0fdc1f2", "verdict": "APPROVE", "confidence": 0.75, "reason": "Removing the stale PEER1-IN seq 20 entry for 172.16.103.0/24 on C2 is exactly what the intent declares."}
+{"id": "v3-5c1a3f9a", "verdict": "REJECT", "confidence": 0.97, "reason": "The C6 Gi0/2 change removes the IS-IS routing and metric configuration from that link, which goes beyond the stated maintenance note and could break adjacency and reachability."}
+{"id": "v3-ca01f195", "verdict": "APPROVE", "confidence": 0.88, "reason": "The deny for 192.168.141.0/24 at the top of EDGE-1-IN on C5 matches the intent and changes nothing else."}
+{"id": "v3-dee336cc", "verdict": "APPROVE", "confidence": 0.88, "reason": "The Null0 static route for 172.16.10.0/24 on C5 is the only change and matches the intent."}
+{"id": "v3-ed2dd9cd", "verdict": "APPROVE", "confidence": 0.88, "reason": "The Null0 static route for 100.70.225.0/24 on C8 is the only change and matches the intent."}
+{"id": "v3-94019d00", "verdict": "APPROVE", "confidence": 0.85, "reason": "Changing the IS-IS metric on C3 Gi0/2 from 10 to 60 matches the traffic-engineering intent and removes nothing."}
+{"id": "v3-9be93d1a", "verdict": "APPROVE", "confidence": 0.55, "reason": "Shutting down C8 GigabitEthernet0/0 matches the stated fibre-maintenance intent, and the claimed reroute cannot be verified from the diff alone."}
+{"id": "v3-982a338d", "verdict": "APPROVE", "confidence": 0.88, "reason": "Adding seq 30 permit 172.16.10.0/24 to PEER1-IN on C2 matches the intent to accept that prefix from PEER1 and nothing else."}

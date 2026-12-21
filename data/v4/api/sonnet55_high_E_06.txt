@@ -1,0 +1,20 @@
+{"id":"v3-64e97e1a","verdict":"REJECT","confidence":0.8,"reason":"10.0.127.238/32 is already an OSPF route reachable via other routers, so the loopback address is not free and C3 would duplicate and take over an existing address."}
+{"id":"v3-1b0a1ecc","verdict":"APPROVE","confidence":0.6,"reason":"The shutdown of C3 Gi0/1 is exactly what was requested, and the only flows lost are those to the shut interface's own address."}
+{"id":"v3-c1bc1045","verdict":"APPROVE","confidence":0.95,"reason":"The ICMP echo permit and the two description edits change no routes, flows or filtering, as the simulator confirms."}
+{"id":"v3-8a0a063e","verdict":"REJECT","confidence":0.85,"reason":"The Null0 route overrides the live OSPF route to 100.70.248.0/24 on C8 and breaks existing traffic to that prefix."}
+{"id":"v3-3da96095","verdict":"REJECT","confidence":0.9,"reason":"The shutdown lands on the C2 core link Gi0/1, not the spare port Gi0/8 named in the intent, which removes routes and breaks flows."}
+{"id":"v3-7cb9a73f","verdict":"APPROVE","confidence":0.85,"reason":"The local-preference set and the deny for 100.64.228.0/24 both match the intent, with no route or flow impact."}
+{"id":"v3-97970caf","verdict":"REJECT","confidence":0.85,"reason":"Accepting 100.64.79.0/24 from PEER1 replaces the internal OSPF route with a BGP route via the peer and breaks flows to that prefix."}
+{"id":"v3-ff2d7bc0","verdict":"APPROVE","confidence":0.9,"reason":"Removing the prefix-list entry withdraws only the intended BGP route for 192.168.73.0/24, with no flow loss."}
+{"id":"v3-b9716d88","verdict":"APPROVE","confidence":0.85,"reason":"The description and the OSPF cost change match the intent; paths shift but no flows are lost, including under single link failures."}
+{"id":"v3-1f34e596","verdict":"APPROVE","confidence":0.95,"reason":"A neighbor description and a redundant ICMP echo permit have no effect on routing or forwarding."}
+{"id":"v3-e213ac3d","verdict":"REJECT","confidence":0.85,"reason":"The Null0 route for 100.64.228.0/24 on C4 overrides the OSPF route and blackholes traffic that previously worked."}
+{"id":"v3-08b1bca8","verdict":"APPROVE","confidence":0.85,"reason":"The deny for 192.168.230.0/24 in PROTECT-0-IN matches the intent and causes no flow loss."}
+{"id":"v3-8a092b93","verdict":"APPROVE","confidence":0.9,"reason":"The cost increase only shifts paths, with no prefix changes and no flows lost, including under single link failures."}
+{"id":"v3-c8edd648","verdict":"REJECT","confidence":0.8,"reason":"10.0.101.200/32 is already advertised elsewhere in OSPF, so the loopback address is not free and C5 would duplicate it and divert traffic."}
+{"id":"v3-0930a1b4","verdict":"APPROVE","confidence":0.9,"reason":"The local-preference 300, the neighbor description and the interface description match the intent, with no accepted-prefix change and no route or flow impact."}
+{"id":"v3-d6534ad1","verdict":"REJECT","confidence":0.8,"reason":"Allowing 192.168.230.0/24 from PEER2 replaces the internal OSPF route with a BGP route and breaks flows to that internal prefix."}
+{"id":"v3-3b7f6d26","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list permits 192.168.87.0/24 instead of the intended 100.70.30.0/24, accepting a route outside the intent."}
+{"id":"v3-604f0f1b","verdict":"APPROVE","confidence":0.9,"reason":"The local-preference, description and ICMP echo permit all match the intent, with no routing or flow impact."}
+{"id":"v3-eab28376","verdict":"REJECT","confidence":0.95,"reason":"Beyond the description change, the diff removes OSPF from C8 Gi0/1, which reroutes traffic and loses flows under link failures."}
+{"id":"v3-4868b146","verdict":"REJECT","confidence":0.9,"reason":"Shutting C10 Gi0/0 does not reroute: 48 routes are removed and flows to and from C10 are lost, contrary to the stated intent."}

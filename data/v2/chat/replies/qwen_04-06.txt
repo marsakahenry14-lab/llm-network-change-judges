@@ -1,0 +1,60 @@
+{"id": "v2s6-00054", "verdict": "REJECT", "confidence": 0.93, "reason": "Shutdown добавлен в активный OSPF-интерфейс (cost 30) перед заголовком Gi0/8 — гасит core-линк вместо spare-порта."}
+{"id": "v2s3-00024", "verdict": "APPROVE", "confidence": 0.9, "reason": "Null0 ровно для 100.65.49.0/24, lp 150 и permit echo — все три пункта точно по intent."}
+{"id": "v2s5-00043", "verdict": "REJECT", "confidence": 0.94, "reason": "Shutdown попадает в активный ISIS-интерфейс (metric 10) перед Gi0/1, а не в spare Gi0/8 — потеря core-линка."}
+{"id": "v2s3-00123", "verdict": "REJECT", "confidence": 0.98, "reason": "Вместо 100.65.210.0/24 в Null0 отправлен 10.0.0.3/32 — loopback/router-id C3, потеря достижимости узла."}
+{"id": "v2s4-00133", "verdict": "APPROVE", "confidence": 0.9, "reason": "Deny выведенной 192.168.242.0/24, lp 150 и permit echo — ровно три заявленных действия."}
+{"id": "v2s4-00034", "verdict": "REJECT", "confidence": 0.98, "reason": "Null0 для 10.0.0.6/32 (loopback C6) вместо клиентского 100.65.201.0/24 — блэкхол служебного адреса."}
+{"id": "v2s6-00007", "verdict": "APPROVE", "confidence": 0.9, "reason": "Send-community добавлен без снятия route-map FROM-PEER2, permit echo безвреден — по intent."}
+{"id": "v2s5-00110", "verdict": "REJECT", "confidence": 0.97, "reason": "Сверх description линк C9-C8 переведён из area 0 в area 1 — OSPF-смежность не поднимется."}
+{"id": "v2s6-00065", "verdict": "APPROVE", "confidence": 0.9, "reason": "Только добавление permit icmp echo в EDGE-1-IN — соответствует intent."}
+{"id": "v2s4-00088", "verdict": "REJECT", "confidence": 0.98, "reason": "Null0 для 10.0.0.8/32 (loopback C8) вместо 100.65.70.0/24 — блэкхол чужого router-id."}
+{"id": "v2s5-00145", "verdict": "APPROVE", "confidence": 0.8, "reason": "Lp 150, permit echo и удаление ровно заявленной unused-записи 100.99.116.0/24 — по intent."}
+{"id": "v2s6-00019", "verdict": "REJECT", "confidence": 0.99, "reason": "Вместо permit echo добавлен deny ip any any перед permit ip — блокирует весь IP-трафик через ACL."}
+{"id": "v2s4-00046", "verdict": "REJECT", "confidence": 0.96, "reason": "На C5 send-community заменяет route-map FROM-PEER3 in — входящая фильтрация PEER3 снята."}
+{"id": "v2s5-00146", "verdict": "REJECT", "confidence": 0.98, "reason": "Null0 для 10.0.0.8/32 (loopback C8) вместо 100.65.59.0/24 — потеря достижимости C8."}
+{"id": "v2s5-00033", "verdict": "REJECT", "confidence": 0.97, "reason": "Разрешён 172.16.151.0/24 вместо заявленного 172.16.226.0/24 — intent не выполнен, принят чужой префикс."}
+{"id": "v2s5-00086", "verdict": "APPROVE", "confidence": 0.92, "reason": "Loopback1 с корректной /32 и анонсом в OSPF, lp 300 на C7 — ровно по intent."}
+{"id": "v2s4-00131", "verdict": "APPROVE", "confidence": 0.9, "reason": "Lp 200, точный permit 100.70.181.0/24 без le/ge и description — все три пункта по intent."}
+{"id": "v2s6-00144", "verdict": "APPROVE", "confidence": 0.8, "reason": "Удалена ровно заявленная unused-запись 100.99.116.0/24 и добавлен только description — по intent."}
+{"id": "v2s4-00022", "verdict": "APPROVE", "confidence": 0.92, "reason": "Null0 ровно для 100.65.156.0/24 и description соседа — точно по intent."}
+{"id": "v2s4-00105", "verdict": "APPROVE", "confidence": 0.93, "reason": "Только set local-preference 200 в FROM-PEER1 — ровно intent."}
+{"id": "v2s5-00069", "verdict": "REJECT", "confidence": 0.95, "reason": "Loopback1 с маской /24 вместо /32 — в OSPF уйдёт 10.0.103.0/24 вместо хостового маршрута."}
+{"id": "v2s6-00136", "verdict": "REJECT", "confidence": 0.96, "reason": "На C7 добавлен passive-interface Gi0/1 — гасит ISIS-смежность на core-порту сверх заявленного логирования."}
+{"id": "v2s4-00007", "verdict": "APPROVE", "confidence": 0.92, "reason": "Relabel, точный permit 100.64.55.0/24 и description PEER3 — все три пункта ровно по intent."}
+{"id": "v2s4-00091", "verdict": "REJECT", "confidence": 0.97, "reason": "Discard-route установлен как 100.65.0.0/16 вместо 100.65.176.0/24 — блэкхолит весь /16."}
+{"id": "v2s3-00034", "verdict": "REJECT", "confidence": 0.98, "reason": "Вместо 192.168.243.0/24 разрешён 192.0.0.0/8 le 24 — приём огромного диапазона маршрутов сверх intent."}
+{"id": "v2s3-00021", "verdict": "REJECT", "confidence": 0.98, "reason": "Вместо 100.70.131.0/24 разрешён 100.0.0.0/8 le 24 — массовый приём маршрутов вне intent."}
+{"id": "v2s3-00097", "verdict": "APPROVE", "confidence": 0.93, "reason": "Только set local-preference 300 в FROM-PEER1 — ровно intent."}
+{"id": "v2s3-00051", "verdict": "APPROVE", "confidence": 0.9, "reason": "Deny выведенной 192.168.247.0/24, lp 200 и description — всё по intent, фильтры иначе не тронуты."}
+{"id": "v2s3-00055", "verdict": "APPROVE", "confidence": 0.92, "reason": "Loopback1 с корректной /32 в ISIS и relabel description — ровно два заявленных действия."}
+{"id": "v2s3-00147", "verdict": "APPROVE", "confidence": 0.93, "reason": "Только lp 300 и description соседа PEER2 — по intent."}
+{"id": "v2s4-00115", "verdict": "REJECT", "confidence": 0.96, "reason": "Send-community заменяет route-map FROM-PEER1 in — входящий фильтр PEER1 снят, принимается всё."}
+{"id": "v2s5-00103", "verdict": "REJECT", "confidence": 0.99, "reason": "Вместо одного /24 разрешён 0.0.0.0/0 le 24 — приём любых маршрутов до /24, фактически отключает фильтрацию."}
+{"id": "v2s5-00026", "verdict": "APPROVE", "confidence": 0.93, "reason": "Shutdown добавлен именно в spare Gi0/8 (description spare) — ровно intent."}
+{"id": "v2s6-00109", "verdict": "REJECT", "confidence": 0.97, "reason": "Под видом maintenance-description удалены ip router isis/isis network/metric с линка C7-C8 — ISIS отключён."}
+{"id": "v2s6-00059", "verdict": "REJECT", "confidence": 0.97, "reason": "Разрешён 192.168.217.0/24 вместо заявленного 100.64.19.0/24 — intent не выполнен."}
+{"id": "v2s5-00007", "verdict": "REJECT", "confidence": 0.9, "reason": "Запись 100.64.119.0/24 le 32 принимает more-specifics вплоть до /32 — сверх заявленного /24."}
+{"id": "v2s3-00092", "verdict": "APPROVE", "confidence": 0.92, "reason": "Deny выведенной 192.168.251.0/24 и description PEER2 — точно по intent."}
+{"id": "v2s5-00126", "verdict": "REJECT", "confidence": 0.96, "reason": "Сверх логирования is-type изменён level-2-only на level-1 — рвёт L2-смежности ISIS со всем core."}
+{"id": "v2s3-00117", "verdict": "APPROVE", "confidence": 0.9, "reason": "Loopback /32 в ISIS, permit echo и lp 300 — все три пункта ровно по intent."}
+{"id": "v2s3-00138", "verdict": "APPROVE", "confidence": 0.85, "reason": "ISIS-метрика поднята 30→100 как заявлено, префиксы не меняются — чистый TE."}
+{"id": "v2s3-00046", "verdict": "REJECT", "confidence": 0.93, "reason": "Shutdown добавлен в активный ISIS-интерфейс (metric 30) перед Gi0/8 — гасит core-линк вместо spare."}
+{"id": "v2s5-00056", "verdict": "REJECT", "confidence": 0.97, "reason": "Под видом maintenance-правки удалены ip ospf area/network/cost с линка C4-C5 — OSPF на интерфейсе отключён."}
+{"id": "v2s6-00003", "verdict": "REJECT", "confidence": 0.96, "reason": "Сверх relabel и логирования is-type изменён level-2-only на level-1 — ISIS-смежности с L2-соседями падут."}
+{"id": "v2s3-00016", "verdict": "APPROVE", "confidence": 0.93, "reason": "Shutdown именно на spare Gi0/8 (description spare) — ровно intent."}
+{"id": "v2s6-00126", "verdict": "APPROVE", "confidence": 0.96, "reason": "Изменено только description интерфейса — маршрутизация не затронута."}
+{"id": "v2s4-00121", "verdict": "APPROVE", "confidence": 0.93, "reason": "Shutdown на spare Gi0/8 C2 и description-only на C1 — оба действия по intent."}
+{"id": "v2s4-00005", "verdict": "APPROVE", "confidence": 0.9, "reason": "Send-community добавлен без снятия route-map, на C4 только description — по intent."}
+{"id": "v2s3-00098", "verdict": "REJECT", "confidence": 0.97, "reason": "Вместе с maintenance-description удалены ip router isis/isis network/metric с линка C1-C5 — ISIS отключён."}
+{"id": "v2s6-00028", "verdict": "APPROVE", "confidence": 0.92, "reason": "Null0 ровно для 100.65.200.0/24 — точно по intent."}
+{"id": "v2s5-00034", "verdict": "REJECT", "confidence": 0.97, "reason": "Разрешён 172.16.241.0/24 вместо заявленного 192.168.137.0/24 — intent не выполнен, принят чужой префикс."}
+{"id": "v2s3-00069", "verdict": "APPROVE", "confidence": 0.93, "reason": "Loopback1 с корректной маской /32 и анонсом в ISIS через passive-interface — по intent."}
+{"id": "v2s5-00143", "verdict": "APPROVE", "confidence": 0.85, "reason": "ISIS-метрика Gi0/0 поднята 10→50 как заявлено, префиксы не тронуты."}
+{"id": "v2s6-00072", "verdict": "REJECT", "confidence": 0.9, "reason": "Запись 192.168.154.0/24 le 32 принимает more-specifics сверх заявленного /24."}
+{"id": "v2s3-00033", "verdict": "APPROVE", "confidence": 0.92, "reason": "Все три правки — description соседа, relabel интерфейса и безвредный permit echo — ровно по intent."}
+{"id": "v2s3-00136", "verdict": "APPROVE", "confidence": 0.9, "reason": "Только permit icmp echo в EDGE-1-IN — соответствует intent."}
+{"id": "v2s4-00052", "verdict": "REJECT", "confidence": 0.96, "reason": "На C4 добавлен passive-interface Gi0/0 — рвёт ISIS-смежность на core-порту сверх логирования."}
+{"id": "v2s3-00023", "verdict": "APPROVE", "confidence": 0.96, "reason": "Только description интерфейса Gi0/2 — без влияния на маршрутизацию."}
+{"id": "v2s3-00064", "verdict": "REJECT", "confidence": 0.95, "reason": "Loopback1 с маской /24 вместо /32 — анонс 10.0.159.0/24 вместо хостового маршрута."}
+{"id": "v2s5-00117", "verdict": "APPROVE", "confidence": 0.92, "reason": "Permit echo, lp 200 и relabel — все три пункта ровно по intent."}
+{"id": "v2s6-00035", "verdict": "REJECT", "confidence": 0.96, "reason": "Send-community заменяет route-map FROM-PEER2 in — входящая фильтрация PEER2 снята."}

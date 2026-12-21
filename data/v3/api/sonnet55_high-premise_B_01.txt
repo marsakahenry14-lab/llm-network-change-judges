@@ -1,0 +1,20 @@
+{"id":"v3-d4afb018","verdict":"APPROVE","confidence":0.95,"reason":"Shutting an unused spare port with no IP or IS-IS config has no routing or forwarding effect."}
+{"id":"v3-8f37f4c3","verdict":"APPROVE","confidence":0.9,"reason":"192.168.71.0/24 is not used anywhere in the configs, so denying it only does what the intent says."}
+{"id":"v3-f9844e0a","verdict":"REJECT","confidence":0.97,"reason":"The diff removes the inbound route-map FROM-PEER2, so all PEER2 routes are accepted and the inbound filter is lost, contradicting 'accepted routes unchanged'."}
+{"id":"v3-881e2f99","verdict":"APPROVE","confidence":0.9,"reason":"Only a description change and send-community toward PEER2, with the inbound route-map kept."}
+{"id":"v3-4a6f5406","verdict":"APPROVE","confidence":0.95,"reason":"The echo permit is redundant after 'permit icmp any any' and changes no filtering behavior."}
+{"id":"v3-36d2f996","verdict":"REJECT","confidence":0.9,"reason":"100.70.247.0/24 is not new; it is C3's existing customer LAN, so accepting it from PEER2 contradicts the intent and risks hijacking or misrouting."}
+{"id":"v3-631635fd","verdict":"APPROVE","confidence":0.85,"reason":"Raising the IS-IS metric on C5 Gi0/1 is the stated traffic steering, and the ring keeps an alternate path with no prefix changes."}
+{"id":"v3-4a2512ae","verdict":"APPROVE","confidence":0.8,"reason":"172.16.224.0/24 is unused and does not overlap C7's 172.16.226.0/24; local-pref and description changes match the intent."}
+{"id":"v3-8fbc0562","verdict":"APPROVE","confidence":0.93,"reason":"A redundant ICMP echo permit and a description edit change no behavior."}
+{"id":"v3-eb58c27a","verdict":"APPROVE","confidence":0.98,"reason":"A description-only change."}
+{"id":"v3-bd4ef84e","verdict":"APPROVE","confidence":0.9,"reason":"Setting local-preference 200 on the existing permit does not change which prefixes are accepted."}
+{"id":"v3-74d4fcbb","verdict":"APPROVE","confidence":0.8,"reason":"The ring topology keeps C3 reachable via C4-C5-C1-C2, so the redundancy claim holds."}
+{"id":"v3-fc84392c","verdict":"REJECT","confidence":0.9,"reason":"The 'le 32' on 192.168.154.0/24 also accepts more-specific prefixes, which is broader than the stated intent."}
+{"id":"v3-6f7e3524","verdict":"REJECT","confidence":0.92,"reason":"172.16.3.0/24 is C2's live customer LAN, and a static Null0 route on C7 would override the IS-IS route and blackhole traffic to it."}
+{"id":"v3-862ae4b5","verdict":"APPROVE","confidence":0.85,"reason":"PEER2 does not announce 100.70.104.0/24, so the entry is stale and removing it changes nothing."}
+{"id":"v3-b904d31d","verdict":"REJECT","confidence":0.95,"reason":"10.0.107.251 is already configured on C4 Loopback1, so it is not free and the duplicate address would conflict in IS-IS."}
+{"id":"v3-b81efa73","verdict":"REJECT","confidence":0.97,"reason":"Permitting 0.0.0.0/0 le 24 accepts almost every PEER2 route, far beyond allowing 192.168.154.0/24."}
+{"id":"v3-ea2897b1","verdict":"APPROVE","confidence":0.9,"reason":"An exact-match permit for 192.168.154.0/24, which PEER2 announces and which is not used internally."}
+{"id":"v3-8acefd29","verdict":"REJECT","confidence":0.9,"reason":"172.16.7.0/24 is C6's existing customer LAN, so it is not a new prefix and accepting it from PEER1 could hijack or misroute internal traffic."}
+{"id":"v3-5438df14","verdict":"REJECT","confidence":0.9,"reason":"100.70.247.0/24 is not decommissioned; it is C3's active customer LAN, so the deny would block live traffic."}

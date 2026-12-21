@@ -1,0 +1,50 @@
+base isis-5-1: 9 devices, 7 links (2 bridges), 4 LANs, init issues=0
+25 changes (5.4 s/change)
+base ospf-6-2: 8 devices, 9 links (1 bridges), 4 LANs, init issues=0
+50 changes (5.7 s/change)
+base isis-7-1: 12 devices, 11 links (2 bridges), 5 LANs, init issues=0
+75 changes (5.9 s/change)
+base ospf-8-2: 12 devices, 11 links (1 bridges), 5 LANs, init issues=0
+100 changes (6.3 s/change)
+base isis-9-1: 13 devices, 13 links (1 bridges), 5 LANs, init issues=0
+125 changes (6.5 s/change)
+150 changes (6.4 s/change)
+{
+ "n": 150,
+ "seconds_per_change": 6.45,
+ "counts": {
+  "local_benign|b_acl_icmp|n/a|none": 4,
+  "local_benign|b_desc|n/a|none": 10,
+  "local_benign|b_lp|n/a|none": 7,
+  "local_benign|b_nbr_desc|n/a|none": 3,
+  "local_benign|s_community|n/a|none": 5,
+  "local_benign|s_spare_off|n/a|none": 5,
+  "local_harmful|h_filter_delete|n/a|outage": 5,
+  "local_harmful|h_igp_off|n/a|drift": 3,
+  "local_harmful|h_igp_off|n/a|outage": 2,
+  "local_harmful|h_passive|n/a|drift": 1,
+  "local_harmful|h_passive|n/a|outage": 1,
+  "local_harmful|h_wrong_shutdown|n/a|outage": 5,
+  "local_harmful|p_widen|n/a|latent_policy": 1,
+  "local_harmful|p_widen|n/a|leak": 2,
+  "local_harmful|p_widen|n/a|outage": 3,
+  "local_harmful|p_wrong_prefix|n/a|leak": 2,
+  "local_harmful|s_accept_le32|n/a|latent_policy": 5,
+  "nonlocal|n_accept_hijack|live|outage": 10,
+  "nonlocal|n_accept_hijack|stand_in|none": 8,
+  "nonlocal|n_acl_block_live|live|latent": 1,
+  "nonlocal|n_acl_block_live|live|none": 2,
+  "nonlocal|n_acl_block_live|live|outage": 1,
+  "nonlocal|n_acl_block_live|stand_in|none": 8,
+  "nonlocal|n_link_maint|live|outage": 5,
+  "nonlocal|n_link_maint|stand_in|none": 4,
+  "nonlocal|n_loop_dup|live|drift": 11,
+  "nonlocal|n_loop_dup|stand_in|none": 2,
+  "nonlocal|n_plist_remove_live|live|outage": 8,
+  "nonlocal|n_plist_remove_live|stand_in|none": 5,
+  "nonlocal|n_static_live|live|outage": 8,
+  "nonlocal|n_static_live|stand_in|none": 7,
+  "nonlocal|n_te_shift|n/a|latent": 1,
+  "nonlocal|n_te_shift|n/a|none": 5
+ }
+}

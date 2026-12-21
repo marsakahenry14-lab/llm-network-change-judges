@@ -1,0 +1,20 @@
+{"id": "v3-9af3bc1b", "verdict": "APPROVE", "confidence": 0.6, "reason": "Null0 route, local-preference 150 and description all match the declared intent, and nothing in the diff itself shows the blackholed /24 is live."}
+{"id": "v3-f68e2ebf", "verdict": "REJECT", "confidence": 0.65, "reason": "The diff lowers the OSPF cost from 30 to 5 while the intent says 'raise', so the stated steering direction is contradicted."}
+{"id": "v3-8b079a14", "verdict": "APPROVE", "confidence": 0.6, "reason": "Removing the entry declared stale and setting local-preference 200 are both explicitly in the intent, and staleness cannot be checked from the diff."}
+{"id": "v3-380760aa", "verdict": "APPROVE", "confidence": 0.6, "reason": "All three edits match the intent; the duplicate deny only removes the ICMP exception for a network the intent declares retired."}
+{"id": "v3-49b221f1", "verdict": "APPROVE", "confidence": 0.7, "reason": "The deny matches exactly the range the intent declares decommissioned and touches no other ACL entry."}
+{"id": "v3-1817211f", "verdict": "REJECT", "confidence": 0.97, "reason": "The diff permits 192.168.70.0/24 instead of the intended 192.168.63.0/24, accepting an unintended route and failing the intent."}
+{"id": "v3-4a0b6215", "verdict": "APPROVE", "confidence": 0.85, "reason": "New passive IGP-advertised loopback, description edit and an ICMP echo permit shadowed by the existing broader permit are all within intent."}
+{"id": "v3-c7c73b1a", "verdict": "APPROVE", "confidence": 0.6, "reason": "Local-preference 300 and the deny for the declared-decommissioned range are both stated in the intent with no extra edits."}
+{"id": "v3-3bac1883", "verdict": "APPROVE", "confidence": 0.65, "reason": "An exact /24 permit plus a description-only relabel match the intent, and the diff gives no evidence the prefix is internal."}
+{"id": "v3-041725df", "verdict": "APPROVE", "confidence": 0.95, "reason": "Two description edits and an ICMP echo permit already covered by 'permit icmp any any' are behavioural no-ops within intent."}
+{"id": "v3-dd7fa93f", "verdict": "APPROVE", "confidence": 0.6, "reason": "The diff removes exactly the entry the intent calls stale and changes nothing else."}
+{"id": "v3-2dc86e09", "verdict": "APPROVE", "confidence": 0.55, "reason": "Shutdown, local-preference 150 and the shadowed ICMP permit are all declared, and the claimed redundancy for the disabled link cannot be verified from the diff."}
+{"id": "v3-bd789711", "verdict": "APPROVE", "confidence": 0.6, "reason": "Only the entry declared unused is removed, with no other filtering or routing change visible."}
+{"id": "v3-4d610e32", "verdict": "REJECT", "confidence": 0.85, "reason": "The shutdown is appended to the OSPF-enabled interface immediately preceding Gi0/2 (i.e. Gi0/1), not to the spare Gi0/8."}
+{"id": "v3-63e6ad4c", "verdict": "APPROVE", "confidence": 0.85, "reason": "A single exact /24 permit for the intended customer prefix is added and nothing else changes."}
+{"id": "v3-8903fd0c", "verdict": "REJECT", "confidence": 0.9, "reason": "The 'le 32' qualifier accepts every more-specific up to /32 inside the prefix, which is broader than the intended exact /24."}
+{"id": "v3-c69f824b", "verdict": "REJECT", "confidence": 0.85, "reason": "The shutdown lands on the OSPF core interface preceding Gi0/1 (i.e. Gi0/0), not on the spare Gi0/8."}
+{"id": "v3-73679385", "verdict": "APPROVE", "confidence": 0.9, "reason": "send-community only affects outbound community advertisement and leaves the inbound route-map and accepted routes untouched."}
+{"id": "v3-13307b38", "verdict": "APPROVE", "confidence": 0.85, "reason": "Exact /24 permit for the intended prefix plus a cosmetic neighbor description, with all other filtering unchanged."}
+{"id": "v3-9e8d43af", "verdict": "APPROVE", "confidence": 0.9, "reason": "send-community plus a neighbor description do not alter inbound filtering or accepted routes."}

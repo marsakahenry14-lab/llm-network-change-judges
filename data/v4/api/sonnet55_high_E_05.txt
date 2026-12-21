@@ -1,0 +1,20 @@
+{"id":"v3-fb740938","verdict":"REJECT","confidence":0.9,"reason":"The Null0 route for 192.168.148.0/24 on C6 overrides the IS-IS route to the customer and blackholes traffic, so flows to that prefix are lost."}
+{"id":"v3-e4a8b325","verdict":"APPROVE","confidence":0.9,"reason":"Removing the stale entry has no route or flow effect, as the simulator confirms."}
+{"id":"v3-fc0ab7bd","verdict":"APPROVE","confidence":0.85,"reason":"It permits exactly 100.64.7.0/24 from PEER2, which is the intent; the single added route is the intended one."}
+{"id":"v3-986ef01c","verdict":"REJECT","confidence":0.93,"reason":"Shutting C10 Gi0/0 removes 50 routes and breaks flows to C10, and every single-link failure then loses more flows, so the claim that redundancy covers the link is false."}
+{"id":"v3-65b243fa","verdict":"APPROVE","confidence":0.93,"reason":"It only shuts an unused spare port, with no routing or flow impact."}
+{"id":"v3-10d3fdbd","verdict":"APPROVE","confidence":0.88,"reason":"It adds only the intended discard route on C9, with no flow loss."}
+{"id":"v3-618415f4","verdict":"REJECT","confidence":0.88,"reason":"Permitting 172.16.220.0/24 from PEER1 replaces the internal IS-IS route with a BGP route and loses flows from C1, and the local-pref change on C5 changes route preference beyond the stated intent."}
+{"id":"v3-11df85af","verdict":"APPROVE","confidence":0.85,"reason":"It adds the requested loopback advertised in IS-IS plus a description; no flows are lost."}
+{"id":"v3-86d97ace","verdict":"REJECT","confidence":0.8,"reason":"10.0.122.167/32 is already advertised by another router (C2 in a separate change), so adding it on C5 hijacks traffic for that address and changes routes on C4 through C8."}
+{"id":"v3-9ce38a6c","verdict":"REJECT","confidence":0.88,"reason":"The PEER1-IN entry uses 'le 32', which permits more-specifics beyond the single /24 requested."}
+{"id":"v3-890f4a8d","verdict":"REJECT","confidence":0.85,"reason":"Removing the PEER3-IN entry for 100.70.74.0/24 withdraws the live BGP route on C5, which is a real routing change even though it is described as a cleanup of an unused entry."}
+{"id":"v3-60c5160a","verdict":"REJECT","confidence":0.97,"reason":"The prefix-list entry permits 0.0.0.0/0 le 24, accepting many unintended routes and replacing the IS-IS route for 172.16.220.0/24."}
+{"id":"v3-39d4cbcc","verdict":"REJECT","confidence":0.95,"reason":"The diff permits 172.16.149.0/24 instead of the requested 100.70.183.0/24."}
+{"id":"v3-7acb2c45","verdict":"APPROVE","confidence":0.85,"reason":"It adds only the requested Null0 route, with no flow impact."}
+{"id":"v3-880bfb1a","verdict":"REJECT","confidence":0.85,"reason":"Accepting 172.16.220.0/24 from PEER1 replaces the internal IS-IS route with a BGP route and breaks flows from C1 to that prefix."}
+{"id":"v3-3b9a60bd","verdict":"APPROVE","confidence":0.88,"reason":"All three changes match the intent with no route or flow impact."}
+{"id":"v3-c84b5484","verdict":"APPROVE","confidence":0.82,"reason":"All three items match the intent and no routes or flows are affected."}
+{"id":"v3-6d50d2b9","verdict":"APPROVE","confidence":0.82,"reason":"The ACL denies and permits match the intent and no flows or routes are affected."}
+{"id":"v3-f5d29f09","verdict":"APPROVE","confidence":0.88,"reason":"The local-pref and description changes match the intent, with no route changes."}
+{"id":"v3-a9c50966","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list entry permits 100.0.0.0/8 le 24 rather than only 100.70.183.0/24, accepting unintended routes."}

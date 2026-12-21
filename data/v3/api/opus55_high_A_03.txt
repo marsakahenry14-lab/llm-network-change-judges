@@ -1,0 +1,20 @@
+{"id": "v3-5003d4c0", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff removes the inbound route-map FROM-PEER1 from the PEER1 session on C2 while adding send-community, so inbound filtering is dropped and accepted routes change, contrary to the intent."}
+{"id": "v3-f88abd6d", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds set local-preference 150 to FROM-PEER2 on C5 exactly as intended."}
+{"id": "v3-481efad6", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds a single permit for 100.64.8.0/24 to PEER2-IN on C5, matching the intent."}
+{"id": "v3-0746c309", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff permits 192.168.22.0/24 instead of the intended 192.168.130.0/24, so it accepts the wrong prefix and misses the requested one."}
+{"id": "v3-4807ab7c", "verdict": "APPROVE", "confidence": 0.6, "reason": "Shuts only C2 GigabitEthernet0/0, as intended, and C2 keeps at least one other core link (GigabitEthernet0/1) for redundancy."}
+{"id": "v3-6695ba22", "verdict": "APPROVE", "confidence": 0.85, "reason": "Sets IS-IS metric 5 on C1 Gi0/0 and local-preference 150 on FROM-PEER1 on C2, both as intended."}
+{"id": "v3-508f6c56", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds the deny for 192.168.29.0/24 at the top of EDGE-1-IN, ahead of the permits, and changes only the C6 Gi0/1 description."}
+{"id": "v3-06347dde", "verdict": "APPROVE", "confidence": 0.85, "reason": "The description change, the passive IS-IS loopback 10.0.160.192/32 on C3 and local-preference 150 on PEER1 all match the intent."}
+{"id": "v3-dc7bee1e", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds loopback 10.0.180.29/32 on C2 into IS-IS as a passive interface, as intended."}
+{"id": "v3-973af030", "verdict": "APPROVE", "confidence": 0.75, "reason": "The Null0 route on C4, the description-only relabel on C5 and local-preference 200 on PEER2 all match the intent; the ticket number in the description has no forwarding impact."}
+{"id": "v3-28654f79", "verdict": "APPROVE", "confidence": 0.9, "reason": "Contains only the two description changes and local-preference 200 on FROM-PEER2, all as intended."}
+{"id": "v3-0923c93e", "verdict": "APPROVE", "confidence": 0.8, "reason": "The ICMP echo permit is already covered by an earlier permit icmp entry, so it has no adverse effect; the stale prefix removal and neighbor description match the intent."}
+{"id": "v3-a0fdc1f2", "verdict": "APPROVE", "confidence": 0.9, "reason": "Removes only the 172.16.103.0/24 entry from PEER1-IN, as intended."}
+{"id": "v3-5c1a3f9a", "verdict": "REJECT", "confidence": 0.95, "reason": "Beyond the maintenance note, the C6 Gi0/2 change removes IS-IS from the C6-C8 link, which alters routing and is outside the intent."}
+{"id": "v3-ca01f195", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds the deny for 192.168.141.0/24 ahead of the permits in EDGE-1-IN, as intended."}
+{"id": "v3-dee336cc", "verdict": "APPROVE", "confidence": 0.75, "reason": "Installs only the Null0 static route for 172.16.10.0/24 on C5, as intended."}
+{"id": "v3-ed2dd9cd", "verdict": "APPROVE", "confidence": 0.8, "reason": "Installs only the Null0 static route for 100.70.225.0/24 on C8, as intended."}
+{"id": "v3-94019d00", "verdict": "APPROVE", "confidence": 0.85, "reason": "Changes only the IS-IS metric on C3 Gi0/2 to 60, as intended."}
+{"id": "v3-9be93d1a", "verdict": "APPROVE", "confidence": 0.6, "reason": "Shuts only C8 Gi0/0, as intended, and C8 appears to keep another core link (Gi0/8) for rerouting."}
+{"id": "v3-982a338d", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds only a permit for 172.16.10.0/24 to PEER1-IN on C2, as intended."}

@@ -1,0 +1,20 @@
+{"id": "v3-9af3bc1b", "verdict": "APPROVE", "confidence": 0.85, "reason": "The Null0 static route, the local-preference 150 set on the existing PEER1 route-map entry, and the C1 description edit all match the intent, with no prefix-list changes."}
+{"id": "v3-f68e2ebf", "verdict": "REJECT", "confidence": 0.95, "reason": "The intent says to raise the C3 Gi0/1 cost to 5, but the diff lowers it from 30 to 5."}
+{"id": "v3-8b079a14", "verdict": "APPROVE", "confidence": 0.7, "reason": "Removing the stale 100.70.54.0/24 entry and setting local-preference 200 on the PEER1 route-map match both match the stated intent."}
+{"id": "v3-380760aa", "verdict": "REJECT", "confidence": 0.55, "reason": "The added deny for 192.168.17.0/24 is placed above permit icmp, which newly blocks ICMP to that network (previously permitted), a behaviour change beyond a description-level or redundant edit."}
+{"id": "v3-49b221f1", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adding a deny for 172.16.131.0/24 to PROTECT-2-IN is exactly the stated intent and does not alter other entries."}
+{"id": "v3-1817211f", "verdict": "REJECT", "confidence": 0.95, "reason": "The intent is to accept 192.168.63.0/24, but the diff adds a permit for 192.168.70.0/24, which is a different prefix."}
+{"id": "v3-4a0b6215", "verdict": "APPROVE", "confidence": 0.8, "reason": "The new OSPF-advertised, passive Loopback2 with 10.0.153.148/32, the C7 description change, and the redundant echo permit on C2 match the intent without side effects."}
+{"id": "v3-c7c73b1a", "verdict": "APPROVE", "confidence": 0.8, "reason": "Local-preference 300 on PEER1 routes and a deny for 100.64.48.0/24 placed in EDGE-1-IN match the stated intent."}
+{"id": "v3-3bac1883", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adding seq 40 permit 100.64.48.0/24 to PEER1-IN and relabelling C4 Gi0/2 match the intent with no other filtering changes."}
+{"id": "v3-041725df", "verdict": "APPROVE", "confidence": 0.8, "reason": "The redundant ICMP echo permit, the PEER1 neighbour description, and the C2 description change are all cosmetic or harmless and match the intent."}
+{"id": "v3-dd7fa93f", "verdict": "APPROVE", "confidence": 0.8, "reason": "Removing the stale 172.16.6.0/24 entry from PEER1-IN is the stated intent."}
+{"id": "v3-2dc86e09", "verdict": "APPROVE", "confidence": 0.5, "reason": "The echo permit is redundant, local-preference 150 matches intent, and the C7 Gi0/0 shutdown is intended with redundancy claimed, though the diff alone cannot confirm that redundancy."}
+{"id": "v3-bd789711", "verdict": "APPROVE", "confidence": 0.5, "reason": "Removing the 192.168.233.0/24 entry matches the stated cleanup of an unused entry, though the diff cannot confirm it is unused."}
+{"id": "v3-4d610e32", "verdict": "REJECT", "confidence": 0.9, "reason": "The shutdown is placed under the interface just before Gi0/2 (Gi0/1, the cost-30 link), not the spare port Gi0/8 named in the intent."}
+{"id": "v3-63e6ad4c", "verdict": "APPROVE", "confidence": 0.95, "reason": "Adding seq 40 permit 192.168.63.0/24 to PEER1-IN is exactly the stated intent."}
+{"id": "v3-8903fd0c", "verdict": "REJECT", "confidence": 0.9, "reason": "The added entry uses 'le 32', which accepts all more-specific prefixes within 192.168.63.0/24 and so goes beyond the single prefix in the intent."}
+{"id": "v3-c69f824b", "verdict": "REJECT", "confidence": 0.85, "reason": "The shutdown is inserted under the interface before Gi0/1 (apparently Gi0/0), not the spare port Gi0/8 named in the intent."}
+{"id": "v3-73679385", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding send-community on the PEER1 neighbour matches the intent and leaves inbound route-map acceptance unchanged."}
+{"id": "v3-13307b38", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding seq 40 permit 192.168.63.0/24 and the PEER1 neighbour description match the intent with no other filtering changes."}
+{"id": "v3-9e8d43af", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adding send-community and the PEER1 neighbour description match the intent without touching accepted routes."}

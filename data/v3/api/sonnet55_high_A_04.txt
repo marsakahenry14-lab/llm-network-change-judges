@@ -1,0 +1,20 @@
+{"id":"v3-c8c49c07","verdict":"APPROVE","confidence":0.9,"reason":"The deny for 100.64.250.0/24 is placed ahead of the permits and does only what the intent says."}
+{"id":"v3-52bd1d11","verdict":"APPROVE","confidence":0.95,"reason":"Adds an exact-match permit for 100.70.147.0/24 and nothing else."}
+{"id":"v3-41c3daf0","verdict":"APPROVE","confidence":0.93,"reason":"Removes only the stale 100.70.20.0/24 entry, as intended."}
+{"id":"v3-d93898ab","verdict":"APPROVE","confidence":0.92,"reason":"Adds the neighbor description and removes only the stale 192.168.195.0/24 entry."}
+{"id":"v3-e44c777e","verdict":"APPROVE","confidence":0.93,"reason":"send-community toward PEER2 does not change accepted routes."}
+{"id":"v3-419f0e2f","verdict":"APPROVE","confidence":0.8,"reason":"Two description edits and a Null0 discard route for the aggregate, all matching the intent; the ticket number in the description differs but has no effect on forwarding."}
+{"id":"v3-8df2ecff","verdict":"APPROVE","confidence":0.9,"reason":"The echo permit comes after the existing permit icmp any any, so it is redundant and harmless."}
+{"id":"v3-f8d7be6d","verdict":"APPROVE","confidence":0.8,"reason":"Matches the intent: a description plus a planned shutdown of Gi0/1 with reroute over the remaining links."}
+{"id":"v3-c43f5e59","verdict":"APPROVE","confidence":0.85,"reason":"The OSPF cost change is as intended, and the echo permit is redundant behind the earlier permit icmp any any."}
+{"id":"v3-84b533db","verdict":"REJECT","confidence":0.97,"reason":"The diff removes OSPF area, network type and cost from C4 Gi0/2, dropping the core link out of OSPF, which the intent (a maintenance note) does not cover."}
+{"id":"v3-11a8f498","verdict":"APPROVE","confidence":0.92,"reason":"Sets local-preference 300 in the PEER1 route-map without changing the match."}
+{"id":"v3-cddafade","verdict":"APPROVE","confidence":0.9,"reason":"Only the OSPF cost on C1 Gi0/2 is raised, as intended."}
+{"id":"v3-365534bc","verdict":"APPROVE","confidence":0.9,"reason":"Adds the deny for 100.70.64.0/24 on C5 and a neighbor description on C8, both as stated."}
+{"id":"v3-f2d10383","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list entry uses 'le 32', which accepts more-specific prefixes beyond the single /24 the intent allows."}
+{"id":"v3-9b5253ba","verdict":"APPROVE","confidence":0.92,"reason":"Adds only the requested Null0 route for 192.168.57.0/24."}
+{"id":"v3-2fb15376","verdict":"APPROVE","confidence":0.85,"reason":"Description edit, local-preference 150 on PEER2 routes, and removal of the stated stale 172.16.97.0/24 entry all match the intent."}
+{"id":"v3-604e3269","verdict":"APPROVE","confidence":0.95,"reason":"Adds an exact-match permit for 100.70.176.0/24 only."}
+{"id":"v3-3108f720","verdict":"REJECT","confidence":0.97,"reason":"The permit 100.0.0.0/8 le 24 accepts far more than the single 100.70.147.0/24 prefix."}
+{"id":"v3-fde8a625","verdict":"APPROVE","confidence":0.85,"reason":"Adds local-pref 300 on PEER1 routes and a passive Loopback2 in OSPF with the stated address, as intended."}
+{"id":"v3-97c8957d","verdict":"REJECT","confidence":0.95,"reason":"The 'le 32' on the permit accepts more-specific prefixes, going beyond the single /24 in the intent."}

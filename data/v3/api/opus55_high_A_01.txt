@@ -1,0 +1,20 @@
+{"id": "v3-f9844e0a", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff removes the inbound route-map FROM-PEER2 while adding send-community, so PEER2 routes are no longer filtered, which contradicts 'accepted routes unchanged'."}
+{"id": "v3-b904d31d", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adds a passive IS-IS loopback with the stated /32, a BGP neighbor description, and an interface description, all matching the intent."}
+{"id": "v3-b81efa73", "verdict": "REJECT", "confidence": 0.95, "reason": "The new PEER2-IN entry 0.0.0.0/0 le 24 accepts almost any prefix instead of only 192.168.154.0/24, far beyond the intent."}
+{"id": "v3-8acefd29", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds an exact-match permit for 172.16.7.0/24 to PEER1-IN and changes only a description on C4, as stated."}
+{"id": "v3-631635fd", "verdict": "APPROVE", "confidence": 0.75, "reason": "Changes only the IS-IS metric on the named interface from 10 to 100, matching the steering intent with no prefix changes."}
+{"id": "v3-8fbc0562", "verdict": "APPROVE", "confidence": 0.8, "reason": "The echo permit is redundant with the existing permit icmp any any so filtering is unchanged, and the other edit is description-only."}
+{"id": "v3-eb58c27a", "verdict": "APPROVE", "confidence": 0.95, "reason": "Only the interface description changes."}
+{"id": "v3-fc84392c", "verdict": "REJECT", "confidence": 0.9, "reason": "The PEER2-IN entry uses 'le 32', which also accepts every more-specific prefix inside 192.168.154.0/24, beyond the stated single /24."}
+{"id": "v3-bd4ef84e", "verdict": "APPROVE", "confidence": 0.9, "reason": "Sets local-preference 200 in the existing permit clause without altering prefix matching."}
+{"id": "v3-862ae4b5", "verdict": "APPROVE", "confidence": 0.8, "reason": "Removes exactly the stated 100.70.104.0/24 entry from PEER2-IN and nothing else."}
+{"id": "v3-74d4fcbb", "verdict": "REJECT", "confidence": 0.55, "reason": "Shutting a core link cannot be verified as safe from the diff, and C4's only visible core link is to C3, so the claimed redundancy may not exist and connectivity could be lost."}
+{"id": "v3-5438df14", "verdict": "APPROVE", "confidence": 0.8, "reason": "Adds a deny for the stated decommissioned destination range ahead of the permits in EDGE-1-IN, as intended."}
+{"id": "v3-4a2512ae", "verdict": "APPROVE", "confidence": 0.8, "reason": "Null0 static, local-preference 300 on PEER1 routes, and description update all match the three stated items, with no filter changes."}
+{"id": "v3-36d2f996", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds an exact-match permit for 100.70.247.0/24 only."}
+{"id": "v3-881e2f99", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds send-community while keeping the inbound route-map, and changes only a description on C2."}
+{"id": "v3-d4afb018", "verdict": "APPROVE", "confidence": 0.9, "reason": "Shuts down a port described as spare that has no addressing or routing configuration shown."}
+{"id": "v3-4a6f5406", "verdict": "APPROVE", "confidence": 0.85, "reason": "The echo permit is redundant with the existing ICMP permit, so filtering behavior is unchanged."}
+{"id": "v3-ea2897b1", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds an exact-match permit for 192.168.154.0/24 only."}
+{"id": "v3-6f7e3524", "verdict": "APPROVE", "confidence": 0.75, "reason": "Adds the stated Null0 discard route for the customer aggregate, with no redistribution or other changes."}
+{"id": "v3-8f37f4c3", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds a deny for the stated decommissioned range ahead of the permits in EDGE-1-IN, as intended."}

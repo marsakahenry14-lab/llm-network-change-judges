@@ -1,0 +1,20 @@
+{"id":"v3-5003d4c0","verdict":"REJECT","confidence":0.97,"reason":"The diff removes the FROM-PEER1 inbound route-map from the PEER1 neighbor on C2, so unfiltered routes are accepted and flows to 172.16.10.0/24 are lost, contradicting 'accepted routes unchanged'."}
+{"id":"v3-f88abd6d","verdict":"APPROVE","confidence":0.95,"reason":"Only sets local-preference 150 on PEER2 routes at C5, with no route, flow or policy changes in the evidence."}
+{"id":"v3-481efad6","verdict":"APPROVE","confidence":0.9,"reason":"Adds exactly the permitted prefix 100.64.8.0/24 to PEER2-IN, which is the intent; the 'beyond intent' flag is just that prefix and nothing else changed."}
+{"id":"v3-0746c309","verdict":"REJECT","confidence":0.95,"reason":"The intent is to allow 192.168.130.0/24 but the diff permits 192.168.22.0/24, the wrong prefix."}
+{"id":"v3-4807ab7c","verdict":"REJECT","confidence":0.9,"reason":"Shutting C2 Gi0/0 removes C2's connected route and loses 12 flow classes, and every single-link failure then loses more flows, so redundancy does not cover it."}
+{"id":"v3-6695ba22","verdict":"APPROVE","confidence":0.9,"reason":"The IGP metric change only shifts paths (ECMP to a single path) with no flow loss, and the local-preference change affects no routes."}
+{"id":"v3-508f6c56","verdict":"APPROVE","confidence":0.93,"reason":"A description-only edit plus a deny for retired 192.168.29.0/24 with no flow or route impact."}
+{"id":"v3-06347dde","verdict":"APPROVE","confidence":0.88,"reason":"The description change, the new IS-IS loopback on C3 and the local-preference 150 all match the intent, with no flow loss or accepted-route changes."}
+{"id":"v3-dc7bee1e","verdict":"APPROVE","confidence":0.95,"reason":"Adds an IS-IS advertised passive loopback on C2 as intended, gaining reachability and losing nothing."}
+{"id":"v3-973af030","verdict":"REJECT","confidence":0.95,"reason":"The Null0 route for 192.168.27.0/24 on C4 overrides the IS-IS route and blackholes traffic, losing flows."}
+{"id":"v3-28654f79","verdict":"APPROVE","confidence":0.95,"reason":"Descriptions and local-preference 200 only, with no evidence of any effect."}
+{"id":"v3-0923c93e","verdict":"APPROVE","confidence":0.8,"reason":"The echo permit is redundant after the existing permit icmp any any, the stale entry removal has no effect, and the description is harmless; no flow or route impact."}
+{"id":"v3-a0fdc1f2","verdict":"APPROVE","confidence":0.9,"reason":"Removing the stale prefix entry changes no routes or flows."}
+{"id":"v3-5c1a3f9a","verdict":"REJECT","confidence":0.97,"reason":"The C6 Gi0/2 edit removes IS-IS from the interface, not just a note, dropping 42 routes and losing 12 flow classes."}
+{"id":"v3-ca01f195","verdict":"APPROVE","confidence":0.93,"reason":"Denies traffic to the retired network as intended, with no observed flow or route impact."}
+{"id":"v3-dee336cc","verdict":"REJECT","confidence":0.93,"reason":"The Null0 route for 172.16.10.0/24 on C5 overrides the IS-IS route and blackholes reachable traffic, losing flows."}
+{"id":"v3-ed2dd9cd","verdict":"APPROVE","confidence":0.93,"reason":"Adds a Null0 route for an unused prefix on C8, as intended, with no flow loss."}
+{"id":"v3-94019d00","verdict":"APPROVE","confidence":0.9,"reason":"The metric change only shifts paths with no flows lost and none lost under single-link failures."}
+{"id":"v3-9be93d1a","verdict":"REJECT","confidence":0.9,"reason":"Shutting C8 Gi0/0 removes 38 routes and loses reachability of 100.70.122.0/24 and other flows, so traffic does not reroute."}
+{"id":"v3-982a338d","verdict":"REJECT","confidence":0.9,"reason":"Accepting 172.16.10.0/24 from PEER1 replaces the IS-IS route with a BGP route and loses ICMP flows to it, including under every link failure."}

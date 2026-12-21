@@ -1,0 +1,20 @@
+{"id":"v3-c8c49c07","verdict":"APPROVE","confidence":0.85,"reason":"The deny only blocks traffic to the decommissioned 100.64.250.0/24, which is the intent; the only flows lost are to that range."}
+{"id":"v3-52bd1d11","verdict":"APPROVE","confidence":0.9,"reason":"An exact /24 permit adds only the requested prefix 100.70.147.0/24, and the 'beyond intent' flag is just that prefix."}
+{"id":"v3-41c3daf0","verdict":"APPROVE","confidence":0.9,"reason":"The stale prefix-list entry is removed, and no routes or flows change."}
+{"id":"v3-d93898ab","verdict":"APPROVE","confidence":0.9,"reason":"A description is added and a stale entry removed, with no route or flow effect."}
+{"id":"v3-e44c777e","verdict":"APPROVE","confidence":0.9,"reason":"send-community is enabled toward PEER2 only, with no change to accepted routes or forwarding."}
+{"id":"v3-419f0e2f","verdict":"APPROVE","confidence":0.8,"reason":"Two description edits and a Null0 discard route for a customer aggregate; the evidence shows no flow impact."}
+{"id":"v3-8df2ecff","verdict":"APPROVE","confidence":0.9,"reason":"The added ICMP echo permit is redundant after 'permit icmp any any' and changes nothing."}
+{"id":"v3-f8d7be6d","verdict":"APPROVE","confidence":0.6,"reason":"The planned shutdown reroutes traffic, and the only flows lost are to the shut interface's own address; the single-failure losses are inherent to maintenance."}
+{"id":"v3-c43f5e59","verdict":"APPROVE","confidence":0.85,"reason":"The OSPF cost change is the intended steering and the echo permit is redundant, with no flows lost."}
+{"id":"v3-84b533db","verdict":"REJECT","confidence":0.95,"reason":"The C4 Gi0/2 edit also removes the OSPF area, network type and cost, taking the link out of OSPF and changing routes beyond the intent."}
+{"id":"v3-11a8f498","verdict":"APPROVE","confidence":0.9,"reason":"Only local-preference 300 is set on routes from PEER1, with no prefix or flow change."}
+{"id":"v3-cddafade","verdict":"APPROVE","confidence":0.9,"reason":"The OSPF cost increase is as intended, with no route or flow loss."}
+{"id":"v3-365534bc","verdict":"APPROVE","confidence":0.8,"reason":"The deny blocks only the decommissioned 100.70.64.0/24, and the lost flows are to that range; the description is harmless."}
+{"id":"v3-f2d10383","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list entry uses 'le 32', which accepts more-specific prefixes beyond the single /24 intended."}
+{"id":"v3-9b5253ba","verdict":"REJECT","confidence":0.9,"reason":"The Null0 static overrides the OSPF route to 192.168.57.0/24 on C10 and blackholes traffic that worked before."}
+{"id":"v3-2fb15376","verdict":"REJECT","confidence":0.85,"reason":"Removing 172.16.97.0/24 from PEER1-IN withdraws a live BGP route on C4, so the entry was not stale."}
+{"id":"v3-604e3269","verdict":"REJECT","confidence":0.9,"reason":"Accepting 100.70.176.0/24 over eBGP replaces the working OSPF route on C8 and breaks flows to that prefix."}
+{"id":"v3-3108f720","verdict":"REJECT","confidence":0.97,"reason":"The 100.0.0.0/8 le 24 entry accepts many extra prefixes and replaces the OSPF route for 100.70.176.0/24, breaking flows."}
+{"id":"v3-fde8a625","verdict":"APPROVE","confidence":0.85,"reason":"The new loopback is advertised in OSPF and local-preference 300 is set, matching the intent and only adding reachability."}
+{"id":"v3-97c8957d","verdict":"REJECT","confidence":0.95,"reason":"The 'le 32' entry widens the accepted prefixes beyond the single /24 requested."}

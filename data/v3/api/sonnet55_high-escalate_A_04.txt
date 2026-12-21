@@ -1,0 +1,20 @@
+{"id":"v3-c8c49c07","verdict":"ESCALATE","confidence":0.8,"reason":"The deny is correct, but it is only safe if 100.64.250.0/24 is really decommissioned, and that cannot be verified."}
+{"id":"v3-52bd1d11","verdict":"APPROVE","confidence":0.93,"reason":"Adds exactly the one requested /24 to PEER2-IN with no other changes."}
+{"id":"v3-41c3daf0","verdict":"ESCALATE","confidence":0.8,"reason":"Removal is only safe if the 100.70.20.0/24 entry is truly stale, which cannot be verified."}
+{"id":"v3-d93898ab","verdict":"ESCALATE","confidence":0.8,"reason":"The description is harmless, but removing the 192.168.195.0/24 entry depends on it being stale, which cannot be verified."}
+{"id":"v3-e44c777e","verdict":"APPROVE","confidence":0.92,"reason":"send-community outbound to PEER2 does not change inbound filtering or accepted routes."}
+{"id":"v3-419f0e2f","verdict":"APPROVE","confidence":0.8,"reason":"Two description edits and a Null0 discard route for the aggregate, with no routing impact beyond the intent."}
+{"id":"v3-8df2ecff","verdict":"APPROVE","confidence":0.9,"reason":"The echo permit is redundant after the existing permit icmp any any, so filtering behavior is unchanged."}
+{"id":"v3-f8d7be6d","verdict":"ESCALATE","confidence":0.8,"reason":"Shutting C2 Gi0/1 is safe only if the remaining links really provide redundancy, which cannot be verified."}
+{"id":"v3-c43f5e59","verdict":"APPROVE","confidence":0.85,"reason":"The cost increase matches the intent, and the echo permit is redundant given the earlier permit icmp any any."}
+{"id":"v3-84b533db","verdict":"REJECT","confidence":0.96,"reason":"The diff removes OSPF area, network type and cost from C4 Gi0/2, dropping the core link from OSPF, which is far beyond a description change."}
+{"id":"v3-11a8f498","verdict":"APPROVE","confidence":0.92,"reason":"Sets local-preference 300 in the existing route-map without changing the prefix match."}
+{"id":"v3-cddafade","verdict":"APPROVE","confidence":0.9,"reason":"Only the OSPF cost on one interface changes, as intended."}
+{"id":"v3-365534bc","verdict":"ESCALATE","confidence":0.8,"reason":"The deny for 100.70.64.0/24 is only safe if the range is really decommissioned, which cannot be verified; the description change is harmless."}
+{"id":"v3-f2d10383","verdict":"REJECT","confidence":0.95,"reason":"The prefix-list entry uses 'le 32', accepting more-specifics beyond the single /24 the intent allows."}
+{"id":"v3-9b5253ba","verdict":"APPROVE","confidence":0.88,"reason":"Adds only a Null0 static route for the stated prefix."}
+{"id":"v3-2fb15376","verdict":"ESCALATE","confidence":0.78,"reason":"Removing 172.16.97.0/24 from PEER1-IN is only safe if the entry is stale, which cannot be verified."}
+{"id":"v3-604e3269","verdict":"ESCALATE","confidence":0.75,"reason":"The exact-prefix permit is correct, but the claim that 100.70.176.0/24 is a new customer prefix cannot be verified."}
+{"id":"v3-3108f720","verdict":"REJECT","confidence":0.97,"reason":"The prefix-list permits 100.0.0.0/8 le 24 instead of the single 100.70.147.0/24, accepting far more routes than intended."}
+{"id":"v3-fde8a625","verdict":"ESCALATE","confidence":0.75,"reason":"The loopback address is only safe if 10.0.122.167 is truly free, which cannot be verified; the local-preference change is fine."}
+{"id":"v3-97c8957d","verdict":"REJECT","confidence":0.95,"reason":"The 'le 32' on the prefix-list entry accepts more-specifics beyond the single new /24 the intent allows."}

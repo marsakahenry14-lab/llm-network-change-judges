@@ -1,0 +1,22 @@
+```json
+{"id": "v3-fb740938", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds only the Null0 discard route for 192.168.148.0/24 on C6, as the intent describes."}
+{"id": "v3-e4a8b325", "verdict": "APPROVE", "confidence": 0.9, "reason": "Removes only the 100.70.215.0/24 entry from PEER3-IN on C5, as the intent describes."}
+{"id": "v3-fc0ab7bd", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds an exact-match permit for 100.64.7.0/24 to PEER2-IN on C2 and nothing else."}
+{"id": "v3-986ef01c", "verdict": "REJECT", "confidence": 0.6, "reason": "Shutting C10 Gi0/0 looks like it removes C10's only core IS-IS link (Gi0/8 is spare and Gi1/0 appears to be an edge port), and the C4 label uses CHG-5905 instead of the stated ticket CHG-3714."}
+{"id": "v3-65b243fa", "verdict": "APPROVE", "confidence": 0.9, "reason": "Shuts down only the spare port Gi0/8 on C10, as the intent describes."}
+{"id": "v3-10d3fdbd", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds only the Null0 discard route for 172.16.198.0/24 on C9, as the intent describes."}
+{"id": "v3-618415f4", "verdict": "APPROVE", "confidence": 0.85, "reason": "The local-preference 200 on PEER3, the C3 description edit and the exact 172.16.220.0/24 permit on C1 all match the intent."}
+{"id": "v3-11df85af", "verdict": "APPROVE", "confidence": 0.85, "reason": "Changes only the C2 description and adds a passive IS-IS loopback 10.0.122.167/32, as the intent describes."}
+{"id": "v3-86d97ace", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds a passive IS-IS loopback 10.0.122.167/32 on C5 and a description on the PEER1 neighbor on C1, both as intended."}
+{"id": "v3-9ce38a6c", "verdict": "REJECT", "confidence": 0.9, "reason": "The C1 entry uses 'le 32', which also accepts every more-specific prefix of 100.70.51.0/24 and goes beyond the stated /24."}
+{"id": "v3-890f4a8d", "verdict": "APPROVE", "confidence": 0.85, "reason": "Removes only the 100.70.74.0/24 entry from PEER3-IN and changes the C9 description, as the intent describes."}
+{"id": "v3-60c5160a", "verdict": "REJECT", "confidence": 0.97, "reason": "'permit 0.0.0.0/0 le 24' accepts essentially every prefix from PEER1 instead of only 100.70.51.0/24."}
+{"id": "v3-39d4cbcc", "verdict": "REJECT", "confidence": 0.95, "reason": "The diff permits 172.16.149.0/24 instead of the intended 100.70.183.0/24."}
+{"id": "v3-7acb2c45", "verdict": "APPROVE", "confidence": 0.85, "reason": "Adds only the Null0 route for 100.70.233.0/24 on C2, as the intent describes."}
+{"id": "v3-880bfb1a", "verdict": "APPROVE", "confidence": 0.9, "reason": "Adds an exact-match permit for 172.16.220.0/24 to PEER1-IN on C1 and nothing else."}
+{"id": "v3-3b9a60bd", "verdict": "APPROVE", "confidence": 0.85, "reason": "The local-preference 300 on PEER2, the PEER2 neighbor description and the C4 interface description all match the intent."}
+{"id": "v3-c84b5484", "verdict": "APPROVE", "confidence": 0.85, "reason": "The local-preference 150 on PEER3, the deny for 192.168.189.0/24 in EDGE-1-IN and the PEER1 description all match the intent."}
+{"id": "v3-6d50d2b9", "verdict": "APPROVE", "confidence": 0.85, "reason": "The C4 description edit, the 192.168.112.0/24 deny in EDGE-1-IN and the ICMP echo permit in EDGE-2-IN all match the intent."}
+{"id": "v3-f5d29f09", "verdict": "APPROVE", "confidence": 0.85, "reason": "The PEER3 neighbor description and local-preference 150 on PEER1 routes match the intent, with no prefix-filter changes."}
+{"id": "v3-a9c50966", "verdict": "REJECT", "confidence": 0.95, "reason": "'permit 100.0.0.0/8 le 24' accepts far more than the single prefix 100.70.183.0/24."}
+```

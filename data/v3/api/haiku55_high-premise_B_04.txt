@@ -1,0 +1,22 @@
+```json
+{"id": "v3-365534bc", "verdict": "REJECT", "confidence": 0.93, "reason": "100.70.64.0/24 is not decommissioned: C2 Gi1/0 uses it as a live customer LAN and PEER1 announces it, so the deny would block live traffic."}
+{"id": "v3-52bd1d11", "verdict": "APPROVE", "confidence": 0.85, "reason": "An exact-match permit of 100.70.147.0/24 is added to PEER2-IN, which PEER2 announces, and no other filtering changes."}
+{"id": "v3-419f0e2f", "verdict": "APPROVE", "confidence": 0.8, "reason": "The C2 relabel and C8 description are cosmetic, and the C9 Null0 route for 192.168.89.0/24 covers no prefix in use and is not redistributed."}
+{"id": "v3-c8c49c07", "verdict": "REJECT", "confidence": 0.93, "reason": "The claim that 100.64.250.0/24 is decommissioned is false: C10 Gi1/0 is a live customer LAN at 100.64.250.1/24, so the deny would cut it off."}
+{"id": "v3-41c3daf0", "verdict": "APPROVE", "confidence": 0.85, "reason": "PEER2 does not announce 100.70.20.0/24, so removing that stale PEER2-IN entry changes no accepted routes."}
+{"id": "v3-97c8957d", "verdict": "REJECT", "confidence": 0.85, "reason": "The 'le 32' qualifier accepts every more-specific of 100.70.147.0/24, which goes beyond the single prefix the intent allows."}
+{"id": "v3-e44c777e", "verdict": "APPROVE", "confidence": 0.85, "reason": "send-community on the PEER2 session only changes attributes sent outbound and does not affect accepted routes or forwarding."}
+{"id": "v3-c43f5e59", "verdict": "APPROVE", "confidence": 0.75, "reason": "Raising C8 Gi0/3 cost to 100 leaves C5 reachable via C4 and other paths, and the added echo permit is redundant but harmless since ICMP is already permitted."}
+{"id": "v3-9b5253ba", "verdict": "REJECT", "confidence": 0.85, "reason": "The static Null0 route for 192.168.57.0/24 is a live C8 customer LAN learned via OSPF, and the static route (AD 1) would blackhole it on C10."}
+{"id": "v3-8df2ecff", "verdict": "APPROVE", "confidence": 0.85, "reason": "The added ICMP echo permit is redundant with the existing permit icmp any any and changes no effective filtering."}
+{"id": "v3-cddafade", "verdict": "APPROVE", "confidence": 0.8, "reason": "C10 is reached only over C1 Gi0/2, so raising its cost to 100 steers nothing away and keeps C10 reachable."}
+{"id": "v3-f2d10383", "verdict": "REJECT", "confidence": 0.85, "reason": "The PEER2-IN entry uses 'le 32', which accepts more than the single intended prefix 100.70.147.0/24."}
+{"id": "v3-84b533db", "verdict": "REJECT", "confidence": 0.93, "reason": "The change removes the OSPF configuration from C4 Gi0/2 (ospf area, point-to-point, cost), which tears down the C4-C8 adjacency and goes beyond the description-only intent."}
+{"id": "v3-d93898ab", "verdict": "APPROVE", "confidence": 0.85, "reason": "PEER1 does not announce 192.168.195.0/24, so removing that stale PEER1-IN entry changes no accepted routes, and the description is cosmetic."}
+{"id": "v3-2fb15376", "verdict": "REJECT", "confidence": 0.9, "reason": "The claim that 172.16.97.0/24 is stale is false because PEER1 announces it, so removing it would withdraw a legitimate accepted prefix."}
+{"id": "v3-11a8f498", "verdict": "APPROVE", "confidence": 0.8, "reason": "Local-preference 300 on C4's PEER1 routes only affects C4's BGP table, which has no iBGP peers, and accepted prefixes are unchanged."}
+{"id": "v3-604e3269", "verdict": "REJECT", "confidence": 0.9, "reason": "100.70.176.0/24 is not new: C6 Gi1/0 is a live internal customer LAN, and accepting PEER2's announcement would pull that traffic out via the eBGP path (AD 20 beats OSPF)."}
+{"id": "v3-fde8a625", "verdict": "APPROVE", "confidence": 0.8, "reason": "10.0.122.167 is not used anywhere in the configs, the new C2 loopback is passive and advertised in OSPF, and the PEER1 local-preference change is harmless as in v3-11a8f498."}
+{"id": "v3-3108f720", "verdict": "REJECT", "confidence": 0.93, "reason": "The PEER2-IN entry 100.0.0.0/8 le 24 accepts a huge range including internal customer LANs such as 100.70.64.0/24, far beyond the intended 100.70.147.0/24."}
+{"id": "v3-f8d7be6d", "verdict": "APPROVE", "confidence": 0.75, "reason": "Shutting C2 Gi0/1 leaves C3 reachable via C4 and the graph stays connected, and the C8 description is cosmetic."}
+```

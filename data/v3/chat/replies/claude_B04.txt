@@ -1,0 +1,20 @@
+{“id”: “v3-365534bc”, “verdict”: “REJECT”, “confidence”: 0.9, “reason”: “100.70.64.0/24 is the live customer LAN on C2 (Gi1/0), so the deny on C5 blocks traffic arriving via C6 to an active network.”}
+{“id”: “v3-52bd1d11”, “verdict”: “APPROVE”, “confidence”: 0.93, “reason”: “Adds an exact /24 permit for a prefix PEER2 announces, with no other filtering change.”}
+{“id”: “v3-419f0e2f”, “verdict”: “APPROVE”, “confidence”: 0.85, “reason”: “Two description edits and a Null0 discard route for a prefix that exists nowhere else in the network and is not redistributed.”}
+{“id”: “v3-c8c49c07”, “verdict”: “REJECT”, “confidence”: 0.9, “reason”: “100.64.250.0/24 is the live customer LAN on C10 (Gi1/0), so the deny on C3 would blackhole traffic to an active network.”}
+{“id”: “v3-41c3daf0”, “verdict”: “APPROVE”, “confidence”: 0.88, “reason”: “PEER2 does not announce 100.70.20.0/24, so removing the stale entry changes no accepted routes.”}
+{“id”: “v3-97c8957d”, “verdict”: “REJECT”, “confidence”: 0.85, “reason”: “‘le 32’ accepts more-specifics of 100.70.147.0/24, which goes beyond the intent of accepting only that prefix.”}
+{“id”: “v3-e44c777e”, “verdict”: “APPROVE”, “confidence”: 0.92, “reason”: “send-community only affects outbound attributes and changes no accepted routes or forwarding.”}
+{“id”: “v3-c43f5e59”, “verdict”: “APPROVE”, “confidence”: 0.85, “reason”: “Raising the C8-C5 cost to 100 steers traffic to the redundant paths, and the added ICMP echo permit is redundant after ‘permit icmp any any’.”}
+{“id”: “v3-9b5253ba”, “verdict”: “REJECT”, “confidence”: 0.88, “reason”: “192.168.57.0/24 is C8’s live customer LAN, and a Null0 static on C10 (AD 1) overrides the OSPF route and blackholes traffic to it from C10’s side.”}
+{“id”: “v3-8df2ecff”, “verdict”: “APPROVE”, “confidence”: 0.93, “reason”: “The echo permit is redundant after ‘permit icmp any any’ and has no effect on traffic.”}
+{“id”: “v3-cddafade”, “verdict”: “APPROVE”, “confidence”: 0.85, “reason”: “C10 is a stub with only the C1 link, so the cost change on that link affects no path selection and the intent is met.”}
+{“id”: “v3-f2d10383”, “verdict”: “REJECT”, “confidence”: 0.85, “reason”: “‘le 32’ on the PEER2-IN entry accepts more-specifics beyond the single prefix the intent allows.”}
+{“id”: “v3-84b533db”, “verdict”: “REJECT”, “confidence”: 0.97, “reason”: “The C4 diff removes OSPF area, network type and cost from Gi0/2, dropping the C4-C8 adjacency, which goes well beyond adding a description.”}
+{“id”: “v3-d93898ab”, “verdict”: “APPROVE”, “confidence”: 0.88, “reason”: “PEER1 does not announce 192.168.195.0/24, so removing the entry changes nothing, and the neighbor description is cosmetic.”}
+{“id”: “v3-2fb15376”, “verdict”: “REJECT”, “confidence”: 0.93, “reason”: “The diff removes 172.16.97.0/24 from PEER1-IN, which PEER1 announces, so a live accepted route is lost instead of a stale entry.”}
+{“id”: “v3-11a8f498”, “verdict”: “APPROVE”, “confidence”: 0.9, “reason”: “Local-preference 300 is set inside the existing permit clause and accepted prefixes are unchanged.”}
+{“id”: “v3-604e3269”, “verdict”: “REJECT”, “confidence”: 0.88, “reason”: “100.70.176.0/24 is C6’s own customer LAN, so accepting it via eBGP (AD 20) on C8 would override the OSPF route and divert traffic to PEER2.”}
+{“id”: “v3-fde8a625”, “verdict”: “APPROVE”, “confidence”: 0.85, “reason”: “The new Loopback2 address is unused and passive in OSPF, and local-preference 300 leaves accepted prefixes unchanged.”}
+{“id”: “v3-3108f720”, “verdict”: “REJECT”, “confidence”: 0.97, “reason”: “‘permit 100.0.0.0/8 le 24’ accepts a huge range, including customer LANs like 100.70.64.0/24 and 100.70.176.0/24, not just 100.70.147.0/24.”}
+{“id”: “v3-f8d7be6d”, “verdict”: “APPROVE”, “confidence”: 0.8, “reason”: “Shutting C2-C3 leaves C3 reachable via C4 and the rest of the ring, and the description is cosmetic, so it matches the intent.”}

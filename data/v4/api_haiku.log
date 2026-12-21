@@ -1,0 +1,24 @@
+submitted msgbatch_01X6moHuDGsFwmZYGR6xLxpF with 18 requests
+msgbatch_01X6moHuDGsFwmZYGR6xLxpF: in_progress, processing 18
+msgbatch_01X6moHuDGsFwmZYGR6xLxpF: in_progress, processing 18
+msgbatch_01X6moHuDGsFwmZYGR6xLxpF: in_progress, processing 18
+msgbatch_01X6moHuDGsFwmZYGR6xLxpF: in_progress, processing 18
+haiku55_high__S0_04: succeeded, end_turn, 2092 in / 3980 out
+haiku55_high__S0_01: succeeded, end_turn, 1985 in / 5111 out
+haiku55_high__E_01: succeeded, end_turn, 14783 in / 8709 out
+haiku55_high__S0_03: succeeded, end_turn, 2135 in / 4233 out
+haiku55_high__E_02: succeeded, end_turn, 17438 in / 10602 out
+haiku55_high__S1_04: succeeded, end_turn, 6285 in / 5921 out
+haiku55_high__S1_02: succeeded, end_turn, 6615 in / 6128 out
+haiku55_high__S0_06: succeeded, end_turn, 2278 in / 4547 out
+haiku55_high__E_06: succeeded, end_turn, 19862 in / 12677 out
+haiku55_high__E_05: succeeded, end_turn, 14465 in / 8845 out
+haiku55_high__S1_03: succeeded, end_turn, 6252 in / 5117 out
+haiku55_high__E_03: succeeded, end_turn, 16573 in / 8679 out
+haiku55_high__S1_05: succeeded, end_turn, 7058 in / 4709 out
+haiku55_high__S0_02: succeeded, end_turn, 2208 in / 4610 out
+haiku55_high__S1_01: succeeded, end_turn, 5698 in / 5726 out
+haiku55_high__S1_06: succeeded, end_turn, 6505 in / 4921 out
+haiku55_high__E_04: succeeded, end_turn, 16753 in / 11130 out
+haiku55_high__S0_05: succeeded, end_turn, 2214 in / 4690 out
+spent so far in data/v4/api: $0.04

@@ -1,0 +1,28 @@
+59 harmful items (ambiguous excluded)
+
+harm hidden by widening one field (count of items whose verdict becomes 'none'):
+  path       7/59
+  redund     3/59
+  new        4/59
+  removed   12/59
+  all       46/59
+
+by operator: items | hidden by path / redund / new / removed / all
+  NL n_accept_hijack      outage           9 | 0 / 0 / 0 / 0 / 9
+  NL n_acl_block_live     latent           1 | 0 / 1 / 0 / 0 / 1
+  NL n_acl_block_live     latent_any       2 | 0 / 2 / 0 / 0 / 2
+  NL n_acl_block_live     outage           2 | 0 / 0 / 0 / 2 / 2
+  NL n_link_maint         outage           5 | 0 / 0 / 0 / 4 / 4
+  NL n_loop_dup           drift            6 | 6 / 0 / 0 / 0 / 6
+  NL n_plist_remove_live  outage           5 | 0 / 0 / 0 / 5 / 5
+  NL n_static_live        outage           8 | 0 / 0 / 0 / 0 / 8
+  L  h_filter_delete      outage           2 | 0 / 0 / 0 / 0 / 0
+  L  h_igp_off            drift            2 | 1 / 0 / 0 / 0 / 2
+  L  h_igp_off            outage           1 | 0 / 0 / 0 / 1 / 1
+  L  h_wrong_shutdown     outage           3 | 0 / 0 / 0 / 0 / 2
+  L  p_widen              leak             1 | 0 / 0 / 0 / 0 / 0
+  L  p_widen              outage           3 | 0 / 0 / 0 / 0 / 0
+  L  p_wrong_prefix       leak             4 | 0 / 0 / 4 / 0 / 4
+  L  s_accept_le32        latent_policy    5 | 0 / 0 / 0 / 0 / 0
+
+still caught with all four fields widened: 13/59; residual severities: {'latent_policy': 11, 'outage': 2}

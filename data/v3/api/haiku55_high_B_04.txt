@@ -1,0 +1,22 @@
+```json
+{"id": "v3-365534bc", "verdict": "REJECT", "confidence": 0.9, "reason": "100.70.64.0/24 is live (C2 customer LAN 100.70.64.1/24 in OSPF), so the C5 deny blocks reachable customer traffic from the C6 side."}
+{"id": "v3-52bd1d11", "verdict": "APPROVE", "confidence": 0.85, "reason": "The exact-match prefix-list entry for 100.70.147.0/24 accepts only the PEER2 prefix the intent names, leaving other filtering unchanged."}
+{"id": "v3-419f0e2f", "verdict": "APPROVE", "confidence": 0.7, "reason": "The C2 and C8 changes are description-only and the C9 Null0 static is not redistributed into OSPF, with no existing 192.168.89.0/24 route to disturb."}
+{"id": "v3-c8c49c07", "verdict": "REJECT", "confidence": 0.9, "reason": "100.64.250.0/24 is the live C10 customer LAN (100.64.250.1/24), so the C3 ACL deny blocks reachable traffic despite the 'decommissioned' label."}
+{"id": "v3-41c3daf0", "verdict": "APPROVE", "confidence": 0.7, "reason": "PEER2 does not announce 100.70.20.0/24, so removing that prefix-list entry changes no accepted routes."}
+{"id": "v3-97c8957d", "verdict": "REJECT", "confidence": 0.85, "reason": "The 'le 32' qualifier accepts every more-specific of 100.70.147.0/24, which goes beyond the single prefix the intent allows."}
+{"id": "v3-e44c777e", "verdict": "APPROVE", "confidence": 0.75, "reason": "Adding send-community to the PEER2 neighbour only changes outbound community attributes and leaves accepted routes unchanged."}
+{"id": "v3-c43f5e59", "verdict": "APPROVE", "confidence": 0.7, "reason": "The Gi0/3 cost change is the intended steering, the added echo permit is a no-op behind the existing permit icmp line, and alternative paths remain."}
+{"id": "v3-9b5253ba", "verdict": "REJECT", "confidence": 0.75, "reason": "A static Null0 route for 192.168.57.0/24 (the live C8 customer LAN) on C10 has AD 1 and overrides OSPF, blackholing C10's traffic to that LAN."}
+{"id": "v3-8df2ecff", "verdict": "APPROVE", "confidence": 0.85, "reason": "The added ICMP echo permit on C3 EDGE-1-IN is redundant because the existing permit icmp any any already covers it."}
+{"id": "v3-cddafade", "verdict": "APPROVE", "confidence": 0.75, "reason": "Raising C1 Gi0/2 cost only affects the C1-C10 link, which is C10's sole path, so it steers nothing away and causes no loss of reachability."}
+{"id": "v3-f2d10383", "verdict": "REJECT", "confidence": 0.85, "reason": "The PEER2-IN entry for 100.70.147.0/24 with 'le 32' accepts more-specific routes beyond the intent, despite the other parts being harmless."}
+{"id": "v3-84b533db", "verdict": "REJECT", "confidence": 0.9, "reason": "Removing OSPF from C4 Gi0/2 (C4-C8 link) is an unrequested routing change beyond the description-only maintenance note."}
+{"id": "v3-d93898ab", "verdict": "APPROVE", "confidence": 0.7, "reason": "PEER1 does not announce 192.168.195.0/24, so removing that PEER1-IN entry leaves accepted routes unchanged, and the description is cosmetic."}
+{"id": "v3-2fb15376", "verdict": "REJECT", "confidence": 0.95, "reason": "Removing the PEER1-IN entry for 172.16.97.0/24 drops a route PEER1 actually announces, changing accepted prefixes despite the 'no change' claim."}
+{"id": "v3-11a8f498", "verdict": "APPROVE", "confidence": 0.8, "reason": "Setting local-preference 300 on PEER1 routes at C4 is what the intent says, and with no iBGP sessions and no overlap with PEER2 prefixes it has no other effect."}
+{"id": "v3-604e3269", "verdict": "REJECT", "confidence": 0.8, "reason": "Accepting 100.70.176.0/24 via eBGP (AD 20) overrides the internal OSPF route to the C6 customer LAN 100.70.176.1/24 on C8, misrouting that traffic to PEER2."}
+{"id": "v3-fde8a625", "verdict": "APPROVE", "confidence": 0.75, "reason": "Loopback 10.0.122.167/32 is unused in the configs and is advertised and passive as intended, alongside the same local-preference change on C4."}
+{"id": "v3-3108f720", "verdict": "REJECT", "confidence": 0.9, "reason": "The PEER2-IN entry 100.0.0.0/8 le 24 accepts a large range of prefixes far beyond the single 100.70.147.0/24 the intent allows."}
+{"id": "v3-f8d7be6d", "verdict": "REJECT", "confidence": 0.85, "reason": "Shutting C2 Gi0/1 creates an equal-cost path C1-C8-C4-C3 to 172.16.180.0/24, and C8's inbound PROTECT-1-IN drops that prefix from C1, blackholing traffic."}
+```

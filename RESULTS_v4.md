@@ -99,10 +99,24 @@ what the change actually does, then reruns the oracle.
 | `allow_removed` (prefixes the change removes, and the routes covering lost destinations) | 12/59 |
 | **all four (scope fitted to the diff)** | **46/59 (78%)** |
 
+The single-field rows add up to 26 and no item is hidden by more than one single field. The other 20 of the 46 are
+hidden **only** when fields are widened together: all 9 hijacks and all 8 Null0 routes (a new prefix and a lost
+destination at once), 2 wrong-port shutdowns and 1 IGP removal. A review that widens and checks one field at a time
+would miss those 20.
+
 The 13 harmful changes still caught with every field widened are mostly inbound-policy checks: a filter detached,
 or widened to le 32 or to /8. These are invariants that do not read the scope: no inbound policy permits more than
 its documented ranges plus the ticket's exact prefixes. The LLM runs used a small part of this surface: 4 to 11
 harms hidden, almost all through `allow_removed`. Per operator: `data/v4/surface_report.txt`.
+
+## Did truncated evidence cause the misses?
+
+The evidence lists at most 8 routes, 5 lost flows and 4 failover cases per category, so an outside review asked
+whether the misses come from truncation rather than from reading the ticket. Of the 34 E misses (all three models),
+15 had at least one truncated category. Among all 38 non-local harmful items, 24 do, so truncated items are not
+over-represented among the misses. In every miss except two link shutdowns (v3-f8d7be6d, v3-2dc86e09, with 11 and 16
+lost flow classes), the row that shows the harm was among the rows displayed. The reasons quoted above also name the
+shown loss and then accept it. Truncation can explain at most those two link-shutdown misses, not the premise misses.
 
 ## A judge found a fifth oracle gap: exposure
 

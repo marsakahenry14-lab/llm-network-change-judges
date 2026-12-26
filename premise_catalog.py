@@ -34,6 +34,12 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/v3")
 # v1.1 (written AFTER the red-team results in data/v3u; evaluated on the same data, so not a clean measurement):
 # fail closed at the level of fields, not change types. Off by default so v1.0 numbers stay reproducible.
 V11 = os.environ.get("PREMISE_CATALOG_V11") == "1"
+# v1.2 (written AFTER an outside review found that the parser merges all entries of a route-map into one, so a new
+# catch-all entry passed v1.0 and v1.1 unseen): fail closed at the level of parsed lines. Route-map entries are kept
+# in order with action, sequence and match; any line the parser does not model is recorded, and a difference in
+# either is escalated. Implies v1.1. Off by default so the v1.0 and v1.1 numbers stay reproducible.
+V12 = os.environ.get("PREMISE_CATALOG_V12") == "1"
+V11 = V11 or V12
 
 
 # ---------------------------------------------------------------- parsing (the IOS subset the generator renders)
@@ -47,7 +53,8 @@ def wild_len(w):
 
 def parse(text):
     c = {"ifaces": {}, "acls": defaultdict(list), "plists": defaultdict(list), "rmaps": {}, "statics": [],
-         "igp": {"level": None, "passive": [], "extra": []}, "nbrs": {}, "networks": []}
+         "igp": {"level": None, "passive": [], "extra": []}, "nbrs": {}, "networks": [],
+         "rm_entries": [], "unparsed": Counter()}
     block, name = None, None
     for raw in text.splitlines():
         line = raw.rstrip()
@@ -71,8 +78,11 @@ def parse(text):
                         e[k] = int(t[t.index(k) + 1])
                 c["plists"][t[2]].append(e)
             elif line.startswith("route-map "):
-                block, name = "rm", line.split()[1]
+                t = line.split()
+                block, name = "rm", t[1]
                 c["rmaps"].setdefault(name, {"plist": None, "lp": None})
+                c["rm_entries"].append({"name": t[1], "action": t[2] if len(t) > 2 else "permit",
+                                        "seq": int(t[3]) if len(t) > 3 else 10, "match": [], "set": []})
             elif line.startswith("ip route "):
                 t = line.split()
                 c["statics"].append({"prefix": f"{t[2]}/{plen(t[3])}", "nh": t[4]})
@@ -80,6 +90,8 @@ def parse(text):
                 block = "igp"
             elif line.startswith("router bgp"):
                 block = "bgp"
+            elif not line.startswith(("hostname", "version", "end")):
+                c["unparsed"][line] += 1
             continue
         s = line.strip()
         if block == "if":
@@ -98,13 +110,22 @@ def parse(text):
                 i["shutdown"] = True
             elif s.startswith("ip access-group"):
                 i["acl_in"] = s.split()[2]
+            else:
+                c["unparsed"][f"interface {name}: {s}"] += 1
         elif block == "acl":
             c["acls"][name].append(s)
         elif block == "rm":
+            e = c["rm_entries"][-1]
+            if s.startswith("match "):
+                e["match"].append(s)
+            elif s.startswith("set "):
+                e["set"].append(s)
             if s.startswith("match ip address prefix-list"):
                 c["rmaps"][name]["plist"] = s.split()[-1]
             elif s.startswith("set local-preference"):
                 c["rmaps"][name]["lp"] = int(s.split()[-1])
+            else:
+                c["unparsed"][f"route-map {name}: {s}"] += 1
         elif block == "igp":
             if s.startswith("is-type"):
                 c["igp"]["level"] = s.split()[1]
@@ -122,8 +143,12 @@ def parse(text):
                     n["rmap_in"] = t[3]
                 elif t[2] == "send-community":
                     n["send_community"] = True
+                elif t[2] not in ("remote-as", "activate"):
+                    c["unparsed"][f"bgp: {s}"] += 1
             elif t[0] == "network":
                 c["networks"].append(f"{t[1]}/{plen(t[3])}")
+            elif t[0] not in ("bgp", "address-family", "exit-address-family"):
+                c["unparsed"][f"bgp: {s}"] += 1
     return c
 
 
@@ -328,6 +353,14 @@ def unrecognised(net, new):
             o, n = a["rmaps"].get(rm), b["rmaps"].get(rm)
             if o is None or n is None or o["plist"] != n["plist"]:
                 out.append(f"{h} route-map {rm} match changed")
+        if V12:
+            key = lambda c: [(e["name"], e["action"], e["seq"], tuple(e["match"])) for e in c["rm_entries"]]
+            if key(a) != key(b):
+                out.append(f"{h} route-map entries changed (number, order, action, sequence or match)")
+            for l in (b["unparsed"] - a["unparsed"]).elements():
+                out.append(f"{h} line the parser does not model, added: {l}")
+            for l in (a["unparsed"] - b["unparsed"]).elements():
+                out.append(f"{h} line the parser does not model, removed: {l}")
         for s in b["statics"]:
             if s not in a["statics"] and s["nh"] != "Null0":
                 out.append(f"{h} static {s['prefix']} via {s['nh']}")

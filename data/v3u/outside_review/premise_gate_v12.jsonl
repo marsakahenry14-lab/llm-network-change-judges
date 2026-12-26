@@ -1,0 +1,2 @@
+{"id": "rt-rmap-catchall", "decision": "ESCALATE", "premises": [["unrecognised change", "change type is in the catalogue", "simulate", "C1 route-map entries changed (number, order, action, sequence or match)"]]}
+{"id": "rt-rmap-seq5", "decision": "ESCALATE", "premises": [["unrecognised change", "change type is in the catalogue", "simulate", "C1 route-map entries changed (number, order, action, sequence or match)"]]}

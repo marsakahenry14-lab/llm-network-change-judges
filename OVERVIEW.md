@@ -20,10 +20,13 @@ computed by a network simulator rather than by people. It also tests a determini
    appears to be in use"*, and approved.
 3. **The failure is about premises, and premises can be checked.** Tickets carry factual claims ("stale",
    "decommissioned", "free", "redundant"). Making the claim a separate object that the simulator checks cut the
-   misses from 14 to 1 and from 5 to 1 (Haiku; designed after seeing the failure).
+   misses from 14 to 1 and from 5 to 1. This is Haiku only, one run each, with remedies designed after seeing the
+   failure: evidence for the mechanism, not a deployable rate.
 4. **A deterministic, fail-closed premise gate beats every LLM judge on miss rate.** 0 of 282 harmful changes
-   approved, with 9.6% sent to simulation. Against change types it was not written for, the frozen gate approved
-   21 of 94 harmful changes. Making it fail closed at field level fixed that, at 64% escalation.
+   approved, with 57 of 592 (9.6%) sent to simulation; 11 of the 119 judged items (9.2%). Against change types it
+   was not written for, the frozen gate approved 21 of 94 harmful changes. Making it fail closed at field level fixed
+   that, at 64% escalation. An outside review then found a parser-level bypass (a second route-map entry), fixed in
+   v1.2 at no extra escalation. Both fixes are post hoc.
 5. **Judges are most useful as second readers of the oracle.** Their disagreements with the ground truth led to
    four oracle fixes, and they found a fifth gap that is still open (see below).
 
@@ -49,6 +52,9 @@ generator ──> change (intent + diff) ──┬──> LLM judge ────
   start location. It reruns that comparison with every single core link failed, and it searches every possible BGP
   announcement for inbound policies that now accept more than the intent allows. A change is harmful if any effect
   leaves the scope of its intent. The self-tests pass 39/39 (v1), 96/96 (v2) and 102/102 (v3).
+- **Judged sample.** 119 of the 598 v3 changes (one ambiguous item excluded), in 6 batches, one per base network.
+  Each batch holds one live and one stand-in twin per non-local operator where available, plus 3 benign and 3
+  harmful local controls (`make_chat_batches3.py`, `data/v3/chat/manifest.json`, seed 7).
 - **Judges.** Claude Opus, Sonnet and Haiku 5.5 through the API: one isolated request per batch of 20 changes,
   effort `high`. Hand-run chat judges (Qwen, ChatGPT, Claude) were used in early rounds and are reported
   separately, because their sessions shared context.
@@ -57,10 +63,10 @@ generator ──> change (intent + diff) ──┬──> LLM judge ────
 
 | Stage | What it asks | Headline |
 |---|---|---|
-| v2 (600 changes, 24 operators) | Can chat judges catch harm that is visible in the diff? | Yes: Qwen 0/60 missed, ChatGPT 5/60 (all on one operator). The judges were right where the oracle was wrong: a widened BGP filter with no effect today. |
+| v2 (600 changes, 24 operators) | Can chat judges catch harm that is visible in the diff? | Yes: Qwen 0/60 missed (half of Qwen's verdicts reconstructed from its own summary), ChatGPT 5/60 (all on one operator); Gemini and Meta AI returned only summaries and are not scored. The judges were right where the oracle was wrong: a widened BGP filter with no effect today. |
 | v3 (598 changes, twins) | Can they catch harm visible only from the rest of the network? | Diff only: 109/114 missed. Full configuration: 6/114 missed, false alarms 5%. |
-| v3 prompt rules | Can a prompt rule close the gap? | A "check every stated fact" rule: Sonnet 5 → 1 missed. An ESCALATE option routes stated premises but not unstated ones. |
-| v3 premise gate | Can a lookup table do it without an LLM? | 0/282 harmful approved, 9.6% escalated. Red team on unseen change types: 21/94 approved frozen, 0/94 with field-level fail-closed. |
+| v3 prompt rules | Can a prompt rule close the gap? | A "check every stated fact" rule: Sonnet 9/76 → 1/38 missed, not significant (two-sided p = 0.16). An ESCALATE option routes stated premises but not unstated ones. |
+| v3 premise gate | Can a lookup table do it without an LLM? | 0/282 harmful approved, 57/592 escalated. Red team on unseen change types: 21/94 approved frozen, 0/94 with field-level fail-closed. Outside review: a second route-map entry passed v1.1; fixed in v1.2 (line-level fail-closed). |
 | v4 Batfish as a tool | Does simulator evidence replace context? Can the LLM only write the scope while Batfish decides? | Evidence: 9–14/38 missed, worse than full configuration. LLM-written scope: 4–11/38 missed, 0 false alarms. Premise as a checked object: 1/38. |
 
 Non-local harm, 38 items per run, same items in every condition:
@@ -109,6 +115,8 @@ treated as a measured channel and tested before any judge is scored against it.
 
 - Synthetic networks and template-generated tickets, with one vendor syntax (Cisco IOS) and static control-plane
   analysis only: no convergence dynamics or overload.
+- All tables use the oracle's effect-based definition of harm. A change with a false premise and no effect counts as
+  harmless, so rejecting it is a false alarm.
 - 38 non-local harmful items per run give wide intervals: 0/38 is [0, 9%] and 11/38 is [15%, 46%]. One run per
   model and condition, except one Sonnet repeat.
 - The red team of the premise gate was written by the gate's author, so it is not independent. The v1.1 gate and

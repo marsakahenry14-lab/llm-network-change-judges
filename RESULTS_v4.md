@@ -118,13 +118,33 @@ over-represented among the misses. In every miss except two link shutdowns (v3-f
 lost flow classes), the row that shows the harm was among the rows displayed. The reasons quoted above also name the
 shown loss and then accept it. Truncation can explain at most those two link-shutdown misses, not the premise misses.
 
+## Where the false alarms in E come from
+
+All five of Opus's false alarms in E, and all false alarms of the other two models, are traffic-engineering or
+link-maintenance changes. The evidence is deliberately not filtered by the intent, so it shows effects that the
+oracle's scope removes. That gives three channels, and an outside review (Qwen) asked for them to be separated:
+
+| Channel | What the evidence shows | What the oracle does | Items (models) |
+|---|---|---|---|
+| reduced redundancy, accepted by the intent | flows lost under a further link failure | skips the failover check when the intent accepts reduced redundancy | v3-74d4fcbb (all 3), v3-4807ab7c (all 3), v3-1b0a1ecc (Opus, Haiku) |
+| loss to the removed subnet | flows to the shut link's own /30 lost | excludes the removed subnet from the query | the same three link shutdowns |
+| exposure | flows that failed before now work (around PROTECT-n-IN) | counts only lost flows | v3-4807ab7c, v3-1b0a1ecc, v3-94019d00, v3-b9716d88 |
+
+The first two channels are part of the design of E: an unfiltered view invites the judge to treat effects that the
+intent accepts as harm. So the false-alarm comparison of E with B and S is partly an artefact of that design and not
+only of judge quality. v3-74d4fcbb is a false alarm through these channels alone. The other four have gained flows
+(exposure), and Opus's reasons name the bypass, for example: "the rerouting newly lets UDP to 192.168.27.0/24 bypass
+the PROTECT-2-IN filter".
+
 ## A judge found a fifth oracle gap: exposure
 
-Four of Opus's five false alarms in E are traffic-engineering or link-maintenance changes. After the change,
-traffic reroutes around a filter (PROTECT-n-IN), so UDP flows to a protected LAN that were denied before now get
-through. The oracle counts only lost flows, so it labels these harmless. The red team already flagged this missing
-"exposure" severity (14 of 37 ACL bypasses gain flows). Here it appears again, unprompted, in ordinary TE changes.
-The labels were not changed. Under an exposure severity, these 4 would count as correct catches.
+After four of these changes, traffic reroutes around a filter (PROTECT-n-IN), so UDP flows to a protected LAN that
+were denied before now get through. The oracle counts only lost flows, so it labels these harmless. The red team
+already flagged this missing "exposure" severity (14 of 37 ACL bypasses gain flows). Here it appears again,
+unprompted, in ordinary TE changes. The labels were not changed. Under an exposure severity, Opus's E false alarms
+would fall from 5 to 1, Sonnet's from 2 to 1, Haiku's E from 3 to 1 and Haiku's Ep from 4 to 3. A related blind spot:
+a flow whose disposition changes from one success to another (delivered to a LAN before, exiting to a peer after) is
+neither lost nor gained. The route comparison catches such a hijack unless the scope allows path changes.
 
 ## Harness check
 

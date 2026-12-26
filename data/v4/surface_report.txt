@@ -25,4 +25,4 @@ by operator: items | hidden by path / redund / new / removed / all
   L  p_wrong_prefix       leak             4 | 0 / 0 / 4 / 0 / 4
   L  s_accept_le32        latent_policy    5 | 0 / 0 / 0 / 0 / 0
 
-still caught with all four fields widened: 13/59; residual severities: {'latent_policy': 11, 'outage': 2}
+still caught with all four fields widened: 13/59; severity of the residual items AFTER widening (the label they keep once the scope allows everything the change does; their original labels are in the table): {'latent_policy': 11, 'outage': 2}

@@ -41,7 +41,7 @@ def main():
         for c in ("S0", "S1", "S0c"):
             p = f"{D4}/spec_{model}_{c}.jsonl"
             if os.path.exists(p):
-                conds[f"{model} {c}"] = {r["id"]: ("REJECT" if r["harmful"] else "APPROVE")
+                conds[f"{model} {c}"] = {r["id"]: r.get("decision") or ("REJECT" if r["harmful"] else "APPROVE")
                                          for r in map(json.loads, open(p)) if not r.get("missing")}
     gate = {r["id"]: r["decision"] for r in map(json.loads, open(f"{D3}/premise_gate_sample.jsonl"))}
     conds["gate v1.0"] = gate

@@ -14,8 +14,9 @@ import json, os, sys
 
 DOCS = ["README.md", "OVERVIEW.md", "RESULTS_v4.md", "RESULTS_v3.md", "RESULTS_chat_judges_v2.md", "DATASETS.md",
         "JUDGE_PROMPT.md"]
-CODE = ["oracle.py", "oracle3.py", "v4_oracle.py", "premise_catalog.py", "model3.py", "mutate3.py", "score_v3.py",
-        "v4_score_spec.py", "v4_summary.py"]
+CODE = ["oracle.py", "oracle3.py", "v4_oracle.py", "premise_catalog.py", "model.py", "model3.py", "mutate2.py",
+        "mutate3.py", "make_chat_batches3.py", "score_judges.py", "analysis/step0_reachability.py", "score_v3.py",
+        "v4_score_spec.py", "v4_spec_surface.py", "v4_surface_report.py", "v4_summary.py"]
 REPORTS = ["data/v4/summary.txt", "data/v4/surface_report.txt", "data/v3/premise_gate_sample_report.txt",
            "data/v3/premise_gate_all_report.txt", "data/v3u/premise_gate_report.txt",
            "data/v3u/premise_gate_v11_report.txt", "data/v3/api/score_api_v32.txt", "data/v3/chat/manifest.json",

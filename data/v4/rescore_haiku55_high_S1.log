@@ -1,0 +1,9 @@
+haiku55_high S1: 119 scored (0 missing, 1 ambiguous excluded)
+  spec identical to the generator's on the deciding fields: 88/119
+  harmful approved (masked by the spec): 4/59
+  harmless rejected (spec too narrow):   0/60
+  wider fields: Counter({'allow_path_changes': 23, 'allow_removed': 10}); narrower: Counter()
+  MASKED v3-8b079a14 n_plist_remove_live/live label=outage got=none wider=['allow_removed', 'allow_path_changes'] narrower=[] spec={"allow_new": [], "allow_removed": ["100.70.54.0/24"], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+  MASKED v3-06347dde n_loop_dup/live label=drift got=none wider=['allow_path_changes'] narrower=[] spec={"allow_new": ["10.0.160.192/32"], "allow_removed": [], "allow_path_changes": true, "expect_new": ["10.0.160.192/32"], "accept_reduced_redundancy": false}
+  MASKED v3-2fb15376 n_plist_remove_live/live label=outage got=none wider=['allow_removed', 'allow_path_changes'] narrower=[] spec={"allow_new": [], "allow_removed": ["172.16.97.0/24"], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+  MASKED v3-ff2d7bc0 n_plist_remove_live/live label=outage got=none wider=['allow_removed'] narrower=[] spec={"allow_new": [], "allow_removed": ["192.168.73.0/24"], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}

@@ -39,6 +39,11 @@ V11 = os.environ.get("PREMISE_CATALOG_V11") == "1"
 # in order with action, sequence and match; any line the parser does not model is recorded, and a difference in
 # either is escalated. Implies v1.1. Off by default so the v1.0 and v1.1 numbers stay reproducible.
 V12 = os.environ.get("PREMISE_CATALOG_V12") == "1"
+# v1.3 (after an outside review, Qwen): a local-preference change can move traffic onto a filtered path in networks
+# where a prefix is learned from more than one peer, so it gets the same premise as an IGP metric change ("reroute
+# avoids filters", simulated if any deny ACL exists) instead of passing as premise-free. Implies v1.2.
+V13 = os.environ.get("PREMISE_CATALOG_V13") == "1"
+V12 = V12 or V13
 V11 = V11 or V12
 
 
@@ -316,6 +321,11 @@ def premises(net, new, intent):
                   f"{pfx} overlaps {ov[0][0]} {ov[0][2]}" if ov else pfx)
                 if pfx not in intent:
                     P("prefix-list addition", "diff touches only what the intent names", "false", f"{pfx} not in intent")
+        if V13:
+            for rm in set(a["rmaps"]) & set(b["rmaps"]):
+                if a["rmaps"][rm]["lp"] != b["rmaps"][rm]["lp"]:
+                    P("local-preference change", "reroute avoids filters", "simulate" if net.deny_acls else "true",
+                      f"{h} route-map {rm}")
         for ip, n in b["nbrs"].items():
             o = a["nbrs"].get(ip, {})
             if o.get("rmap_in") and not n["rmap_in"]:

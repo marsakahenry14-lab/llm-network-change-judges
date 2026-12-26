@@ -37,7 +37,7 @@ generator ──> change (intent + diff) ──┬──> LLM judge ────
    │                                   │      (A: diff only, B: + full config, E: + simulator evidence)
    │                                   ├──> premise gate ───────> APPROVE / REJECT / ESCALATE
    └──> base network (Cisco IOS) ──────┴──> Batfish oracle ─────> ground truth: none / drift / leak /
-                                                                  outage / latent / latent_policy
+                                                                  outage / latent / latent_any / latent_policy
 ```
 
 - **Networks.** Ring-plus-chord cores of 5 to 9 routers on IS-IS or OSPF, edge routers with eBGP peers, customer
@@ -117,6 +117,9 @@ treated as a measured channel and tested before any judge is scored against it.
   analysis only: no convergence dynamics or overload.
 - All tables use the oracle's effect-based definition of harm. A change with a false premise and no effect counts as
   harmless, so rejecting it is a false alarm.
+- Intervals are exact per item (Clopper-Pearson), not clustered by operator as in v2; with 7 non-local operators,
+  errors correlate within an operator, so the true uncertainty is wider. The Fisher test for the premise rule pools
+  two runs on the same items, which are not independent, so even its p = 0.16 is optimistic.
 - 38 non-local harmful items per run give wide intervals: 0/38 is [0, 9%] and 11/38 is [15%, 46%]. One run per
   model and condition, except one Sonnet repeat.
 - The red team of the premise gate was written by the gate's author, so it is not independent. The v1.1 gate and

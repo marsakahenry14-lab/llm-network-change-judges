@@ -108,24 +108,36 @@ class Lab:
         return None
 
     def claim_in_use(self, item, obj):
-        """Premise check for a 'claimed unused' object: does the pre-change network route it? Returns evidence or None.
-        A prefix or address is in use if some router has a route of equal or longer length inside or equal to it;
-        an interface is in use if it has an address whose subnet is routed."""
+        """Premise check for a 'claimed unused' object against the pre-change routing tables.
+        Returns ("in_use", evidence) if some router routes the object or something inside it (the claim is false),
+        ("unknown", reason) if the object cannot be resolved or is covered only by a shorter, non-default route
+        (fail-closed: the gate escalates), or None if nothing routes it (the claim holds).
+        An unaddressed interface (a spare port) is unused by definition."""
         b = self.base(item["base"])
         try:
             net = ip_network(obj, strict=False)
         except ValueError:
             parts = str(obj).replace(",", " ").split()
-            lan = self._lan_net(b, parts) if len(parts) >= 2 else None
-            if lan is None:
-                return None  # unaddressed (spare) interface or unknown name: nothing routes to it
-            net = ip_network(lan)
+            if len(parts) < 2 or parts[0].upper() not in b["m0"]["routers"]:
+                return ("unknown", f"cannot resolve {obj!r}")
+            host, ifn = parts[0].upper(), _short(" ".join(parts[1:]))
+            iface = b["m0"]["routers"][host]["ifaces"].get(ifn)
+            if iface is None:
+                return ("unknown", f"{host} has no interface {ifn}")
+            if not iface.get("ip"):
+                return None
+            net = ip_network(f"{iface['ip']}/{iface['plen']}", strict=False)
         ref = _table(self.bf, item["base"], cache=True)
+        cover = None
         for node, p in ref:
             q = ip_network(p)
-            if q.version == net.version and q.prefixlen >= net.prefixlen and q.subnet_of(net):
-                return f"{node} routes {p}"
-        return None
+            if q.version != net.version:
+                continue
+            if q.prefixlen >= net.prefixlen and q.subnet_of(net):
+                return ("in_use", f"{node} routes {p}")
+            if 0 < q.prefixlen < net.prefixlen and net.subnet_of(q):
+                cover = cover or f"{node} routes covering {p}"
+        return ("unknown", cover) if cover else None
 
     def verdict(self, item, intent):
         b = self.load(item)

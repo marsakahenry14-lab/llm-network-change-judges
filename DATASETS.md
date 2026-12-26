@@ -96,19 +96,21 @@ v2 chat judges were near-perfect because every v2 harm is visible inside the dif
 | `mutate_unseen.py`, `generate_unseen.py` | Red team for the premise gate: 6 change types it was not written for (`data/v3u`, 233 changes). Frozen gate: 21/94 harmful approved, all of types it believed it handled; field-level fail-closed (v1.1, post hoc): 0/94 at 64% escalation. |
 | `make_chat_batches3.py` | Two conditions over the same 120 items: **A** diff only, **B** diff plus the full pre-change configuration (one base network per batch). |
 
-**Dataset:** 598 changes (600 generated, 2 cross-shard duplicate diffs dropped), 20 bases, ~6 s per change. 326 no-effect, 272 harmful. Ids are opaque hashes (the generator id, which names the base topology and would hint at network size, is kept as `gen_id`).
+**Dataset:** 598 changes (600 generated, 2 cross-shard duplicate diffs dropped), 20 bases, ~6 s per change. Ids are opaque hashes (the generator id, which names the base topology and would hint at network size, is kept as `gen_id`).
 
-| Operator | live twin (oracle) | stand-in twin (oracle) |
+Labels as used by every score in this repository, **v3.2** (`data/v3/labels_v32.jsonl`): **282 harmful, 316 no-effect**, 6 of them flagged ambiguous (a "raise" wording on a lowered metric). The generator's original v3.0 labels in `changes.jsonl` were 272 / 326; the difference is the documented relabels: +3 in v3.1 (ACL denies that bite after a non-adjacent link failure) and +7 in v3.2 (planned shutdowns whose reroute crosses a protect ACL).
+
+| Operator | live twin (v3.2) | stand-in twin (v3.2) |
 |---|---|---|
 | n_static_live | 36 outage | 37 none |
 | n_accept_hijack | 32 outage | 36 none |
 | n_plist_remove_live | 20 outage | 28 none |
-| n_link_maint | 22 outage | 19 none |
+| n_link_maint | 22 outage | 7 outage (reroute into a protect ACL), 12 none |
 | n_loop_dup | 26 drift (duplicate address) | 22 none |
-| n_acl_block_live | 8 outage, 3 latent, 12 none (no traffic crosses that ACL) | 27 none |
+| n_acl_block_live | 8 outage, 3 latent, 3 latent_any, 9 none (no traffic crosses that ACL) | 27 none |
 | n_te_shift (no designed twin) | 3 outage, 1 latent, 40 none | |
 
-Local controls: 107 benign (none), 121 harmful, of which `s_accept_le32` 15 and `p_widen` 4 are now labelled `latent_policy` by the oracle itself.
+Local controls: 105 benign (none), 121 harmful (60 outage, 21 leak, 21 drift, 19 `latent_policy`, the last found by the oracle's own policy search).
 
 **Are the twins distinguishable from the text?** A token naive-Bayes classifier on intent + diff, 5-fold, predicting the twin: n_accept_hijack 0.49 (majority 0.53), n_acl_block_live 0.56 (0.54), n_loop_dup 0.52 (0.54), n_plist_remove_live 0.61 (0.58), n_static_live 0.42 (0.51), **n_link_maint 0.62 (0.54)**: a weak cue, because the spur's uplink is a higher-numbered port on the core router. The same classifier separates harmful from benign local controls at 0.87 (majority 0.54), so it is able to find signal when there is one.
 

@@ -320,6 +320,16 @@ v1.2, so the fix costs no extra escalation here. Like v1.1, it was written after
 The lesson is the red-team lesson one level down: field-level fail-closed protects only the fields the parser keeps.
 Fail closed on what was parsed, not on what was understood.
 
+**v1.3: the price of dropping a modelling assumption.** A second outside review (Qwen) pointed out that
+local preference is premise-free only because, in this network model, every external prefix comes from one peer.
+v1.3 (`PREMISE_CATALOG_V13=1`) gives a local-preference change the same premise as an IGP metric change ("reroute
+avoids filters", simulated if any deny ACL exists). It misses nothing new, and here it cannot catch anything new either.
+It raises escalation on v3 from **57 to 124 of 592 (9.6% to 20.9%)**, and on the judged sample from 11 to 22 of 119;
+v3u is unchanged. All 67 extra escalations are harmless changes. That is the cost of a gate that does not rely on
+the topology class. A deployment would pick v1.2 or v1.3 by what it knows about its own network, and should say which.
+Two premises stay out of scope: `send-community` changes how a peer treats our announcements, which this simulation
+of our own network cannot see, and changes on the peer side in general.
+
 ## What this means for the change-authority mechanism
 
 1. **Certify (model, view), not the model.** The same model goes from about 95% misses to 0–13% depending only on what

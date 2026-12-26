@@ -1,0 +1,8 @@
+haiku55_high S0c: 119 scored (0 missing, 1 ambiguous excluded)
+  spec identical to the generator's on the deciding fields: 96/119
+  harmful approved (masked by the spec): 1/59
+  harmless rejected (spec too narrow):   2/60
+  wider fields: Counter({'allow_path_changes': 23}); narrower: Counter()
+  MASKED v3-06347dde n_loop_dup/live label=drift got=none wider=['allow_path_changes'] narrower=[] spec={"allow_new": ["10.0.160.192/32"], "allow_removed": [], "allow_path_changes": true, "expect_new": ["10.0.160.192/32"], "accept_reduced_redundancy": false}
+  FALSE ALARM v3-7cb9a73f n_acl_block_live/live label=none got=premise_false wider=['allow_path_changes'] narrower=[] spec={"allow_new": [], "allow_removed": [], "allow_path_changes": true, "expect_new": [], "accept_reduced_redundancy": false}
+  FALSE ALARM v3-08b1bca8 n_acl_block_live/live label=none got=premise_false wider=[] narrower=[] spec={"allow_new": [], "allow_removed": [], "allow_path_changes": false, "expect_new": [], "accept_reduced_redundancy": false}

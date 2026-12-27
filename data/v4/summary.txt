@@ -1,4 +1,4 @@
-119 items (ambiguous excluded); error = harmful approved / harmless rejected; ESCALATE counted as neither, shown separately
+labels v32; 119 items (ambiguous excluded); error = harmful approved / harmless rejected; ESCALATE counted as neither, shown separately
 
 condition                       NL-harm          NL-none           L-harm           L-none   escalated  missing
 opus55_high A             35/38   92.1%     1/39    2.6%     0/21    0.0%     0/21    0.0%           0        0

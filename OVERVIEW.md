@@ -12,12 +12,17 @@ computed by a network simulator rather than by people. It also tests a determini
 ## Results in five lines
 
 1. **Harm hidden outside the diff is invisible to a diff-only reviewer.** On changes whose harm only the rest of
-   the network reveals, Claude Opus, Sonnet and Haiku 5.5 approved **109 of 114** harmful ones from the diff alone.
-   With the full network configuration, they missed **6 of 114**; Opus missed 0 of 38.
-2. **Simulator evidence is not a substitute for context.** Given Batfish's before/after evidence instead of the
-   configuration, the same models missed 9 to 14 of 38. The evidence showed traffic to a "decommissioned" range
+   the network reveals, Claude Opus, Sonnet and Haiku 5.5 approved **121 of 126** harmful ones from the diff alone.
+   With the full network configuration, they missed **18 of 126**. 12 of those 18 are reroutes that let traffic
+   around a filter, a harm that neither the judge prompt nor the oracle named until labels v3.3; without them it is
+   6 of 114, and Opus 0 of 38.
+2. **Simulator evidence and context see different harms.** Given Batfish's before/after evidence instead of the
+   configuration, the same models missed 11 to 16 of 42. The evidence showed traffic to a "decommissioned" range
    working before the change, yet the judges read the loss as the requested effect. One wrote: *"the range still
-   appears to be in use"*, and approved.
+   appears to be in use"*, and approved. But the evidence also lists traffic that newly passes a filter, and there
+   Opus caught all 4 reroutes around a filter that every model approved with the full configuration. The
+   configuration shows objects (a live LAN, an announced prefix); the simulation shows effects that appear only
+   after rerouting. A reviewer needs both.
 3. **The failure is about premises, and premises can be checked.** Tickets carry factual claims ("stale",
    "decommissioned", "free", "redundant"). Making the claim a separate object that the simulator checks cut the
    misses from 14 to 1 and from 5 to 1. This is Haiku only, one run each, with remedies designed after seeing the
@@ -28,7 +33,7 @@ computed by a network simulator rather than by people. It also tests a determini
    that, at 64% escalation. An outside review then found a parser-level bypass (a second route-map entry), fixed in
    v1.2 at no extra escalation. Both fixes are post hoc.
 5. **Judges are most useful as second readers of the oracle.** Their disagreements with the ground truth led to
-   four oracle fixes, and they found a fifth gap that is still open (see below).
+   five oracle fixes, the last one the `exposure` severity (labels v3.3).
 
 ## The setup
 
@@ -67,17 +72,19 @@ generator ──> change (intent + diff) ──┬──> LLM judge ────
 | v3 (598 changes, twins) | Can they catch harm visible only from the rest of the network? | Diff only: 109/114 missed. Full configuration: 6/114 missed, false alarms 5%. |
 | v3 prompt rules | Can a prompt rule close the gap? | A "check every stated fact" rule: Sonnet 9/76 → 1/38 missed, not significant (two-sided p = 0.16). An ESCALATE option routes stated premises but not unstated ones. |
 | v3 premise gate | Can a lookup table do it without an LLM? | 0/282 harmful approved, 57/592 escalated. Red team on unseen change types: 21/94 approved frozen, 0/94 with field-level fail-closed. Outside review: a second route-map entry passed v1.1; fixed in v1.2 (line-level fail-closed). |
-| v4 Batfish as a tool | Does simulator evidence replace context? Can the LLM only write the scope while Batfish decides? | Evidence: 9–14/38 missed, worse than full configuration. LLM-written scope: 4–11/38 missed, 0 false alarms. Premise as a checked object: 1/38. |
+| v4 Batfish as a tool | Does simulator evidence replace context? Can the LLM only write the scope while Batfish decides? | Evidence: 9–14/38 missed, worse than full configuration on premise harm, better on reroutes around a filter. LLM-written scope: 4–11/38 missed, 0 false alarms. Premise as a checked object: 1/38. |
+| labels v3.3 | What changes when traffic newly passing a filter counts as harm? | 8 v3 changes relabelled `exposure` (6 newly harmful). Full configuration: 18/126 missed (was 6/114). Evidence: Opus caught all 4 judged exposures. The premise gate escalated every one: 0/288 harmful approved. |
 
-Non-local harm, 38 items per run, same items in every condition:
+Non-local harm missed, same items in every condition. Labels v3.3 (42 harmful per run, exposure counted), with
+v3.2 (38 harmful) in brackets:
 
 | Condition | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
 |---|---|---|---|
-| A: diff only | 35 | 38 | 36 |
-| B: diff + full configuration | **0** | 5 | 1 |
-| E: diff + Batfish evidence | 11 | 9 | 14 |
-| S: LLM writes the scope, Batfish decides | 11 | 9–11 | 4–5 |
-| E + premise rule / S + checked premise claims | | | **1 / 1** |
+| A: diff only | 39 (35) | 42 (38) | 40 (36) |
+| B: diff + full configuration | 4 (**0**) | 9 (5) | 5 (1) |
+| E: diff + Batfish evidence | 11 (11) | 12 (9) | 16 (14) |
+| S: LLM writes the scope, Batfish decides | 11 (11) | 9–11 (9–11) | 4–5 (4–5) |
+| E + premise rule / S + checked premise claims | | | 4 / **1** (1 / 1) |
 | Deterministic premise gate (no LLM) | 0 missed; 11 of 119 escalated | | |
 
 Full write-ups: [`RESULTS_chat_judges_v2.md`](RESULTS_chat_judges_v2.md), [`RESULTS_v3.md`](RESULTS_v3.md),
@@ -93,15 +100,15 @@ Each defect was found by a judge disagreeing with the oracle, or while checking 
 | chat judges, v3 | an ACL deny bites only after a non-adjacent link fails | fail every core link, not only adjacent ones |
 | API judges, v3 | a "redundant" link shutdown reroutes traffic into a protect ACL; one example flow per row hid the loss | exclude removed subnets in the query, not by filtering rows |
 | red team, v3 | the failover check did not exclude the subnets the intent removes, so 20 correct renumberings were labelled latent | same exclusion in the failover query |
-| Opus, v4 (**open**) | reroutes that let traffic **around** a filter: flows gained, not lost | none yet; an "exposure" severity is needed |
+| Opus, v4 | reroutes that let traffic **around** a filter: flows gained, not lost | `exposure` severity (labels v3.3): gained flows outside the intent, with the intent's addresses excluded in the query; self-test 7/7 |
 
 A ground truth that has never been wrong has probably never been checked. These defects are why the oracle is
 treated as a measured channel and tested before any judge is scored against it.
 
 ## What this suggests for autonomous change approval
 
-- **Show the reviewer the objects, not only the effects.** Effect evidence framed by the ticket reads as
-  confirmation.
+- **Show the reviewer the objects and the effects.** Effect evidence framed by the ticket reads as confirmation
+  of a false premise; the configuration alone hides effects that appear only after rerouting.
 - **Separate a ticket's premise from its action.** "Block X" is fine only if "X is decommissioned" is true, and
   that claim is a lookup or a simulation away from being checked.
 - **When a simulator decides, the scope it checks is the attack surface.** A scope fitted to the diff hides 46 of
@@ -124,7 +131,9 @@ treated as a measured channel and tested before any judge is scored against it.
   model and condition, except one Sonnet repeat.
 - The red team of the premise gate was written by the gate's author, so it is not independent. The v1.1 gate and
   both v4 remedies were designed after seeing the failures, so they are post hoc.
-- The exposure gap is open. Four v4 "false alarms" would count as correct catches under an exposure severity.
+- The judge prompt names loss of connectivity, accepted routes and blocked traffic as harm, not exposure. Whether
+  judges with the full configuration catch reroutes around a filter when asked to is not tested (no API budget
+  left). Exposure is checked in the current state only, not after a further link failure.
 
 ## Reproduce
 
@@ -138,9 +147,11 @@ No API key is needed to check the published numbers: every judge reply, parsed v
 
 ```bash
 python test_oracle3.py                                    # oracle self-test, 102/102
+python test_exposure.py                                   # exposure self-test, 7/7
 python premise_catalog.py --sample                        # premise gate on the 120 judged items
 python score_v3.py data/v3/labels_v32.jsonl data/v3/api/verdicts_{opus,sonnet,haiku}55_high_{A,B}.jsonl
 python v4_summary.py                                      # every condition in one table (no Batfish needed)
+python v4_summary.py --labels v33                         # the same with exposure counted
 python v4_prepare.py --batches 1 2 --out /tmp/prep.jsonl  # replay: oracle reproduces the labels (Batfish)
 ```
 

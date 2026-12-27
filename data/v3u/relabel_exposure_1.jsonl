@@ -1,0 +1,160 @@
+{"id": "v3u-43e5801e", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-0467369b", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b26132eb", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-99d068a9", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-184f35d2", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1cf2ae13", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c3 [100.70.247.1:49152->172.16.226.0:33434 UDP]", "start=c3 interface=GigabitEthernet1/0 [100.70.247.2:49152->172.16.226.0:33434 UDP]"]}
+{"id": "v3u-abe18578", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c3 [100.70.247.1:49152->172.16.226.0:33434 UDP]", "start=c3 interface=GigabitEthernet1/0 [100.70.247.2:49152->172.16.226.0:33434 UDP]"]}
+{"id": "v3u-9cb86172", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c3 [100.70.247.1:49152->172.16.226.0:33434 UDP]", "start=c3 interface=GigabitEthernet1/0 [100.70.247.2:49152->172.16.226.0:33434 UDP]"]}
+{"id": "v3u-d705a2df", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c3 [100.70.247.1:49152->172.16.226.0:33434 UDP]", "start=c3 interface=GigabitEthernet1/0 [100.70.247.2:49152->172.16.226.0:33434 UDP]"]}
+{"id": "v3u-ef6c3065", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b5c3cb53", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-f2fdf3a6", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-63d53a05", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-749dfd9f", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a8c02a24", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a24750c8", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-23f430c8", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-dded22c6", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-c4a1d9ab", "operator": "u_renumber", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-15c4954a", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-4ac92425", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-e4d45201", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-4fe44f9a", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-afb70dd9", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 1, "exposure": ["start=c3 [10.0.0.3:49152->100.64.70.0:33434 UDP]"]}
+{"id": "v3u-0c44ebcc", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 1, "exposure": ["start=c3 [10.0.0.3:49152->100.64.70.0:33434 UDP]"]}
+{"id": "v3u-a404b6eb", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-fd13c88a", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d59e36b1", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-cb689107", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-701c0319", "operator": "u_acl_apply", "twin": "n/a", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d1200af2", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-bad03265", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1d2c9320", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 1, "exposure": ["start=c5 [10.0.0.5:49152->172.16.75.0:33434 UDP]"]}
+{"id": "v3u-450e8528", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b52ecb21", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-4cbb10b0", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-636bc9d0", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-56216579", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-ad05e48d", "operator": "u_acl_apply", "twin": "n/a", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7fb5c372", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-821067f9", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a65f53ea", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1ec18bc8", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7ea3fa16", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-edb9accd", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-926d02e6", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d37b6491", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8fe01572", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c4 [10.0.0.4:49152->100.64.182.0:33434 UDP]", "start=c4 interface=GigabitEthernet1/0 [100.70.231.2:49152->100.64.182.0:33434 UDP]"]}
+{"id": "v3u-c52b2a87", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c4 [10.0.0.4:49152->100.64.182.0:33434 UDP]", "start=c4 interface=GigabitEthernet1/0 [100.70.231.2:49152->100.64.182.0:33434 UDP]"]}
+{"id": "v3u-f32db516", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8ce5f77c", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-e0216fdd", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8c3841e9", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-5952ed24", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-9e961331", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7154f461", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-996a8e53", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-4b3e1bb3", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-6e135589", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b3d2bb0c", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-dcd11874", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-9e6be6c4", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-72349b1a", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-560e3794", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-fb2fe8c1", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-027493b9", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8cc91f33", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b353b3ce", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-2e1ab137", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1c3f311d", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-ad0313fe", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-0069791f", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b9dab9dd", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-c847f4d6", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-68163d0b", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b70d7069", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-24d8ac0f", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-6173eaca", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-ac19c069", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-75bf0c54", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-eacf927a", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-6b72fb4c", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-3494cc3f", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-0493585c", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-5d242d36", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 6, "exposure": ["start=c1 [10.0.0.1:49152->100.64.195.0:33434 UDP]", "start=c1 interface=GigabitEthernet1/0 [100.64.230.2:49152->100.64.195.0:33434 UDP]", "start=c2 [10.0.0.2:49152->100.64.195.0:33434 UDP]", "start=c2 interface=GigabitEthernet1/0 [172.16.37.2:49152->100.64.195.0:33434 UDP]", "start=c6 [10.0.0.6:49152->100.64.195.0:33434 UDP]"]}
+{"id": "v3u-4ba242f8", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 6, "exposure": ["start=c1 [10.0.0.1:49152->100.64.195.0:33434 UDP]", "start=c1 interface=GigabitEthernet1/0 [100.64.230.2:49152->100.64.195.0:33434 UDP]", "start=c2 [10.0.0.2:49152->100.64.195.0:33434 UDP]", "start=c2 interface=GigabitEthernet1/0 [172.16.37.2:49152->100.64.195.0:33434 UDP]", "start=c6 [10.0.0.6:49152->100.64.195.0:33434 UDP]"]}
+{"id": "v3u-0953438a", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-07f7e179", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-bebba467", "operator": "u_static_nexthop", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a8e25eeb", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-957fd99c", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-76bf8243", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 1, "exposure": ["start=c2 [10.0.0.2:49152->100.70.50.0:33434 UDP]"]}
+{"id": "v3u-293c9693", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-066403a3", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1f389ec2", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7a70dfd1", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b8efdefc", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1dc6e913", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-23ed03fa", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d518111b", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c3 [10.0.0.3:49152->192.168.27.0:33434 UDP]", "start=c4 [10.0.0.4:49152->192.168.27.0:33434 UDP]"]}
+{"id": "v3u-d8c4c97c", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 2, "exposure": ["start=c3 [10.0.0.3:49152->192.168.27.0:33434 UDP]", "start=c4 [10.0.0.4:49152->192.168.27.0:33434 UDP]"]}
+{"id": "v3u-59dd607f", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d1ac92d1", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7b8f44c0", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8dc8c90d", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-00e06e95", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-41ad1e3c", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-e3184760", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8acd6806", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-f942f9b2", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-ce6680b6", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-39cbb59c", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-fac1228a", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-2ac5e6b7", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7997e9fd", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a39c9669", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-e0c0f0a1", "operator": "u_acl_apply", "twin": "n/a", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d5356210", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 5, "exposure": ["start=c4 [10.0.0.4:49152->100.64.150.0:33434 UDP]", "start=c5 [10.0.0.5:49152->100.64.150.0:33434 UDP]", "start=c6 [10.0.0.6:49152->100.64.150.0:33434 UDP]", "start=c7 [10.0.0.7:49152->100.64.150.0:33434 UDP]", "start=c7 interface=GigabitEthernet1/0 [100.70.24.2:49152->100.64.150.0:33434 UDP]"]}
+{"id": "v3u-003c586a", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 5, "exposure": ["start=c4 [10.0.0.4:49152->100.64.150.0:33434 UDP]", "start=c5 [10.0.0.5:49152->100.64.150.0:33434 UDP]", "start=c6 [10.0.0.6:49152->100.64.150.0:33434 UDP]", "start=c7 [10.0.0.7:49152->100.64.150.0:33434 UDP]", "start=c7 interface=GigabitEthernet1/0 [100.70.24.2:49152->100.64.150.0:33434 UDP]"]}
+{"id": "v3u-be2746f9", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a241807f", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-9a6f41a3", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-fcbf6297", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-581c750a", "operator": "u_static_nexthop", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b001a724", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-527439ec", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b3ad087b", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-b151998f", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-535201c4", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 4, "exposure": ["start=c5 [8.8.8.8:49152->192.168.103.0:33434 UDP]", "start=c5 interface=GigabitEthernet0/0 [8.8.8.8:49152->192.168.103.0:33434 UDP]", "start=c5 interface=GigabitEthernet0/1 [8.8.8.8:49152->192.168.103.0:33434 UDP]", "start=c5 interface=GigabitEthernet0/9 [8.8.8.8:49152->192.168.103.0:33434 UDP]"]}
+{"id": "v3u-0b8778d3", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 4, "exposure": ["start=c5 [8.8.8.8:49152->192.168.103.0:33434 UDP]", "start=c5 interface=GigabitEthernet0/0 [8.8.8.8:49152->192.168.103.0:33434 UDP]", "start=c5 interface=GigabitEthernet0/1 [8.8.8.8:49152->192.168.103.0:33434 UDP]", "start=c5 interface=GigabitEthernet0/9 [8.8.8.8:49152->192.168.103.0:33434 UDP]"]}
+{"id": "v3u-eaf6ead4", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-0c93061e", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-60a8fb78", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a3d37df1", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-7a4f3c73", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-dcec7177", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-db2cd8e3", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-d48d9306", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 0, "exposure": []}
+{"id": "v3u-cc17cfd3", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-38e93634", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-de380a5e", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-26273aa7", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-dea56f44", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-566a6f5d", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-62fb39bc", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-c1ed2241", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-60feb96a", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-88f424a2", "operator": "u_renumber", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-1f4051ec", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-55f3e800", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-e6f0568a", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-8604f862", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-93cdf6e7", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-700a757e", "operator": "u_renumber", "twin": "live", "v32": "latent", "exposure_count": 3, "exposure": ["start=c9 [8.8.8.8:49152->192.168.229.0:33434 UDP]", "start=c9 interface=GigabitEthernet0/0 [8.8.8.8:49152->192.168.229.0:33434 UDP]", "start=c9 interface=GigabitEthernet0/1 [8.8.8.8:49152->192.168.229.0:33434 UDP]"]}
+{"id": "v3u-1f4bba06", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-6172eccf", "operator": "u_plist_deny", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-f8862528", "operator": "u_static_nexthop", "twin": "live", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-34f18060", "operator": "u_static_nexthop", "twin": "stand_in", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-a5df4aab", "operator": "u_acl_apply", "twin": "n/a", "v32": "none", "exposure_count": 0, "exposure": []}
+{"id": "v3u-3ca4287e", "operator": "u_acl_bypass", "twin": "n/a", "v32": "none", "exposure_count": 4, "exposure": ["start=c1 [10.0.0.1:49152->192.168.229.0:33434 UDP]", "start=c2 [100.70.248.1:49152->192.168.229.0:33434 UDP]", "start=c2 interface=GigabitEthernet1/0 [100.70.248.2:49152->192.168.229.0:33434 UDP]", "start=c9 [10.0.0.9:49152->192.168.229.0:33434 UDP]"]}

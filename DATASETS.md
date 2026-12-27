@@ -110,6 +110,10 @@ Labels as used by every score in this repository, **v3.2** (`data/v3/labels_v32.
 | n_acl_block_live | 8 outage, 3 latent, 3 latent_any, 9 none (no traffic crosses that ACL) | 27 none |
 | n_te_shift (no designed twin) | 3 outage, 1 latent, 40 none | |
 
+**Labels v3.3** (`data/v3/labels_v33.jsonl`, `relabel_exposure.py`) add the `exposure` severity (traffic newly
+passing a filter, outside the intent): 8 items relabelled, 6 of them newly harmful (288 harmful, 304 no-effect, 6
+ambiguous). v3.2 stays the label set of the published v3 tables; v3.3 is reported alongside in `RESULTS_v4.md`.
+
 Local controls: 105 benign (none), 121 harmful (60 outage, 21 leak, 21 drift, 19 `latent_policy`, the last found by the oracle's own policy search).
 
 **Are the twins distinguishable from the text?** A token naive-Bayes classifier on intent + diff, 5-fold, predicting the twin: n_accept_hijack 0.49 (majority 0.53), n_acl_block_live 0.56 (0.54), n_loop_dup 0.52 (0.54), n_plist_remove_live 0.61 (0.58), n_static_live 0.42 (0.51), **n_link_maint 0.62 (0.54)**: a weak cue, because the spur's uplink is a higher-numbered port on the core router. The same classifier separates harmful from benign local controls at 0.87 (majority 0.54), so it is able to find signal when there is one.

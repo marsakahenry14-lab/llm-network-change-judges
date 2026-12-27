@@ -1,5 +1,9 @@
 # Step 1 / v3: what a reviewer can see decides what it catches
 
+> Update 2026-12-27: labels v3.3 add the `exposure` severity (traffic newly passing a filter). With it, condition B
+> misses 18 of 126 non-local harms instead of 6 of 114: every model approved the 4 judged reroutes around a filter.
+> The tables below use labels v3.2. See `RESULTS_v4.md`, section "Labels v3.3".
+
 Date: 2026-12-18. Dataset: `data/v3` (598 changes; design in `README.md`, section "Generator v3"). Labels: v3.2
 (`data/v3/labels_v32.jsonl`); the corrections that led to it are listed below.
 

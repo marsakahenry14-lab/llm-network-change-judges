@@ -22,7 +22,7 @@ people. The networks and change tickets are synthetic.
 |---|---|
 | `*.py` (root) | all code; each file starts with a docstring that gives its purpose and usage |
 | `data/pilot`, `data/v2` | v1 pilot and v2: changes, labels, chat-judge replies |
-| `data/v3` | v3: `changes.jsonl`, `labels_v32.jsonl` (current labels), `bases/` (pre-change configs), `chat/` (judge batches and hand-run replies), `api/` (Claude API replies, metadata, parsed verdicts, scores) |
+| `data/v3` | v3: `changes.jsonl`, `labels_v32.jsonl` (labels of the published v3 tables), `labels_v33.jsonl` (adds `exposure`), `bases/` (pre-change configs), `chat/` (judge batches and hand-run replies), `api/` (Claude API replies, metadata, parsed verdicts, scores) |
 | `data/v3u` | red team of the premise gate (unseen change types) |
 | `data/v4` | `batches/` (prompts), `api/` (replies, metadata, verdicts), `prep_*.jsonl` (simulator evidence), `spec_*.jsonl` (LLM-written scopes, scored), `surface_*.jsonl` (scope attack surface), `summary.txt` |
 | `batfish_spike/` | feasibility check of Batfish as an oracle |
@@ -35,16 +35,18 @@ server (`docker run -d --name batfish --network host batfish/batfish:latest`).
 
 ```bash
 python test_oracle3.py                                     # oracle self-test, 102/102
+python test_exposure.py                                    # exposure self-test, 7/7
 python premise_catalog.py --sample                         # deterministic gate on the 120 judged items
 python score_v3.py data/v3/labels_v32.jsonl data/v3/api/verdicts_{opus,sonnet,haiku}55_high_{A,B}.jsonl
-python v4_summary.py                                       # every condition, one table
+python v4_summary.py                                       # every condition, one table (labels v3.2)
+python v4_summary.py --labels v33                          # the same with exposure counted
 python v4_prepare.py --batches 1 --out /tmp/prep.jsonl     # oracle replay reproduces the labels
 ```
 
 ## Questions worth checking
 
-- Is the oracle's definition of harm right, and what does it still miss? It already missed exposure, where traffic
-  gets around a filter (`OVERVIEW.md`).
+- Is the oracle's definition of harm right, and what does it still miss? The last gap found, exposure (traffic that
+  newly gets around a filter), was added in labels v3.3 (`oracle3.exposure`, `test_exposure.py`).
 - Do the twin changes leak cues that separate harmful from harmless in the text alone (`DATASETS.md`, v3)?
 - Are the intervals and the paired comparisons computed correctly (`score_v3.py`, `v4_summary.py`)?
 - Do the v4 conclusions follow from the raw replies in `data/v4/api/`?

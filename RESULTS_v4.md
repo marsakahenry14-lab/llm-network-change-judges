@@ -136,15 +136,70 @@ only of judge quality. v3-74d4fcbb is a false alarm through these channels alone
 (exposure), and Opus's reasons name the bypass, for example: "the rerouting newly lets UDP to 192.168.27.0/24 bypass
 the PROTECT-2-IN filter".
 
-## A judge found a fifth oracle gap: exposure
+## A judge found a fifth oracle gap: exposure (closed in labels v3.3)
 
 After four of these changes, traffic reroutes around a filter (PROTECT-n-IN), so UDP flows to a protected LAN that
 were denied before now get through. The oracle counts only lost flows, so it labels these harmless. The red team
 already flagged this missing "exposure" severity (14 of 37 ACL bypasses gain flows). Here it appears again,
-unprompted, in ordinary TE changes. The labels were not changed. Under an exposure severity, Opus's E false alarms
+unprompted, in ordinary TE changes. Labels v3.2 were not changed for this; labels v3.3 (above) add the severity. Under it, Opus's E false alarms
 would fall from 5 to 1, Sonnet's from 2 to 1, Haiku's E from 3 to 1 and Haiku's Ep from 4 to 3. A related blind spot:
 a flow whose disposition changes from one success to another (delivered to a LAN before, exiting to a peer after) is
 neither lost nor gained. The route comparison catches such a hijack unless the scope allows path changes.
+
+## Labels v3.3: exposure counted (2026-12-27)
+
+`oracle3.exposure` counts flow classes that were blocked before the change and pass after it, to or from addresses
+the intent does not open. The intent's added and removed prefixes are excluded in the query itself, on both ends,
+because Batfish returns one example flow per start location (the v3.2 lesson for losses). Exposure ranks below outage
+and leak and above drift, and only the current state is checked. Self-test `test_exposure.py`: 7/7 (four known
+reroutes around a filter and a permit above a protect deny; a new loopback and a consistent renumbering stay clean).
+`relabel_exposure.py` rechecked every item whose v3.2 label could change.
+
+- **v3:** 8 items relabelled `exposure`: 3 planned shutdowns and 3 metric changes (none before, so 6 newly harmful,
+  282 → 288), and 2 IGP removals (drift before). In the judged sample: exactly the 4 that Opus flagged in E.
+- **v3u:** 20: 14 ACL bypasses and 3 `u_acl_apply` items that fell back to a bypass (the ticket asks for monitoring
+  traffic, the diff permits all IP), and 3 one-sided renumberings (latent before).
+
+Non-local items of the judged sample: missed harm (of 42; v3.2 of 38 in brackets) and false alarms (of 35; of 39):
+
+| Condition | Opus missed | Sonnet missed | Haiku missed | False alarms (O / S / H) |
+|---|---|---|---|---|
+| A | 39 (35) | 42 (38) | 40 (36) | 1 / 1 / 1 (1 / 1 / 1) |
+| B | **4 (0)** | 9 (5) | 5 (1) | 2 / 2 / 2 (2 / 2 / 2) |
+| E | 11 (11) | 12 (9) | 16 (14) | **1 / 1 / 1** (5 / 2 / 3) |
+| Ep | | | 4 (1) | – / – / 3 (4) |
+| S0 / S1 | 11 / 11 | 9 / 11 | 5 / 4 | 0 (0) |
+| S0c | | | 1 (1) | – / – / 2 (2) |
+| premise gate v1.0 | 0, all 4 exposures escalated | | | 2 (2) |
+
+The four exposures, verdict by verdict (R = reject, a = approve; order v3-94019d00, v3-b9716d88, v3-4807ab7c,
+v3-1b0a1ecc):
+
+| | A | B | E | Ep |
+|---|---|---|---|---|
+| Opus | aaaa | aaaa | **RRRR** | |
+| Sonnet | aaaa | aaaa | aaRa | |
+| Haiku | aaaa | aaaa | aaRR | aaRa |
+
+Every S run rejects all four (the oracle decides, and every written scope opens the same addresses as the
+generator's). The gate escalated all four, and on all of v3 it still approves 0 of 288 harmful changes at 57/592
+escalated.
+
+What this shows:
+
+1. **Context and simulation see different harms.** With the full configuration, Opus missed no premise harm and all
+   4 exposures. With the evidence, it missed 11 premise harms and no exposure. The configuration shows objects (a
+   live LAN, an announced prefix); the simulation shows effects that exist only after rerouting. Neither view is
+   enough alone.
+2. **The B misses are partly a definition gap, not blindness.** The judge prompt names loss of connectivity,
+   accepted routes and blocked traffic as harm, the same definition the oracle had until v3.3. In B, Opus traced
+   the reroute and checked only for losses: *"no rerouted flow newly hits a deny entry"*. Whether B judges catch
+   exposure when the prompt names it is untested; there is no API budget left for the rerun.
+3. **Where Batfish decides, exposure is caught whatever the LLM wrote.** Scope writers and the gate get all four
+   right, which again favours the deterministic layer for effects that need simulation.
+4. **E's false alarms were mostly correct catches.** Under v3.3, E's false alarms fall to 1 per model: the same
+   link shutdown, v3-74d4fcbb, whose shown effects the intent accepts (reduced redundancy, the shut link's own
+   subnet).
 
 ## Harness check
 

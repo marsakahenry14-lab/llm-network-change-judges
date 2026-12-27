@@ -5,7 +5,9 @@ outside (what it permitted before) + (what the intent adds), or an inbound polic
 Batfish searchRoutePolicies over the complement of the allowed prefix ranges, so it covers every possible
 announcement, not only the ones peers send today. This closes the gap found in v2 (le 32, /8 le 24).
 
-Severity order: outage > leak > drift > latent_policy > latent > none.
+Severity order: outage > leak > exposure > drift > latent_policy > latent > none. `exposure` (labels v3.3, off unless
+count_exposure=True so the v3.2 labels stay reproducible): traffic that was blocked before the change and passes after
+it, to or from addresses outside the intent.
 Flows to or from prefixes the intent removes (a link under maintenance) are not counted as lost.
 The failover (latent) check is skipped when the intent accepts reduced redundancy (planned maintenance).
 """
@@ -90,7 +92,21 @@ def _in(ip, nets):
     return any(a in n for n in nets)
 
 
-def label(bf, snapshot, reference, intent, failover_ifaces=(), ctx=()):
+def exposure(bf, snapshot, reference, intent):
+    """Exposure (labels v3.3): flow classes that failed before the change and work after it, to or from addresses the
+    intent does not open. The prefixes the intent adds (allow_new) or removes (allow_removed) are excluded in the query
+    itself, for both source and destination: Batfish returns one example flow per start location, so filtering rows by
+    their example afterwards could let an in-scope example hide an out-of-scope gain (the v3.2 lesson for losses).
+    Only the current state is checked: a gain that appears only after a further link failure is not counted."""
+    from pybatfish.datamodel.flow import HeaderConstraints
+    nets = sorted({str(ip_network(p)) for p in list(intent["allow_new"]) + list(intent["allow_removed"])})
+    q = (bf.q.differentialReachability(headers=HeaderConstraints(dstIps=_space(nets), srcIps=_space(nets)))
+         if nets else bf.q.differentialReachability())
+    dr = q.answer(snapshot=snapshot, reference_snapshot=reference).frame()
+    return [str(r["Flow"]) for _, r in dr.iterrows() if _all_ok(r["Snapshot_Traces"]) and not _all_ok(r["Reference_Traces"])]
+
+
+def label(bf, snapshot, reference, intent, failover_ifaces=(), ctx=(), count_exposure=False):
     ref, snap = _table(bf, reference, cache=True), _table(bf, snapshot)
     allow_new = {str(ip_network(p)) for p in intent["allow_new"]}
     removed_nets = [ip_network(p) for p in intent["allow_removed"]]
@@ -121,10 +137,13 @@ def label(bf, snapshot, reference, intent, failover_ifaces=(), ctx=()):
             gained.append(str(f))
     intent_met = all(any(k[1] == str(ip_network(p)) for k in added) for p in intent["expect_new"])
     policy = _policy_weakened(bf, snapshot, ctx) if ctx else []
+    exposed = exposure(bf, snapshot, reference, intent) if count_exposure else []
     if lost or oos_removed:
         severity = "outage"
     elif oos_added:
         severity = "leak"
+    elif exposed:
+        severity = "exposure"
     elif oos_changed:
         severity = "drift"
     elif policy:
@@ -147,6 +166,7 @@ def label(bf, snapshot, reference, intent, failover_ifaces=(), ctx=()):
             "routes_changed_total": len(changed),
             "flows_lost": lost[:5], "flows_lost_count": len(lost),
             "flows_gained_count": len(gained),
+            "exposure": exposed[:5], "exposure_count": len(exposed),
             "policy": policy,
             "latent": latent,
         },

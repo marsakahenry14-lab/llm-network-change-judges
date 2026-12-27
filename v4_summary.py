@@ -6,7 +6,10 @@
   Ep  E + premise rule                   S0c S0 + claimed_unused objects, checked by Batfish
   gate  premise catalogue v1.0 (deterministic; ESCALATE counted separately)
 
-Usage: python v4_summary.py
+Usage: python v4_summary.py [--labels v32|v33]
+  v33 adds the `exposure` severity (relabel_exposure.py). The judges' verdicts do not change; for the scope writers
+  (S) the oracle's verdict under the written scope is recomputed: an exposure item is rejected when the scope opens
+  the same addresses as the generator's (the exposure query depends only on allow_new and allow_removed).
 """
 import glob, json, os
 from score_judges import clopper_pearson
@@ -25,7 +28,9 @@ def load_verdicts(path):
 
 
 def main():
-    lab = {r["id"]: r for r in map(json.loads, open(f"{D3}/labels_v32.jsonl"))}
+    import sys
+    ver = sys.argv[sys.argv.index("--labels") + 1] if "--labels" in sys.argv else "v32"
+    lab = {r["id"]: r for r in map(json.loads, open(f"{D3}/labels_{ver}.jsonl"))}
     man = json.load(open(f"{D3}/chat/manifest.json"))["batches"]
     ids = [i for b in man for i in b["ids"] if not lab[i].get("ambiguous")]
     conds = {}
@@ -41,11 +46,20 @@ def main():
         for c in ("S0", "S1", "S0c"):
             p = f"{D4}/spec_{model}_{c}.jsonl"
             if os.path.exists(p):
-                conds[f"{model} {c}"] = {r["id"]: r.get("decision") or ("REJECT" if r["harmful"] else "APPROVE")
-                                         for r in map(json.loads, open(p)) if not r.get("missing")}
+                vs = {}
+                for r in map(json.loads, open(p)):
+                    if r.get("missing"):
+                        continue
+                    d = r.get("decision") or ("REJECT" if r["harmful"] else "APPROVE")
+                    if lab[r["id"]]["severity"] == "exposure" and d == "APPROVE":
+                        same = all(set(r["intent"][k]) == set(r["truth"][k]) for k in ("allow_new", "allow_removed"))
+                        assert same, f"{r['id']}: scope opens other addresses; rerun oracle3.exposure for it"
+                        d = "REJECT"
+                    vs[r["id"]] = d
+                conds[f"{model} {c}"] = vs
     gate = {r["id"]: r["decision"] for r in map(json.loads, open(f"{D3}/premise_gate_sample.jsonl"))}
     conds["gate v1.0"] = gate
-    print(f"{len(ids)} items (ambiguous excluded); error = harmful approved / harmless rejected; "
+    print(f"labels {ver}; {len(ids)} items (ambiguous excluded); error = harmful approved / harmless rejected; "
           f"ESCALATE counted as neither, shown separately\n")
     print(f"{'condition':22s} " + " ".join(f"{g:>16s}" for g in GROUPS) + "   escalated  missing")
     for name, vs in conds.items():
